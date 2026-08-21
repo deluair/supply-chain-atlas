@@ -269,6 +269,7 @@ def basket(
     year: int = typer.Option(2024, help="Consumer Expenditure Survey year"),
     depth: int = typer.Option(2, help="Maximum recursion depth"),
     partners: int = typer.Option(5, help="Maximum partners expanded per hop"),
+    trade_year: int = typer.Option(2023, help="Comtrade trade year"),
 ) -> None:
     """Average American household dependency on foreign value added."""
     from .basket import aggregate, load_basket, one_hop
@@ -284,16 +285,20 @@ def basket(
 
     recipes = index_by_hs6(load_all(RECIPE_DIR))
     provider = ComtradeProvider()
+    # The CE vintage and the trade vintage are different things. `year` is the
+    # Consumer Expenditure Survey year the weights come from; `trade_year` is
+    # the Comtrade year the shares come from. Conflating them asks Comtrade for
+    # a year it has barely reported and misses every cached lookup.
     tracer = ProvenanceTracer(
-        provider, recipes, year=year, max_depth=depth, max_partners=partners
+        provider, recipes, year=trade_year, max_depth=depth, max_partners=partners
     )
 
     with console.status("tracing the basket (Comtrade lookups are cached on disk)…"):
         result = aggregate(bk, means, tracer, recipes)
         result.check_conservation()
-        shipped_from = one_hop(bk, means, provider, year)
+        shipped_from = one_hop(bk, means, provider, trade_year)
 
-    t = Table(title=f"US household goods basket, CE {year} | share of goods value")
+    t = Table(title=f"US household goods basket, CE {year} weights, Comtrade {trade_year} | share of goods value")
     t.add_column("rank", justify="right", style="dim")
     t.add_column("country")
     t.add_column("name", style="dim")
@@ -312,9 +317,9 @@ def basket(
     head = Table(title="Headline figures", show_header=False)
     head.add_column("figure")
     head.add_column("value", justify="right")
-    head.add_row("[dim]foreign share of goods spending[/]",
+    head.add_row("[dim]foreign share of goods spending, UPPER BOUND[/]",
                  f"[bold]{result.foreign_share_of_goods:.2%}[/]")
-    head.add_row("[dim]foreign share of total budget[/]",
+    head.add_row("[dim]foreign share of total budget, UPPER BOUND[/]",
                  f"[bold]{result.foreign_share_of_budget:.2%}[/]")
     head.add_row("[dim]unresolved, not attributed to any country[/]",
                  f"[yellow]{result.unresolved:.2%}[/]")
@@ -323,6 +328,13 @@ def basket(
         f"[dim]{MARK[Grade.MEASURED]} measured  {MARK[Grade.DERIVED]} derived  "
         f"{MARK[Grade.ESTIMATED]} estimated  {MARK[Grade.UNKNOWN]} unknown   |   "
         "HS6 mappings are ESTIMATED; country attribution is Comtrade[/]"
+    )
+    console.print(
+        "[yellow]Upper bound.[/] The walk starts from what the USA IMPORTS of each "
+        "good and spreads the whole good across its import partners, with no share "
+        "left for domestic production. There is no import penetration layer yet, so "
+        "the true foreign share is materially lower and the unresolved figure "
+        "contains real domestic supply."
     )
 
     if html:

@@ -127,6 +127,8 @@ h2 { font-size:19px; margin:56px 0 6px; }
 .fill.nt { background:var(--neutral); }
 .val { font-size:11px; color:var(--text-secondary); white-space:nowrap; }
 .note { color:var(--text-secondary); font-size:13px; margin-top:10px; }
+.caveat { border:1px solid var(--series-2); border-left-width:4px; border-radius:6px; padding:14px 16px; margin:28px 0 0; font-size:14px; color:var(--text-secondary); }
+.caveat strong { color:var(--text-primary); }
 .catrow { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
 .compbar {
   flex:1; min-width:0; height:10px;
@@ -213,7 +215,7 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
         ("s2", "One-hop, country of shipment"),
     ])
     return (
-        '<h2>Where the value comes from, two ways</h2>'
+        '<div class="caveat"><strong>Read the headline as a ceiling, not an estimate.</strong> The walk begins by asking where the United States IMPORTS each good from, and spreads the whole of that good across its import partners. It carries no measure of how much of American consumption of that good is made at home. Every figure here therefore behaves as if every good in the basket were imported, which no good is. The true foreign share is materially lower. Closing the gap needs an import penetration ratio per good, imports over apparent domestic consumption, which this project does not yet have. Until it does, treat these numbers as an upper bound and read the unresolved share as containing real domestic supply: a good the United States reports no imports of is booked unknown, not domestic.</div><h2>Where the value comes from, two ways</h2>'
         "<p class=\"note\">Top 12 countries by recursive share of goods value. "
         "The two bars rarely agree: customs records the country of shipment, "
         "the recursive walk follows the inputs. The gap between them is the finding.</p>"
@@ -308,15 +310,15 @@ def _tiles(result: BasketResult) -> str:
         '<div class="tiles">'
         + tile(
             result.foreign_share_of_goods,
-            "of household goods spending is foreign value added",
+            "of household goods spending is foreign value added, UPPER BOUND",
             "derived",
         )
         + tile(
             result.foreign_share_of_budget,
-            "of the total household budget",
+            "of the total household budget, UPPER BOUND",
             "derived",
         )
-        + tile(result.unresolved, "unresolved, not attributed to any country", "unknown")
+        + tile(result.unresolved, "unresolved, which also hides domestic supply", "unknown")
         + "</div>"
     )
 
@@ -341,6 +343,11 @@ def _limitations() -> str:
     return (
         "<h2>Limitations</h2>"
         '<ul class="limits">'
+        "<li><strong>No import penetration layer. This is the binding limitation.</strong> "
+        "The first hop distributes each good entirely across the countries the "
+        "United States imports it from, with no share left for domestic "
+        "production, so the foreign shares are upper bounds and the domestic "
+        "share is far too low.</li>"
         "<li>Services are excluded. Only goods are traced; rent, health care, "
         "education and other services have no bill of materials.</li>"
         "<li>The HS6 mapping is estimated. Which trade code represents a survey "
