@@ -69,6 +69,37 @@ Goods share of total expenditure: **30.1%**. The share column sums to
 99.9%, not 100.0%: each row is rounded to one decimal independently, and
 the rounding is not redistributed to force a total.
 
+### Basket granularity: leaves, not aggregates
+
+The eighteen category aggregates above are the weight *frame*, not the basket
+itself. Several of them mix goods with services and would overstate goods
+dependency if traced as units. Measured 2026-08-21 from the CE hierarchy:
+
+- `TVAUDIO` (965) is mostly services: cable and satellite television 454,
+  video rental and streaming 185, audio streaming 35, satellite radio 20,
+  online gaming 11. Roughly 260 is goods.
+- `OTHAPPRL` (252) is about 58% goods: jewelry 90, watches 26, sewing
+  materials 30, with the balance laundry, tailoring and repair services.
+
+The basket is therefore built from **leaf items**, each classified goods or
+service, and only goods leaves are traced. Descending the eighteen branches to
+their leaves yields **232 leaf items totalling 23,433 USD**, against the
+category-aggregate total of 23,668.
+
+Leaf sums reconcile to their parents within rounding (delta of 2 USD or less)
+for sixteen of the eighteen branches. Two do not:
+
+| Branch | Parent | Leaf sum | Delta |
+|---|---:|---:|---:|
+| MENBOYS | 467 | 366 | -101 |
+| WMNSGRLS | 744 | 644 | -100 |
+
+BLS suppresses some apparel leaf detail. That shortfall is **not** scaled away
+across the published leaves, because redistributing unexplained weight is the
+exact failure this project exists to avoid. Each of those two branches carries
+an explicit residual item, graded, mapped to the branch's dominant HS heading,
+and visible in the report as such.
+
 Integrity check that passed during verification: the published `APPAREL`
 aggregate (2,001) equals the sum of its five component series (MENBOYS 467,
 WMNSGRLS 744, INFANT 77, FOOTWEAR 461, OTHAPPRL 252). The category tree is
@@ -105,7 +136,7 @@ mapping note that merely restates the category name.
 src/atlas/sources/bls.py   CE series client, cached on disk like Comtrade
 src/atlas/basket.py        basket load, weight computation, aggregation
 src/atlas/report.py        standalone HTML render
-data/basket/us_household_2024.yaml
+data/basket/us_household_2024.yaml   232 leaves, goods flag, HS6, note
 data/basket/SOURCES.md
 ```
 
