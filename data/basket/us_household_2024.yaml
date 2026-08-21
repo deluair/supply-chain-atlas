@@ -1,0 +1,1899 @@
+year: 2024
+market: USA
+sources:
+- CE vintage 2024, CXU<item>LB1101M annual means, from the cx.data.1.AllData bulk
+  file retrieved 2026-08-21. See data/basket/SOURCES.md.
+- Good/service split and HS6 mappings are ESTIMATED, drafted by stealth/ox-alpha and
+  audited in code against the vendored HS6 reference tables. They are not measured.
+items:
+- item_code: '200310'
+  label: Wine
+  branch: ALCHOME
+  is_goods: true
+  hs6: '220421'
+  mapping_note: Households buy bottled wine in containers of two litres or less, which
+    falls under sparkling-free grape wine in still wine heading 2204.
+  grade: ESTIMATED
+- item_code: '200119'
+  label: Beer, ale, and other malt beverage
+  branch: ALCHOME
+  is_goods: true
+  hs6: '220300'
+  mapping_note: Beer, ale, and malt beverages are brewed from malt and classified
+    as beer made from malt under heading 2203.
+  grade: ESTIMATED
+- item_code: '200219'
+  label: Distilled spirits
+  branch: ALCHOME
+  is_goods: true
+  hs6: '220830'
+  mapping_note: Distilled spirits such as whisky, rum, gin, and vodka are covered
+    by the whiskies and other spirits category within distilled alcoholic beverages.
+  grade: ESTIMATED
+- item_code: '540000'
+  label: Prescription drugs
+  branch: DRUGS
+  is_goods: true
+  hs6: '300490'
+  mapping_note: Prescription medicines are dosed pharmaceutical products, captured
+    by the residual medicaments category for other packaged drugs.
+  grade: ESTIMATED
+- item_code: '550210'
+  label: Nonprescription drugs
+  branch: DRUGS
+  is_goods: true
+  hs6: '300490'
+  mapping_note: Over-the-counter remedies are packaged dosed medications without a
+    dedicated subheading, so they fall into other medicaments.
+  grade: ESTIMATED
+- item_code: '550219'
+  label: Vitamins and supplements
+  branch: DRUGS
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Vitamins and dietary supplements are food preparations not elsewhere
+    specified rather than therapeutic drugs, fitting the residual food preparation
+    heading.
+  grade: ESTIMATED
+- item_code: FRUITVEG
+  label: Fruits and vegetables
+  branch: FOODHOME
+  is_goods: true
+  hs6: 081090
+  mapping_note: This aggregate mixes fresh produce purchases, and other fresh fruit
+    provides a representative traded code for the fruit share of the basket.
+  grade: ESTIMATED
+- item_code: '180710'
+  label: Miscellaneous prepared foods
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Miscellaneous prepared foods are processed edible preparations that
+    lack their own heading and land in the residual food preparations line.
+  grade: ESTIMATED
+- item_code: POULTRY
+  label: Poultry
+  branch: FOODHOME
+  is_goods: true
+  hs6: '020714'
+  mapping_note: Retail poultry purchases are dominated by chicken cuts and pieces,
+    which are the main traded poultry meat category.
+  grade: ESTIMATED
+- item_code: '110410'
+  label: Other fresh fruits
+  branch: FOODHOME
+  is_goods: true
+  hs6: 081090
+  mapping_note: Fresh fruits outside the major named categories are grouped under
+    the other fresh fruit provision of chapter 8.
+  grade: ESTIMATED
+- item_code: '120410'
+  label: Other fresh vegetables
+  branch: FOODHOME
+  is_goods: true
+  hs6: 070890
+  mapping_note: Households buying assorted fresh vegetables acquire traded produce
+    that falls under the residual fresh vegetable category covering items like asparagus
+    substitutes such as celery, mushrooms, and other uncoded vegetables.
+  grade: ESTIMATED
+- item_code: '180310'
+  label: Potato chips and other snacks
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200410'
+  mapping_note: Potato chips are prepared potatoes preserved by frying, which is exactly
+    what heading 2004 covers.
+  grade: ESTIMATED
+- item_code: PROCFRVG
+  label: Processed fruits and vegetables
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200899'
+  mapping_note: Processed fruits and vegetables include canned, jarred, and prepared
+    items best represented by the other prepared or preserved produce category.
+  grade: ESTIMATED
+- item_code: '100210'
+  label: Cheese
+  branch: FOODHOME
+  is_goods: true
+  hs6: '040610'
+  mapping_note: Cheese purchases span many varieties, and fresh unfermented cheese
+    is the leading traded cheese line households buy.
+  grade: ESTIMATED
+- item_code: '180220'
+  label: Other frozen prepared foods
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Frozen prepared meals are composite edible preparations with no dedicated
+    heading, so they map to other food preparations.
+  grade: ESTIMATED
+- item_code: '150110'
+  label: Candy and chewing gum
+  branch: FOODHOME
+  is_goods: true
+  hs6: '170490'
+  mapping_note: Candy and chewing gum are sugar confectionery products containing
+    cocoa-free sweeteners, covered by the other sugar confectionery line.
+  grade: ESTIMATED
+- item_code: '030110'
+  label: Ground beef
+  branch: FOODHOME
+  is_goods: true
+  hs6: '020230'
+  mapping_note: Ground beef is boneless bovine meat, matching the frozen or chilled
+    boneless beef cuts classification.
+  grade: ESTIMATED
+- item_code: '170210'
+  label: Other carbonated drinks
+  branch: FOODHOME
+  is_goods: true
+  hs6: '220210'
+  mapping_note: Carbonated soft drinks are nonalcoholic beverages with added sugar,
+    which is precisely the scope of waters with added sugar heading 2202.
+  grade: ESTIMATED
+- item_code: 090110
+  label: Fresh milk, all types
+  branch: FOODHOME
+  is_goods: true
+  hs6: '040110'
+  mapping_note: Fresh milk of all fat levels corresponds to milk with fat content
+    not exceeding one percent and related fresh milk lines.
+  grade: ESTIMATED
+- item_code: '070230'
+  label: Fresh fish and shellfish
+  branch: FOODHOME
+  is_goods: true
+  hs6: 030199
+  mapping_note: Households buying fresh fish acquire a traded aquatic product, so
+    this broad chapter 03 code for other fish is used since no separate fresh shellfish
+    heading is available.
+  grade: ESTIMATED
+- item_code: 080110
+  label: Eggs
+  branch: FOODHOME
+  is_goods: true
+  hs6: '040700'
+  mapping_note: Household egg purchases are fresh birds' eggs in shell, which fall
+    under the birds' eggs heading of chapter 04.
+  grade: ESTIMATED
+- item_code: 050319
+  label: Lunchmeats
+  branch: FOODHOME
+  is_goods: true
+  hs6: '160100'
+  mapping_note: Sliced deli meats are prepared meat products falling under sausages
+    and similar preparations of meat.
+  grade: ESTIMATED
+- item_code: '010210'
+  label: Cereal, breakfast, and granola bars
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190490'
+  mapping_note: Breakfast and granola bars are processed cereal-based foods not elsewhere
+    specified.
+  grade: ESTIMATED
+- item_code: 040119
+  label: Bacon, breakfast sausage, and related products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '160100'
+  mapping_note: Bacon and breakfast sausage are cured or prepared pork products covered
+    by the sausage and meat preparation heading.
+  grade: ESTIMATED
+- item_code: '180510'
+  label: Sauces and gravies
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210390'
+  mapping_note: Bottled sauces and gravies are condiment preparations under miscellaneous
+    food preparations.
+  grade: ESTIMATED
+- item_code: '170110'
+  label: Cola
+  branch: FOODHOME
+  is_goods: true
+  hs6: '220210'
+  mapping_note: Cola is a sweetened carbonated soft drink in retail containers.
+  grade: ESTIMATED
+- item_code: '190904'
+  label: Food prepared by consumer unit on out of town trips
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Food bought for out of town trips is a miscellaneous edible preparation
+    not otherwise classified.
+  grade: ESTIMATED
+- item_code: '020510'
+  label: Cookies
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Sweet biscuits and cookies are baked cereal-based confectionery products
+    classified under the residual heading for bakers' wares.
+  grade: ESTIMATED
+- item_code: '020310'
+  label: Biscuits and rolls
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Biscuits and rolls are baked bread products captured by other bakery
+    wares.
+  grade: ESTIMATED
+- item_code: '100410'
+  label: Ice cream and related products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210500'
+  mapping_note: Ice cream is an edible ice preparation regardless of packaging form.
+  grade: ESTIMATED
+- item_code: '180410'
+  label: Salt, spices, and other seasonings
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210390'
+  mapping_note: Mixed spices and seasonings sold to households fall under sauce and
+    seasoning preparations.
+  grade: ESTIMATED
+- item_code: '180611'
+  label: Prepared salads
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200490'
+  mapping_note: Prepared salads are preserved or prepared vegetables ready for consumption.
+  grade: ESTIMATED
+- item_code: '140219'
+  label: Canned fruits and vegetables
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200899'
+  mapping_note: Canned fruits and vegetables are preserved produce in airtight containers.
+  grade: ESTIMATED
+- item_code: '040410'
+  label: Other pork
+  branch: FOODHOME
+  is_goods: true
+  hs6: 020329
+  mapping_note: Pork cuts beyond ham and shoulder are fresh or chilled swine meat
+    imports.
+  grade: ESTIMATED
+- item_code: '180210'
+  label: Frozen meals
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210420'
+  mapping_note: Frozen multi-ingredient meals are homogenized composite food preparations.
+  grade: ESTIMATED
+- item_code: '180320'
+  label: Nuts
+  branch: FOODHOME
+  is_goods: true
+  hs6: 080290
+  mapping_note: Edible nuts purchased for snacking are covered by the other nuts provision
+    of heading 0802.
+  grade: ESTIMATED
+- item_code: '180110'
+  label: Canned and packaged soups
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210410'
+  mapping_note: Packaged soups are soup preparations put up for retail sale.
+  grade: ESTIMATED
+- item_code: '020410'
+  label: Cakes and cupcakes
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Cakes and cupcakes are sweet bakery wares outside the cookie categories.
+  grade: ESTIMATED
+- item_code: '140349'
+  label: Dried fruits and vegetables
+  branch: FOODHOME
+  is_goods: true
+  hs6: 081290
+  mapping_note: Dried fruits and vegetables are dehydrated produce retained by drying.
+  grade: ESTIMATED
+- item_code: '010320'
+  label: Pasta, cornmeal, and other cereal products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190219'
+  mapping_note: Pasta and cornmeal products are milled cereal goods with pasta as
+    the leading item.
+  grade: ESTIMATED
+- item_code: '160211'
+  label: Fats and oils
+  branch: FOODHOME
+  is_goods: true
+  hs6: '151790'
+  mapping_note: Households buy edible fats and oils like vegetable oil and shortening,
+    which are traded under margarine and mixed edible oils.
+  grade: ESTIMATED
+- item_code: 030219
+  label: Roasts
+  branch: FOODHOME
+  is_goods: true
+  hs6: '020321'
+  mapping_note: Roasts are fresh or chilled pork cuts, which fall under the frozen
+    pork hams and shoulders heading for meat trade.
+  grade: ESTIMATED
+- item_code: '060310'
+  label: Other poultry
+  branch: FOODHOME
+  is_goods: true
+  hs6: '010511'
+  mapping_note: Other poultry purchases are live or slaughtered chickens and fowl
+    traded in the poultry chapter of HS.
+  grade: ESTIMATED
+- item_code: '020610'
+  label: Crackers
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Crackers are baked cereal-based snack products not covered by the
+    sweet biscuit heading, so they fall under other bakery wares.
+  grade: ESTIMATED
+- item_code: '110110'
+  label: Apples
+  branch: FOODHOME
+  is_goods: true
+  hs6: 080810
+  mapping_note: Apples are fresh fruit traded internationally under the apples pears
+    and quinces heading.
+  grade: ESTIMATED
+- item_code: '120110'
+  label: Potatoes
+  branch: FOODHOME
+  is_goods: true
+  hs6: 070190
+  mapping_note: Potatoes are fresh vegetables classified with other roots and tubers
+    in the vegetable trade chapter.
+  grade: ESTIMATED
+- item_code: '170520'
+  label: Tea
+  branch: FOODHOME
+  is_goods: true
+  hs6: 090210
+  mapping_note: Tea purchases are green or black tea leaves imported under the tea
+    heading regardless of packaging.
+  grade: ESTIMATED
+- item_code: 030810
+  label: Other beef
+  branch: FOODHOME
+  is_goods: true
+  hs6: '020230'
+  mapping_note: Other beef covers fresh or chilled boneless beef cuts traded under
+    the bovine meat heading.
+  grade: ESTIMATED
+- item_code: '120310'
+  label: Tomatoes
+  branch: FOODHOME
+  is_goods: true
+  hs6: '070200'
+  mapping_note: Tomatoes are fresh vegetables with their own dedicated HS heading
+    for international trade.
+  grade: ESTIMATED
+- item_code: '010310'
+  label: Rice
+  branch: FOODHOME
+  is_goods: true
+  hs6: '100630'
+  mapping_note: Rice bought by households is semi-milled or wholly milled rice traded
+    under the rice grain heading.
+  grade: ESTIMATED
+- item_code: 020810
+  label: Frozen and refrigerated bakery products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Frozen and refrigerated bakery products are prepared baked goods covered
+    by the miscellaneous bakery provisions heading.
+  grade: ESTIMATED
+- item_code: '180520'
+  label: Baking needs and miscellaneous products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Baking needs and miscellaneous products are food preparations not
+    elsewhere specified, fitting the mixed food preparations heading.
+  grade: ESTIMATED
+- item_code: '110210'
+  label: Bananas
+  branch: FOODHOME
+  is_goods: true
+  hs6: 081090
+  mapping_note: Fresh bananas are a traded tropical fruit, so they fall under the
+    residual heading for other fresh fruit since the specific banana subheading is
+    unavailable.
+  grade: ESTIMATED
+- item_code: '150310'
+  label: Jams, preserves, and other sweets
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200799'
+  mapping_note: Jams preserves and sweets are processed fruit preparations imported
+    as jams jellies and fruit pastes.
+  grade: ESTIMATED
+- item_code: '160212'
+  label: Salad dressings
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210330'
+  mapping_note: Salad dressings are sauces and condiments traded under the tomato
+    sauce and other sauces heading.
+  grade: ESTIMATED
+- item_code: '180620'
+  label: Baby food
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210420'
+  mapping_note: Baby food is a prepared food product classified under homogenized
+    composite food preparations for infants.
+  grade: ESTIMATED
+- item_code: '020710'
+  label: Sweetrolls, coffee cakes, and doughnuts
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190540'
+  mapping_note: Sweetrolls coffee cakes and doughnuts are sweet baked goods falling
+    under rusks and similar baked products.
+  grade: ESTIMATED
+- item_code: '040210'
+  label: Pork chops
+  branch: FOODHOME
+  is_goods: true
+  hs6: '020312'
+  mapping_note: Pork chops are fresh chilled pork cuts traded under the fresh chilled
+    pork heading.
+  grade: ESTIMATED
+- item_code: '120210'
+  label: Lettuce
+  branch: FOODHOME
+  is_goods: true
+  hs6: 070519
+  mapping_note: Lettuce is a fresh leafy vegetable grouped with chicory in the salad
+    vegetable trade heading.
+  grade: ESTIMATED
+- item_code: '160320'
+  label: Peanut butter
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200811'
+  mapping_note: Peanut butter is a processed nut paste traded under the ground nut
+    preparations heading.
+  grade: ESTIMATED
+- item_code: '050110'
+  label: Frankfurters
+  branch: FOODHOME
+  is_goods: true
+  hs6: '160100'
+  mapping_note: Frankfurters are prepared sausages of meat falling under processed
+    meat products in chapter 16.
+  grade: ESTIMATED
+- item_code: '180420'
+  label: Olives, pickles, and relishes
+  branch: FOODHOME
+  is_goods: true
+  hs6: '200190'
+  mapping_note: Olives and pickled vegetables are preserved vegetable preparations
+    classified under prepared vegetables.
+  grade: ESTIMATED
+- item_code: 020820
+  label: Pies, tarts, and turnovers
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Pies, tarts, and turnovers are baked pastry goods covered by the residual
+    bread and pastry heading.
+  grade: ESTIMATED
+- item_code: '170531'
+  label: Other noncarbonated beverages and ice
+  branch: FOODHOME
+  is_goods: true
+  hs6: '220210'
+  mapping_note: Noncarbonated beverages are waters and nonalcoholic drinks under the
+    bottled beverage heading.
+  grade: ESTIMATED
+- item_code: '180612'
+  label: Prepared desserts
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: Prepared desserts are miscellaneous edible preparations not elsewhere
+    specified in chapter 21.
+  grade: ESTIMATED
+- item_code: '020620'
+  label: Bread and cracker products
+  branch: FOODHOME
+  is_goods: true
+  hs6: '190590'
+  mapping_note: Bread and crackers are bakery products grouped with pastries and other
+    bakers wares.
+  grade: ESTIMATED
+- item_code: '130119'
+  label: Frozen noncarbonated juices and drinks
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210120'
+  mapping_note: Frozen juice concentrates and drink mixes fall under extracts and
+    concentrates for making beverages.
+  grade: ESTIMATED
+- item_code: '400310'
+  label: Women's footwear
+  branch: FOOTWEAR
+  is_goods: true
+  hs6: '640399'
+  mapping_note: Women's footwear is finished footwear classified by gender within
+    the footwear chapter.
+  grade: ESTIMATED
+- item_code: '400110'
+  label: Men's footwear
+  branch: FOOTWEAR
+  is_goods: true
+  hs6: '640391'
+  mapping_note: Men's footwear is finished footwear classified by gender within the
+    footwear chapter.
+  grade: ESTIMATED
+- item_code: '400210'
+  label: Boys' footwear
+  branch: FOOTWEAR
+  is_goods: true
+  hs6: '640419'
+  mapping_note: Boys' footwear falls under children's sports and casual footwear of
+    textile materials.
+  grade: ESTIMATED
+- item_code: '400220'
+  label: Girls' footwear
+  branch: FOOTWEAR
+  is_goods: true
+  hs6: '640419'
+  mapping_note: Girls' footwear falls under children's sports and casual footwear
+    of textile materials.
+  grade: ESTIMATED
+- item_code: GASFUEL
+  label: Gasoline and other fuels
+  branch: GASFUEL
+  is_goods: true
+  hs6: '271000'
+  mapping_note: Households buying gasoline acquire a refined petroleum oil, which
+    falls under petroleum oils and oils obtained from bituminous minerals.
+  grade: ESTIMATED
+- item_code: '320233'
+  label: Clocks and other household decorative items
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '910529'
+  mapping_note: Household clocks are timekeeping instruments under the clock heading,
+    with decor items nearby.
+  grade: ESTIMATED
+- item_code: '290210'
+  label: Sofas
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940161'
+  mapping_note: Sofas are upholstered seats with padding and coverings of textile
+    materials.
+  grade: ESTIMATED
+- item_code: '690111'
+  label: Computers and computer hardware for nonbusiness use
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '847130'
+  mapping_note: Consumer computers are portable automatic data processing machines
+    weighing not more than 10 kg.
+  grade: ESTIMATED
+- item_code: '290120'
+  label: Other bedroom furniture
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940330'
+  mapping_note: Wooden bedroom furniture such as dressers and bed frames falls under
+    the wooden furniture heading.
+  grade: ESTIMATED
+- item_code: '290110'
+  label: Mattresses and springs
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940421'
+  mapping_note: Mattresses with springs are mattress supports and articles of bedding
+    in chapter 94.
+  grade: ESTIMATED
+- item_code: '320232'
+  label: Telephones and accessories
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '851713'
+  mapping_note: Telephones are communication apparatus, with handsets and headsets
+    classified alongside them.
+  grade: ESTIMATED
+- item_code: '300112'
+  label: Refrigerators and freezers (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '841810'
+  mapping_note: Refrigerators and freezers are refrigeration equipment under the combined
+    freezer-refrigerator heading.
+  grade: ESTIMATED
+- item_code: '300217'
+  label: Clothes washers or dryers (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '845011'
+  mapping_note: Clothes washers are household laundry machines, with electric dryers
+    classified in the same laundry machinery group.
+  grade: ESTIMATED
+- item_code: '320903'
+  label: Indoor plants and fresh flowers
+  branch: HHFURNSH
+  is_goods: true
+  hs6: 060290
+  mapping_note: Households purchase live potted houseplants and nursery stock, which
+    are traded internationally as other live plants under heading 0602.
+  grade: ESTIMATED
+- item_code: '320905'
+  label: Miscellaneous household equipment and parts
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '847960'
+  mapping_note: Miscellaneous household equipment covers assorted small mechanical
+    or electric household devices not elsewhere classified.
+  grade: ESTIMATED
+- item_code: '280120'
+  label: Bedroom linens
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '630221'
+  mapping_note: Bedroom linens such as sheets and pillowcases are cotton bed linen
+    of woven textile fabric.
+  grade: ESTIMATED
+- item_code: '300312'
+  label: Cooking stoves and ovens (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '851660'
+  mapping_note: Household cooking stoves and ovens are domestic electrothermic cooking
+    appliances even when installed in an owned home.
+  grade: ESTIMATED
+- item_code: '290310'
+  label: Living room chairs
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940161'
+  mapping_note: Upholstered living room chairs are seats with textile or leather coverings
+    classified under furniture seating.
+  grade: ESTIMATED
+- item_code: '320410'
+  label: Lawn and garden equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '843319'
+  mapping_note: Lawn mowers are the dominant lawn and garden equipment purchase by
+    households.
+  grade: ESTIMATED
+- item_code: '290430'
+  label: Outdoor furniture
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940360'
+  mapping_note: Outdoor furniture is wooden or other material furniture for the home
+    that is used outside.
+  grade: ESTIMATED
+- item_code: '290440'
+  label: Wall units, cabinets, and other furniture
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940350'
+  mapping_note: Wall units and cabinets are wooden bedroom or household furniture
+    including modular storage systems.
+  grade: ESTIMATED
+- item_code: '320521'
+  label: Small electric kitchen appliances
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '850940'
+  mapping_note: Small electric kitchen appliances like blenders and food processors
+    are domestic electromechanical kitchen machines.
+  grade: ESTIMATED
+- item_code: '290410'
+  label: Kitchen and dining room furniture
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940340'
+  mapping_note: Kitchen and dining room furniture consists of wooden furniture of
+    a kind used in the home.
+  grade: ESTIMATED
+- item_code: '320221'
+  label: Lamps, lighting fixtures, and ceiling fans
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940510'
+  mapping_note: Households purchase physical lighting units such as chandeliers and
+    ceiling fixtures, which are classified under electric luminaires in HS 9405.
+  grade: ESTIMATED
+- item_code: '320420'
+  label: Power tools
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '846719'
+  mapping_note: Household power tools such as drills and saws are portable electric
+    hand-held machines covered by the pneumatic, hydraulic or motorized tool heading.
+  grade: ESTIMATED
+- item_code: '230118'
+  label: Dishwashers (built-in), garbage disposals, and range hoods (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '842211'
+  mapping_note: Built-in dishwashers are dishwashing machines of the household type,
+    the main traded good in this item.
+  grade: ESTIMATED
+- item_code: '320370'
+  label: Nonelectric cookware
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '732393'
+  mapping_note: Household cookware such as pots and pans is most commonly made of
+    iron or steel, which falls under table and kitchen articles of base metal.
+  grade: ESTIMATED
+- item_code: '430130'
+  label: Luggage
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '420212'
+  mapping_note: Luggage is typically trunks and suitcases with outer surface of plastic
+    or textile.
+  grade: ESTIMATED
+- item_code: '320111'
+  label: Floor coverings, nonpermanent
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '570500'
+  mapping_note: Nonpermanent floor coverings include rugs and carpets not fixed to
+    the floor.
+  grade: ESTIMATED
+- item_code: '320430'
+  label: Other hardware
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '820559'
+  mapping_note: Other hardware covers miscellaneous hand tools and household hardware
+    implements.
+  grade: ESTIMATED
+- item_code: '320345'
+  label: Dinnerware, glassware, and serving pieces
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '691110'
+  mapping_note: Dinnerware and serving pieces are commonly porcelain or china tableware
+    and kitchenware.
+  grade: ESTIMATED
+- item_code: '320380'
+  label: Tableware and nonelectric kitchenware
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '392410'
+  mapping_note: Tableware and kitchenware includes plastic plates and cups alongside
+    metal and glass items.
+  grade: ESTIMATED
+- item_code: '320130'
+  label: Infants' equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '871500'
+  mapping_note: Infants' equipment such as strollers and carriages is classified as
+    baby carriages and parts.
+  grade: ESTIMATED
+- item_code: '690119'
+  label: Computer software
+  branch: HHFURNSH
+  is_goods: false
+  hs6: null
+  mapping_note: Households now buy software as downloads or subscriptions, which are
+    access rather than a traded physical product.
+  grade: ESTIMATED
+- item_code: '690120'
+  label: Computer accessories
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '847330'
+  mapping_note: Covers keyboards, mice, cables and other computer parts and accessories
+    that are traded physical goods.
+  grade: ESTIMATED
+- item_code: '320511'
+  label: Electric floor cleaning equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '850980'
+  mapping_note: Electric floor cleaning equipment such as vacuum cleaners and polishers
+    falls among other electromechanical domestic appliances traded as household machines.
+  grade: ESTIMATED
+- item_code: '280110'
+  label: Bathroom linens
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '630260'
+  mapping_note: Bathroom linens like towels and washcloths are classified with toilet
+    and kitchen linen of terry fabric.
+  grade: ESTIMATED
+- item_code: '320120'
+  label: Window coverings
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '630419'
+  mapping_note: Household window coverings such as curtains and drapes are textile
+    furnishing articles classified under other made-up furnishing goods.
+  grade: ESTIMATED
+- item_code: '320904'
+  label: Closet and storage items
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '392310'
+  mapping_note: Closet organizers and storage bins are typically molded plastic boxes
+    and containers that fall under plastic packing or storage containers.
+  grade: ESTIMATED
+- item_code: '320150'
+  label: Outdoor equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940360'
+  mapping_note: Outdoor equipment purchases are dominated by patio and garden furniture,
+    which falls under other wooden furniture.
+  grade: ESTIMATED
+- item_code: '320140'
+  label: Laundry and cleaning equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '845011'
+  mapping_note: Laundry equipment bought by households consists mainly of washing
+    machines covered by this heading.
+  grade: ESTIMATED
+- item_code: '320902'
+  label: Hand tools
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '820559'
+  mapping_note: Household hand tools such as wrenches and pliers are captured among
+    other handtools in heading 8205.
+  grade: ESTIMATED
+- item_code: '290320'
+  label: Living room tables
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940360'
+  mapping_note: Living room tables are wooden household furniture traded under this
+    heading.
+  grade: ESTIMATED
+- item_code: '300322'
+  label: Microwave ovens (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '851650'
+  mapping_note: Microwave ovens are specifically enumerated in heading 8516 regardless
+    of housing tenure.
+  grade: ESTIMATED
+- item_code: '320901'
+  label: Office furniture for home use
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940330'
+  mapping_note: Home office desks and chairs are wooden furniture designed for office
+    use even when placed in residences.
+  grade: ESTIMATED
+- item_code: '300216'
+  label: Clothes washers or dryers (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '845011'
+  mapping_note: Renters buy the same clothes washing machines classified under this
+    heading as owners do.
+  grade: ESTIMATED
+- item_code: '300111'
+  label: Refrigerators and freezers (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '841810'
+  mapping_note: Refrigerators and freezers are explicitly listed in heading 8418 irrespective
+    of whether the buyer rents.
+  grade: ESTIMATED
+- item_code: '320522'
+  label: Portable heating and cooling equipment
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '841581'
+  mapping_note: Portable cooling units are self-contained air conditioning machines
+    covered by this subheading.
+  grade: ESTIMATED
+- item_code: '690245'
+  label: Other household appliances (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '850980'
+  mapping_note: Small miscellaneous electric household appliances are grouped under
+    other electromechanical domestic appliances.
+  grade: ESTIMATED
+- item_code: '290420'
+  label: Infants' furniture
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940350'
+  mapping_note: Cribs and infant bedroom pieces are wooden bedroom furniture traded
+    under this heading.
+  grade: ESTIMATED
+- item_code: '280210'
+  label: Curtains and draperies
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '630312'
+  mapping_note: Curtains and draperies made of synthetic textiles are directly specified
+    by this subheading.
+  grade: ESTIMATED
+- item_code: '300900'
+  label: Miscellaneous household appliances
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '850980'
+  mapping_note: Miscellaneous small household appliances are electromechanical domestic
+    machines under this residual code.
+  grade: ESTIMATED
+- item_code: '320330'
+  label: Flatware
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '821520'
+  mapping_note: Household flatware sets are stainless steel cutlery classified in
+    heading 8215.
+  grade: ESTIMATED
+- item_code: '280220'
+  label: Slipcovers and decorative pillows
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '940490'
+  mapping_note: Decorative pillows are classified as cushions and similar stuffed
+    furnishings under this heading.
+  grade: ESTIMATED
+- item_code: '280140'
+  label: Kitchen, dining room, and other linens
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '630260'
+  mapping_note: Kitchen and dining linens such as tablecloths and towels fall under
+    made-up terry or other woven textile articles.
+  grade: ESTIMATED
+- item_code: '300412'
+  label: Window air conditioners (owned home)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '841510'
+  mapping_note: Window air conditioners are self-contained air conditioning machines
+    within this heading.
+  grade: ESTIMATED
+- item_code: '320512'
+  label: Sewing machines
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '845210'
+  mapping_note: Household sewing machines are covered by this heading for sewing machine
+    units.
+  grade: ESTIMATED
+- item_code: '300321'
+  label: Microwave ovens (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '851650'
+  mapping_note: Microwave ovens are domestic electrothermic cooking appliances under
+    this code.
+  grade: ESTIMATED
+- item_code: '340904'
+  label: Rental of furniture
+  branch: HHFURNSH
+  is_goods: false
+  hs6: null
+  mapping_note: Renting furniture pays for temporary use of goods rather than acquiring
+    a traded product.
+  grade: ESTIMATED
+- item_code: '690117'
+  label: Portable memory
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '847170'
+  mapping_note: Portable memory such as USB flash drives and external storage devices
+    are classified as storage units for automatic data processing machines.
+  grade: ESTIMATED
+- item_code: '690116'
+  label: Internet services away from home
+  branch: HHFURNSH
+  is_goods: false
+  hs6: null
+  mapping_note: Internet access is a subscription service providing connectivity rather
+    than a physical good.
+  grade: ESTIMATED
+- item_code: '300311'
+  label: Cooking stoves and ovens (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '851660'
+  mapping_note: Cooking stoves and ovens are domestic electrothermic cooking equipment
+    under this heading.
+  grade: ESTIMATED
+- item_code: '300411'
+  label: Window air conditioners (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '841510'
+  mapping_note: Window air conditioners purchased by renters are the same self-contained
+    cooling machines as for owners.
+  grade: ESTIMATED
+- item_code: '690230'
+  label: Business equipment for home use
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '847130'
+  mapping_note: Home business equipment most commonly consists of portable automatic
+    data processing machines such as laptops.
+  grade: ESTIMATED
+- item_code: '690244'
+  label: Other household appliances (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '850980'
+  mapping_note: Miscellaneous small household appliances not elsewhere classified
+    fall under other electromechanical domestic appliances.
+  grade: ESTIMATED
+- item_code: '230117'
+  label: Dishwashers (built-in), garbage disposals, and range hoods (renter)
+  branch: HHFURNSH
+  is_goods: true
+  hs6: '842211'
+  mapping_note: Built-in dishwashers are household dishwashing machines under this
+    heading.
+  grade: ESTIMATED
+- item_code: '330510'
+  label: Miscellaneous household products
+  branch: HKPGSUPP
+  is_goods: true
+  hs6: '340590'
+  mapping_note: Miscellaneous household products such as polishes and cleaners fit
+    under other polishing preparations.
+  grade: ESTIMATED
+- item_code: '330119'
+  label: Laundry and cleaning products
+  branch: HKPGSUPP
+  is_goods: true
+  hs6: '340220'
+  mapping_note: Household laundry detergents and cleaning preparations are physical
+    retail products classified under surface-active washing and cleaning agents.
+  grade: ESTIMATED
+- item_code: '330310'
+  label: Cleansing and toilet tissue, paper towels, and napkins
+  branch: HKPGSUPP
+  is_goods: true
+  hs6: '481810'
+  mapping_note: Toilet tissue and related household paper products are sanitary paper
+    of cellulose under this code.
+  grade: ESTIMATED
+- item_code: '330610'
+  label: Lawn and garden supplies
+  branch: HKPGSUPP
+  is_goods: true
+  hs6: '310100'
+  mapping_note: Lawn and garden supplies commonly include fertilizers classified under
+    animal or vegetable fertilizers.
+  grade: ESTIMATED
+- item_code: '330410'
+  label: Stationery, stationery supplies, and gift wrap
+  branch: HKPGSUPP
+  is_goods: true
+  hs6: '482020'
+  mapping_note: Stationery supplies consist largely of paper articles such as notebooks
+    and exercise books.
+  grade: ESTIMATED
+- item_code: '340110'
+  label: Postage
+  branch: HKPGSUPP
+  is_goods: false
+  hs6: null
+  mapping_note: Postage buys mail delivery service rather than any physical traded
+    product.
+  grade: ESTIMATED
+- item_code: '340120'
+  label: Delivery services
+  branch: HKPGSUPP
+  is_goods: false
+  hs6: null
+  mapping_note: Delivery services pay for transport labor and logistics rather than
+    acquiring a good.
+  grade: ESTIMATED
+- item_code: '410130'
+  label: Infant underwear
+  branch: INFANT
+  is_goods: true
+  hs6: '611120'
+  mapping_note: Infant underwear is typically knitted cotton garments for babies,
+    covered by the knitted babies' garments heading.
+  grade: ESTIMATED
+- item_code: '410119'
+  label: Infant's and toddler's outerwear, dresses, nightwear, and accessories
+  branch: INFANT
+  is_goods: true
+  hs6: '611190'
+  mapping_note: Infant and toddler outerwear and dresses are mostly knitted apparel,
+    so the residual knitted babies' garments code fits best.
+  grade: ESTIMATED
+- item_code: '550110'
+  label: Eyeglasses and contact lenses
+  branch: MEDSUPPL
+  is_goods: true
+  hs6: '900490'
+  mapping_note: Eyeglasses are framed corrective lenses, classified under spectacles
+    and goggles other than sunglasses.
+  grade: ESTIMATED
+- item_code: '550350'
+  label: Purchase/rental of supportive and convalescent medical equipment
+  branch: MEDSUPPL
+  is_goods: true
+  hs6: '940290'
+  mapping_note: Supportive and convalescent equipment such as wheelchairs and hospital
+    beds falls under medical furniture and mechanically operated devices.
+  grade: ESTIMATED
+- item_code: '550310'
+  label: Topicals and dressings
+  branch: MEDSUPPL
+  is_goods: true
+  hs6: '300510'
+  mapping_note: Topicals and dressings include adhesive wound dressings and medicated
+    pads, which are wadding, gauze, and similar medical articles.
+  grade: ESTIMATED
+- item_code: '550340'
+  label: Hearing aids
+  branch: MEDSUPPL
+  is_goods: true
+  hs6: '902140'
+  mapping_note: Hearing aids are worn hearing appliances explicitly listed in heading
+    9021.
+  grade: ESTIMATED
+- item_code: '360420'
+  label: Men's shirts, sweaters, and vests
+  branch: MENBOYS
+  is_goods: true
+  hs6: '610510'
+  mapping_note: Men's shirts and sweaters are predominantly knitted cotton apparel,
+    so knitted men's cotton shirts covers most purchases.
+  grade: ESTIMATED
+- item_code: '360513'
+  label: Men's pants and shorts
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620342'
+  mapping_note: Men's pants and shorts are usually woven cotton trousers, matching
+    the woven men's cotton trousers code.
+  grade: ESTIMATED
+- item_code: '360330'
+  label: Men's accessories
+  branch: MENBOYS
+  is_goods: true
+  hs6: '621710'
+  mapping_note: Men's accessories like ties, belts, and gloves fall under made-up
+    clothing accessories.
+  grade: ESTIMATED
+- item_code: '360210'
+  label: Men's coats and jackets
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620193'
+  mapping_note: Men's coats and jackets are commonly synthetic-fiber anoraks and similar
+    outerwear.
+  grade: ESTIMATED
+- item_code: '360110'
+  label: Men's suits
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620311'
+  mapping_note: Men's suits are wool or wool-blend tailored ensembles classified under
+    woven wool suits.
+  grade: ESTIMATED
+- item_code: '370125'
+  label: Boys' shirts and sweaters
+  branch: MENBOYS
+  is_goods: true
+  hs6: '610910'
+  mapping_note: Boys' shirts and sweaters are largely cotton T-shirts and knit tops,
+    captured by knitted cotton T-shirts and singlets.
+  grade: ESTIMATED
+- item_code: '370110'
+  label: Boys' coats and jackets
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620192'
+  mapping_note: Boys' coats and jackets are often water-resistant synthetic anoraks
+    and windbreakers.
+  grade: ESTIMATED
+- item_code: '370220'
+  label: Boys' accessories
+  branch: MENBOYS
+  is_goods: true
+  hs6: '621710'
+  mapping_note: Boys' accessories such as ties, scarves, and gloves are made-up clothing
+    accessories.
+  grade: ESTIMATED
+- item_code: '370902'
+  label: Boys' costumes
+  branch: MENBOYS
+  is_goods: true
+  hs6: '950590'
+  mapping_note: Children's dress-up costumes are festive or novelty wearing apparel,
+    which falls under the festive articles heading rather than ordinary clothing.
+  grade: ESTIMATED
+- item_code: '360120'
+  label: Men's sportcoats and tailored jackets
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620312'
+  mapping_note: Sportcoats and tailored jackets are woven blazers, typically of synthetic
+    fibers, in the suit-type jacket category.
+  grade: ESTIMATED
+- item_code: '360901'
+  label: Men's uniforms
+  branch: MENBOYS
+  is_goods: true
+  hs6: '621133'
+  mapping_note: Men's uniforms are workwear garments of man-made fibers, covered by
+    woven men's garments of synthetic fibers.
+  grade: ESTIMATED
+- item_code: '360902'
+  label: Men's costumes
+  branch: MENBOYS
+  is_goods: true
+  hs6: '611430'
+  mapping_note: Costumes are knitted garments of man-made fibres worn by men, so they
+    fall under apparel imports of that fabric type.
+  grade: ESTIMATED
+- item_code: '370903'
+  label: Boys' uniforms
+  branch: MENBOYS
+  is_goods: true
+  hs6: '621133'
+  mapping_note: Boys' uniforms are durable work-style garments usually made from man-made
+    fiber fabrics.
+  grade: ESTIMATED
+- item_code: '430120'
+  label: Jewelry
+  branch: OTHAPPRL
+  is_goods: true
+  hs6: '711319'
+  mapping_note: Jewelry purchased by households is mostly precious metal jewelry whether
+    or not set with stones.
+  grade: ESTIMATED
+- item_code: '440120'
+  label: Coin-operated apparel laundry and dry cleaning
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Households pay for laundering labour at coin-operated machines, a
+    service with no traded physical product.
+  grade: ESTIMATED
+- item_code: '440210'
+  label: Apparel laundry and dry cleaning not coin-operated
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Non coin-operated laundry and dry cleaning is paid cleaning work on
+    garments the household already owns.
+  grade: ESTIMATED
+- item_code: '420115'
+  label: Material and supplies for sewing, needlework, and quilting (includes household
+    items)
+  branch: OTHAPPRL
+  is_goods: true
+  hs6: '540710'
+  mapping_note: Sewing and needlework purchases include thread, yarn, and fabric that
+    cross borders as textile inputs for home craft production.
+  grade: ESTIMATED
+- item_code: '430110'
+  label: Watches
+  branch: OTHAPPRL
+  is_goods: true
+  hs6: '910211'
+  mapping_note: A purchased watch is a durable physical timepiece classified under
+    wrist watch headings in trade statistics.
+  grade: ESTIMATED
+- item_code: '440150'
+  label: Watch and jewelry repair
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Watch and jewelry repair pays a jeweler's labour to fix items the
+    household already owns.
+  grade: ESTIMATED
+- item_code: '440130'
+  label: Alteration, repair, and tailoring of apparel and accessories
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Alteration and tailoring charges compensate tailoring work performed
+    on existing garments rather than acquiring new goods.
+  grade: ESTIMATED
+- item_code: '440140'
+  label: Clothing rental
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Clothing rental grants temporary access to garments without transferring
+    ownership of any imported product.
+  grade: ESTIMATED
+- item_code: '440110'
+  label: Shoe repair and other shoe services
+  branch: OTHAPPRL
+  is_goods: false
+  hs6: null
+  mapping_note: Shoe repair is cobbler labour applied to footwear the household already
+    possesses.
+  grade: ESTIMATED
+- item_code: '440900'
+  label: Clothing storage
+  branch: OTHAPPRL
+  is_goods: true
+  hs6: '630790'
+  mapping_note: Clothing storage spending covers physical products such as garment
+    bags, boxes, and organizers traded as made-up textile articles.
+  grade: ESTIMATED
+- item_code: '640310'
+  label: Cosmetics, perfume, and bath preparations
+  branch: PERSPROD
+  is_goods: true
+  hs6: '330300'
+  mapping_note: Perfume purchases are bottled fragrance preparations that move in
+    international trade under perfume headings.
+  grade: ESTIMATED
+- item_code: '640119'
+  label: Products for the hair
+  branch: PERSPROD
+  is_goods: true
+  hs6: '330510'
+  mapping_note: Hair products such as shampoo and conditioner are cosmetic preparations
+    shipped across borders as tradeable chemicals.
+  grade: ESTIMATED
+- item_code: '640219'
+  label: Nonelectric dental and shaving products
+  branch: PERSPROD
+  is_goods: true
+  hs6: '821210'
+  mapping_note: Nonelectric shaving purchases center on razor blades and safety razors,
+    which are traded metal implements.
+  grade: ESTIMATED
+- item_code: '640410'
+  label: Deodorants, feminine hygiene, and miscellaneous personal care
+  branch: PERSPROD
+  is_goods: true
+  hs6: '330720'
+  mapping_note: Deodorants and similar personal care items are manufactured chemical
+    preparations traded internationally.
+  grade: ESTIMATED
+- item_code: '640420'
+  label: Electric personal care appliances
+  branch: PERSPROD
+  is_goods: true
+  hs6: '851631'
+  mapping_note: Electric personal care appliances include hair dryers and curling
+    irons classified as electrothermic domestic appliances.
+  grade: ESTIMATED
+- item_code: '640130'
+  label: Wigs and hairpieces
+  branch: PERSPROD
+  is_goods: true
+  hs6: '670411'
+  mapping_note: Wigs and hairpieces are finished headgear articles of synthetic or
+    human hair that are traded goods.
+  grade: ESTIMATED
+- item_code: '620420'
+  label: Vet services
+  branch: PETSPLAY
+  is_goods: false
+  hs6: null
+  mapping_note: Veterinary services pay for professional animal medical care, not
+    for any physical product.
+  grade: ESTIMATED
+- item_code: '610310'
+  label: Pet food
+  branch: PETSPLAY
+  is_goods: true
+  hs6: '230910'
+  mapping_note: Pet food consists of prepared dog and cat food formulations that are
+    widely traded commodities.
+  grade: ESTIMATED
+- item_code: '610320'
+  label: Pet purchase, supplies, and medicine
+  branch: PETSPLAY
+  is_goods: true
+  hs6: '420100'
+  mapping_note: Pet supplies such as collars, leashes, and harnesses fall under saddlery
+    and harness trade classifications.
+  grade: ESTIMATED
+- item_code: '610110'
+  label: Toys, games, arts and crafts, and tricycles
+  branch: PETSPLAY
+  is_goods: true
+  hs6: '950370'
+  mapping_note: This category is dominated by physical toys and play items purchased
+    by households, which fall under other toys in HS chapter 95.
+  grade: ESTIMATED
+- item_code: '620410'
+  label: Pet services
+  branch: PETSPLAY
+  is_goods: false
+  hs6: null
+  mapping_note: Pet services cover grooming, boarding, and training labour rather
+    than purchased physical goods.
+  grade: ESTIMATED
+- item_code: '610120'
+  label: Playground equipment
+  branch: PETSPLAY
+  is_goods: true
+  hs6: '950691'
+  mapping_note: Playground equipment such as swings and slides falls under articles
+    and equipment for general physical exercise and play.
+  grade: ESTIMATED
+- item_code: '610140'
+  label: Stamp and coin collecting
+  branch: PETSPLAY
+  is_goods: true
+  hs6: '970400'
+  mapping_note: Collectors buy postage stamps as physical collectible items, which
+    fall under the numismatic and philatelic collectors' pieces heading.
+  grade: ESTIMATED
+- item_code: '590230'
+  label: Books, digital books, or book subscriptions
+  branch: READING
+  is_goods: false
+  hs6: null
+  mapping_note: Digital books and subscriptions are licensed content access, not a
+    physical product crossing borders.
+  grade: ESTIMATED
+- item_code: '590210'
+  label: Magazines
+  branch: READING
+  is_goods: true
+  hs6: '490290'
+  mapping_note: Printed magazines are physical periodicals classified under other
+    printed periodicals.
+  grade: ESTIMATED
+- item_code: '690118'
+  label: Digital book readers
+  branch: READING
+  is_goods: true
+  hs6: '847130'
+  mapping_note: E-book readers are portable data processing devices with display screens
+    imported as electronics.
+  grade: ESTIMATED
+- item_code: '590110'
+  label: Newspapers
+  branch: READING
+  is_goods: true
+  hs6: '490210'
+  mapping_note: Printed newspapers are physical periodical publications appearing
+    at least four times a week.
+  grade: ESTIMATED
+- item_code: '590220'
+  label: Books through book clubs
+  branch: READING
+  is_goods: true
+  hs6: '490199'
+  mapping_note: Books bought through book clubs are physical printed books in single
+    or bound volumes.
+  grade: ESTIMATED
+- item_code: '630110'
+  label: Cigarettes
+  branch: TOBACCO
+  is_goods: true
+  hs6: '240220'
+  mapping_note: Cigarettes are manufactured tobacco products containing tobacco in
+    cigarette form.
+  grade: ESTIMATED
+- item_code: '630210'
+  label: Other tobacco products
+  branch: TOBACCO
+  is_goods: true
+  hs6: '240399'
+  mapping_note: Other tobacco products such as chewing tobacco and pipe tobacco are
+    other manufactured tobacco.
+  grade: ESTIMATED
+- item_code: '630900'
+  label: Marijuana
+  branch: TOBACCO
+  is_goods: true
+  hs6: '121190'
+  mapping_note: Recreational marijuana is a physical plant product purchased by the
+    household, and dried cannabis falls among plants and parts of plants classified
+    for pharmaceutical or similar uses.
+  grade: ESTIMATED
+- item_code: '630220'
+  label: Smoking accessories
+  branch: TOBACCO
+  is_goods: true
+  hs6: '961380'
+  mapping_note: Households buying smoking accessories typically purchase cigarette
+    lighters and similar physical items classified under heading 9613.
+  grade: ESTIMATED
+- item_code: '270310'
+  label: Cable and satellite television services
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Cable and satellite television is a paid access service with no physical
+    product acquired.
+  grade: ESTIMATED
+- item_code: '310243'
+  label: Rental, streaming, and downloading videos
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Video rental, streaming, and downloading are access to content, not
+    a traded physical good.
+  grade: ESTIMATED
+- item_code: '310140'
+  label: Televisions
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852812'
+  mapping_note: Household televisions are colour reception apparatus for television,
+    which this heading covers.
+  grade: ESTIMATED
+- item_code: '310350'
+  label: Streaming and downloading audio
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Streaming and downloading audio is a digital access service with no
+    physical good.
+  grade: ESTIMATED
+- item_code: '610130'
+  label: Musical instruments and accessories
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '920790'
+  mapping_note: Musical instruments and their accessories are imported as musical
+    instruments and parts.
+  grade: ESTIMATED
+- item_code: '310332'
+  label: Sound equipment accessories
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '851830'
+  mapping_note: Sound equipment accessories such as headphones and microphones are
+    audio apparatus parts and accessories.
+  grade: ESTIMATED
+- item_code: '310232'
+  label: Video game hardware and accessories
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '847150'
+  mapping_note: Game consoles and controllers are electronic processing devices with
+    input units, so they fall under automatic data processing machine headings rather
+    than toy classifications.
+  grade: ESTIMATED
+- item_code: '310335'
+  label: Miscellaneous video equipment
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852821'
+  mapping_note: Covers video monitors and display units, which are the physical traded
+    products making up miscellaneous video equipment purchases.
+  grade: ESTIMATED
+- item_code: '270311'
+  label: Satellite radio services
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Satellite radio is a subscription broadcast service, not a physical
+    product.
+  grade: ESTIMATED
+- item_code: '310231'
+  label: Video game software
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852390'
+  mapping_note: Video game software is typically sold on physical discs or cartridges,
+    which are recorded media for sound or other phenomena not elsewhere specified.
+  grade: ESTIMATED
+- item_code: '310316'
+  label: Stereos, radios, speakers, and sound components including those in vehicles
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '851822'
+  mapping_note: Household purchases of speakers and sound reproduction equipment fall
+    under loudspeakers and audio apparatus.
+  grade: ESTIMATED
+- item_code: '620930'
+  label: Online gaming services
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Online gaming is an access-based service with no physical product
+    crossing borders.
+  grade: ESTIMATED
+- item_code: '310331'
+  label: Miscellaneous sound equipment
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '851830'
+  mapping_note: Miscellaneous sound equipment such as amplifiers and mixers is covered
+    by this heading for audio electronic apparatus.
+  grade: ESTIMATED
+- item_code: '310340'
+  label: CDs, records, and audio tapes
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852390'
+  mapping_note: Physical recorded media such as CDs, vinyl records, and cassette tapes
+    are traded goods captured under the residual heading for recorded media.
+  grade: ESTIMATED
+- item_code: '340610'
+  label: Repair of televisions, radio, and sound equipment
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Repair of electronics is a labor service where the household pays
+    for work rather than a product.
+  grade: ESTIMATED
+- item_code: '310400'
+  label: Applications, games, and ringtones for handheld devices
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Apps, games, and ringtones are downloaded digital content, not a physical
+    traded good.
+  grade: ESTIMATED
+- item_code: '620904'
+  label: Rental and repair of musical instruments
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Rental and repair involve access to or work on instruments, not acquisition
+    of a new physical good.
+  grade: ESTIMATED
+- item_code: '310210'
+  label: VCR's and video disc players
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852190'
+  mapping_note: Video disc players are physical playback devices under apparatus for
+    recording or reproducing video.
+  grade: ESTIMATED
+- item_code: '310220'
+  label: Video cassettes, tapes, and discs
+  branch: TVAUDIO
+  is_goods: true
+  hs6: '852390'
+  mapping_note: Recorded video cassettes, tapes, and discs are physical media carrying
+    audiovisual content, covered by the residual heading for other recorded media.
+  grade: ESTIMATED
+- item_code: '620918'
+  label: Rental of video software
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Renting video software grants temporary access without acquiring a
+    physical product.
+  grade: ESTIMATED
+- item_code: '690320'
+  label: Installation of televisions
+  branch: TVAUDIO
+  is_goods: false
+  hs6: null
+  mapping_note: Installation of televisions is a service consisting of labor performed
+    in the home.
+  grade: ESTIMATED
+- item_code: '460901'
+  label: Used trucks
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '870324'
+  mapping_note: Used trucks. Same petrol large-engine passenger-vehicle code as new
+    trucks, for the same reason.
+  grade: ESTIMATED
+- item_code: '450210'
+  label: New trucks
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '870324'
+  mapping_note: New trucks. BLS counts pickups, SUVs and vans here. Most are classified
+    as passenger vehicles under 8703 with large petrol engines, so 870324 (petrol,
+    over 3000cc) represents the category better than the diesel goods-vehicle code
+    870421. Pickups proper fall under 870431.
+  grade: ESTIMATED
+- item_code: '460110'
+  label: Used cars
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '870323'
+  mapping_note: 'Used cars. Same petrol passenger-car code as new cars: the second-hand
+    fleet is the new fleet a few years on, so its composition by engine type is the
+    same.'
+  grade: ESTIMATED
+- item_code: '450110'
+  label: New cars
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '870323'
+  mapping_note: New cars. The US household fleet is overwhelmingly spark-ignition
+    petrol, so 870323 (petrol, 1500 to 3000cc) represents it, not the compression-ignition
+    diesel code 870332 originally assigned.
+  grade: ESTIMATED
+- item_code: '450220'
+  label: New motorcycles
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '871120'
+  mapping_note: New motorcycles are two-wheeled motor vehicles classified under motorcycles
+    with reciprocating engines.
+  grade: ESTIMATED
+- item_code: '460902'
+  label: Used motorcycles
+  branch: VEHPURCH
+  is_goods: true
+  hs6: '871120'
+  mapping_note: Used motorcycles remain physical motor vehicles traded under the motorcycle
+    heading.
+  grade: ESTIMATED
+- item_code: '380319'
+  label: Women's tops
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '610432'
+  mapping_note: Women's knitted tops such as blouses and shirts are apparel goods
+    under women's knit upper garments.
+  grade: ESTIMATED
+- item_code: '380339'
+  label: Women's skirts, pants, and shorts
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620462'
+  mapping_note: Women's trousers, skirts, and shorts of cotton or other fabric are
+    woven apparel bottoms.
+  grade: ESTIMATED
+- item_code: '380901'
+  label: Women's accessories
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '621710'
+  mapping_note: Women's fashion accessories such as belts, scarves, and gloves are
+    classified as made-up textile accessories of heading 6217.
+  grade: ESTIMATED
+- item_code: '380210'
+  label: Women's dresses
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620442'
+  mapping_note: Women's dresses are typically cotton or synthetic woven garments falling
+    under the dress provisions of heading 6204.
+  grade: ESTIMATED
+- item_code: '380110'
+  label: Women's coats and jackets
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620212'
+  mapping_note: Women's outerwear coats and jackets are anoraks and similar windproof
+    garments classified in heading 6202.
+  grade: ESTIMATED
+- item_code: '390210'
+  label: Girls' shirts, blouses, sweaters, and vests
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620520'
+  mapping_note: Girls' shirts and blouses are woven upper-body garments covered by
+    heading 6205.
+  grade: ESTIMATED
+- item_code: '390223'
+  label: Girls' skirts, pants, and shorts
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620462'
+  mapping_note: Girls' trousers, shorts, and skirts are woven lower-body garments
+    within heading 6204.
+  grade: ESTIMATED
+- item_code: '380430'
+  label: Women's hosiery
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '611599'
+  mapping_note: Purchased hosiery is a knitted textile garment crossing borders as
+    a traded good, so it falls under the pantyhose and stockings heading for materials
+    not elsewhere specified.
+  grade: ESTIMATED
+- item_code: '390322'
+  label: Girls' accessories
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '621710'
+  mapping_note: Girls' accessories like hair ribbons, gloves, and scarves are made-up
+    textile accessories under heading 6217.
+  grade: ESTIMATED
+- item_code: '390120'
+  label: Girls' dresses and suits
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620442'
+  mapping_note: Girls' dresses fall under the dress provisions of heading 6204 alongside
+    women's dresses.
+  grade: ESTIMATED
+- item_code: '390110'
+  label: Girls' coats and jackets
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620292'
+  mapping_note: Girls' coats and jackets are anoraks and similar outerwear classified
+    in heading 6202.
+  grade: ESTIMATED
+- item_code: '390901'
+  label: Girls' uniforms
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620990'
+  mapping_note: School uniforms for girls are children's garments of other materials
+    captured in heading 6209.
+  grade: ESTIMATED
+- item_code: '390902'
+  label: Girls' costumes
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '621410'
+  mapping_note: Children's dress-up and disguise costumes are special woven garments
+    classified under the HS heading for shawls, scarves, veils and similar apparel
+    articles.
+  grade: ESTIMATED
+- item_code: '380510'
+  label: Women's suits
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620412'
+  mapping_note: Women's skirted suit ensembles are classified as suits of heading
+    6204.
+  grade: ESTIMATED
+- item_code: FOODHOME_RESIDUAL
+  label: Suppressed food-at-home detail
+  branch: FOODHOME
+  is_goods: true
+  hs6: '210690'
+  mapping_note: BLS suppresses the underlying leaf detail for part of the food-at-home
+    branch, so this residual carries the unattributed spending explicitly rather than
+    scaling it across the published leaves; HS 210690 (food preparations n.e.s.) stands
+    in for the mixed suppressed detail.
+  grade: ESTIMATED
+- item_code: MENBOYS_RESIDUAL
+  label: Suppressed men's and boys' apparel detail
+  branch: MENBOYS
+  is_goods: true
+  hs6: '620342'
+  mapping_note: BLS suppresses the underlying leaf detail for part of the men's and
+    boys' apparel branch, so this residual carries the unattributed spending explicitly
+    rather than scaling it across the published leaves; HS 620342 (men's or boys'
+    cotton trousers) is representative of the branch.
+  grade: ESTIMATED
+- item_code: WMNSGRLS_RESIDUAL
+  label: Suppressed women's and girls' apparel detail
+  branch: WMNSGRLS
+  is_goods: true
+  hs6: '620429'
+  mapping_note: BLS suppresses the underlying leaf detail for part of the women's
+    and girls' apparel branch, so this residual carries the unattributed spending
+    explicitly rather than scaling it across the published leaves; HS 620429 (women's
+    or girls' ensembles of textile materials) is representative of the branch.
+  grade: ESTIMATED

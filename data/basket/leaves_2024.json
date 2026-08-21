@@ -1390,5 +1390,23 @@
     "label": "Women's suits",
     "branch": "WMNSGRLS",
     "dollars": 1.0
+  },
+  {
+    "item_code": "FOODHOME_RESIDUAL",
+    "label": "Suppressed food-at-home detail",
+    "branch": "FOODHOME",
+    "dollars": 30.0
+  },
+  {
+    "item_code": "MENBOYS_RESIDUAL",
+    "label": "Suppressed men's and boys' apparel detail",
+    "branch": "MENBOYS",
+    "dollars": 101.0
+  },
+  {
+    "item_code": "WMNSGRLS_RESIDUAL",
+    "label": "Suppressed women's and girls' apparel detail",
+    "branch": "WMNSGRLS",
+    "dollars": 100.0
   }
 ]

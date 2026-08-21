@@ -1,0 +1,2786 @@
+{
+  "200310": {
+    "leaf": {
+      "item_code": "200310",
+      "label": "Wine",
+      "branch": "ALCHOME",
+      "dollars": 117.0
+    },
+    "is_goods": true,
+    "hs6": "220421",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buy bottled wine in containers of two litres or less, which falls under sparkling-free grape wine in still wine heading 2204."
+  },
+  "200119": {
+    "leaf": {
+      "item_code": "200119",
+      "label": "Beer, ale, and other malt beverage",
+      "branch": "ALCHOME",
+      "dollars": 90.0
+    },
+    "is_goods": true,
+    "hs6": "220300",
+    "grade": "ESTIMATED",
+    "mapping_note": "Beer, ale, and malt beverages are brewed from malt and classified as beer made from malt under heading 2203."
+  },
+  "200219": {
+    "leaf": {
+      "item_code": "200219",
+      "label": "Distilled spirits",
+      "branch": "ALCHOME",
+      "dollars": 61.0
+    },
+    "is_goods": true,
+    "hs6": "220830",
+    "grade": "ESTIMATED",
+    "mapping_note": "Distilled spirits such as whisky, rum, gin, and vodka are covered by the whiskies and other spirits category within distilled alcoholic beverages."
+  },
+  "540000": {
+    "leaf": {
+      "item_code": "540000",
+      "label": "Prescription drugs",
+      "branch": "DRUGS",
+      "dollars": 381.0
+    },
+    "is_goods": true,
+    "hs6": "300490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Prescription medicines are dosed pharmaceutical products, captured by the residual medicaments category for other packaged drugs."
+  },
+  "550210": {
+    "leaf": {
+      "item_code": "550210",
+      "label": "Nonprescription drugs",
+      "branch": "DRUGS",
+      "dollars": 143.0
+    },
+    "is_goods": true,
+    "hs6": "300490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Over-the-counter remedies are packaged dosed medications without a dedicated subheading, so they fall into other medicaments."
+  },
+  "550219": {
+    "leaf": {
+      "item_code": "550219",
+      "label": "Vitamins and supplements",
+      "branch": "DRUGS",
+      "dollars": 134.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Vitamins and dietary supplements are food preparations not elsewhere specified rather than therapeutic drugs, fitting the residual food preparation heading."
+  },
+  "FRUITVEG": {
+    "leaf": {
+      "item_code": "FRUITVEG",
+      "label": "Fruits and vegetables",
+      "branch": "FOODHOME",
+      "dollars": 953.0
+    },
+    "is_goods": true,
+    "hs6": "081090",
+    "grade": "ESTIMATED",
+    "mapping_note": "This aggregate mixes fresh produce purchases, and other fresh fruit provides a representative traded code for the fruit share of the basket."
+  },
+  "180710": {
+    "leaf": {
+      "item_code": "180710",
+      "label": "Miscellaneous prepared foods",
+      "branch": "FOODHOME",
+      "dollars": 336.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous prepared foods are processed edible preparations that lack their own heading and land in the residual food preparations line."
+  },
+  "POULTRY": {
+    "leaf": {
+      "item_code": "POULTRY",
+      "label": "Poultry",
+      "branch": "FOODHOME",
+      "dollars": 267.0
+    },
+    "is_goods": true,
+    "hs6": "020714",
+    "grade": "ESTIMATED",
+    "mapping_note": "Retail poultry purchases are dominated by chicken cuts and pieces, which are the main traded poultry meat category."
+  },
+  "110410": {
+    "leaf": {
+      "item_code": "110410",
+      "label": "Other fresh fruits",
+      "branch": "FOODHOME",
+      "dollars": 240.0
+    },
+    "is_goods": true,
+    "hs6": "081090",
+    "grade": "ESTIMATED",
+    "mapping_note": "Fresh fruits outside the major named categories are grouped under the other fresh fruit provision of chapter 8."
+  },
+  "180310": {
+    "leaf": {
+      "item_code": "180310",
+      "label": "Potato chips and other snacks",
+      "branch": "FOODHOME",
+      "dollars": 214.0
+    },
+    "is_goods": true,
+    "hs6": "200410",
+    "grade": "ESTIMATED",
+    "mapping_note": "Potato chips are prepared potatoes preserved by frying, which is exactly what heading 2004 covers."
+  },
+  "PROCFRVG": {
+    "leaf": {
+      "item_code": "PROCFRVG",
+      "label": "Processed fruits and vegetables",
+      "branch": "FOODHOME",
+      "dollars": 203.0
+    },
+    "is_goods": true,
+    "hs6": "200899",
+    "grade": "ESTIMATED",
+    "mapping_note": "Processed fruits and vegetables include canned, jarred, and prepared items best represented by the other prepared or preserved produce category."
+  },
+  "100210": {
+    "leaf": {
+      "item_code": "100210",
+      "label": "Cheese",
+      "branch": "FOODHOME",
+      "dollars": 201.0
+    },
+    "is_goods": true,
+    "hs6": "040610",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cheese purchases span many varieties, and fresh unfermented cheese is the leading traded cheese line households buy."
+  },
+  "180220": {
+    "leaf": {
+      "item_code": "180220",
+      "label": "Other frozen prepared foods",
+      "branch": "FOODHOME",
+      "dollars": 163.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Frozen prepared meals are composite edible preparations with no dedicated heading, so they map to other food preparations."
+  },
+  "150110": {
+    "leaf": {
+      "item_code": "150110",
+      "label": "Candy and chewing gum",
+      "branch": "FOODHOME",
+      "dollars": 162.0
+    },
+    "is_goods": true,
+    "hs6": "170490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Candy and chewing gum are sugar confectionery products containing cocoa-free sweeteners, covered by the other sugar confectionery line."
+  },
+  "030110": {
+    "leaf": {
+      "item_code": "030110",
+      "label": "Ground beef",
+      "branch": "FOODHOME",
+      "dollars": 153.0
+    },
+    "is_goods": true,
+    "hs6": "020230",
+    "grade": "ESTIMATED",
+    "mapping_note": "Ground beef is boneless bovine meat, matching the frozen or chilled boneless beef cuts classification."
+  },
+  "170210": {
+    "leaf": {
+      "item_code": "170210",
+      "label": "Other carbonated drinks",
+      "branch": "FOODHOME",
+      "dollars": 152.0
+    },
+    "is_goods": true,
+    "hs6": "220210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Carbonated soft drinks are nonalcoholic beverages with added sugar, which is precisely the scope of waters with added sugar heading 2202."
+  },
+  "090110": {
+    "leaf": {
+      "item_code": "090110",
+      "label": "Fresh milk, all types",
+      "branch": "FOODHOME",
+      "dollars": 141.0
+    },
+    "is_goods": true,
+    "hs6": "040110",
+    "grade": "ESTIMATED",
+    "mapping_note": "Fresh milk of all fat levels corresponds to milk with fat content not exceeding one percent and related fresh milk lines."
+  },
+  "050319": {
+    "leaf": {
+      "item_code": "050319",
+      "label": "Lunchmeats",
+      "branch": "FOODHOME",
+      "dollars": 104.0
+    },
+    "is_goods": true,
+    "hs6": "160100",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sliced deli meats are prepared meat products falling under sausages and similar preparations of meat."
+  },
+  "010210": {
+    "leaf": {
+      "item_code": "010210",
+      "label": "Cereal, breakfast, and granola bars",
+      "branch": "FOODHOME",
+      "dollars": 101.0
+    },
+    "is_goods": true,
+    "hs6": "190490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Breakfast and granola bars are processed cereal-based foods not elsewhere specified."
+  },
+  "040119": {
+    "leaf": {
+      "item_code": "040119",
+      "label": "Bacon, breakfast sausage, and related products",
+      "branch": "FOODHOME",
+      "dollars": 101.0
+    },
+    "is_goods": true,
+    "hs6": "160100",
+    "grade": "ESTIMATED",
+    "mapping_note": "Bacon and breakfast sausage are cured or prepared pork products covered by the sausage and meat preparation heading."
+  },
+  "180510": {
+    "leaf": {
+      "item_code": "180510",
+      "label": "Sauces and gravies",
+      "branch": "FOODHOME",
+      "dollars": 98.0
+    },
+    "is_goods": true,
+    "hs6": "210390",
+    "grade": "ESTIMATED",
+    "mapping_note": "Bottled sauces and gravies are condiment preparations under miscellaneous food preparations."
+  },
+  "170110": {
+    "leaf": {
+      "item_code": "170110",
+      "label": "Cola",
+      "branch": "FOODHOME",
+      "dollars": 95.0
+    },
+    "is_goods": true,
+    "hs6": "220210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cola is a sweetened carbonated soft drink in retail containers."
+  },
+  "190904": {
+    "leaf": {
+      "item_code": "190904",
+      "label": "Food prepared by consumer unit on out of town trips",
+      "branch": "FOODHOME",
+      "dollars": 94.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Food bought for out of town trips is a miscellaneous edible preparation not otherwise classified."
+  },
+  "020310": {
+    "leaf": {
+      "item_code": "020310",
+      "label": "Biscuits and rolls",
+      "branch": "FOODHOME",
+      "dollars": 88.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Biscuits and rolls are baked bread products captured by other bakery wares."
+  },
+  "100410": {
+    "leaf": {
+      "item_code": "100410",
+      "label": "Ice cream and related products",
+      "branch": "FOODHOME",
+      "dollars": 87.0
+    },
+    "is_goods": true,
+    "hs6": "210500",
+    "grade": "ESTIMATED",
+    "mapping_note": "Ice cream is an edible ice preparation regardless of packaging form."
+  },
+  "180410": {
+    "leaf": {
+      "item_code": "180410",
+      "label": "Salt, spices, and other seasonings",
+      "branch": "FOODHOME",
+      "dollars": 75.0
+    },
+    "is_goods": true,
+    "hs6": "210390",
+    "grade": "ESTIMATED",
+    "mapping_note": "Mixed spices and seasonings sold to households fall under sauce and seasoning preparations."
+  },
+  "180611": {
+    "leaf": {
+      "item_code": "180611",
+      "label": "Prepared salads",
+      "branch": "FOODHOME",
+      "dollars": 75.0
+    },
+    "is_goods": true,
+    "hs6": "200490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Prepared salads are preserved or prepared vegetables ready for consumption."
+  },
+  "140219": {
+    "leaf": {
+      "item_code": "140219",
+      "label": "Canned fruits and vegetables",
+      "branch": "FOODHOME",
+      "dollars": 73.0
+    },
+    "is_goods": true,
+    "hs6": "200899",
+    "grade": "ESTIMATED",
+    "mapping_note": "Canned fruits and vegetables are preserved produce in airtight containers."
+  },
+  "040410": {
+    "leaf": {
+      "item_code": "040410",
+      "label": "Other pork",
+      "branch": "FOODHOME",
+      "dollars": 72.0
+    },
+    "is_goods": true,
+    "hs6": "020329",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pork cuts beyond ham and shoulder are fresh or chilled swine meat imports."
+  },
+  "180210": {
+    "leaf": {
+      "item_code": "180210",
+      "label": "Frozen meals",
+      "branch": "FOODHOME",
+      "dollars": 67.0
+    },
+    "is_goods": true,
+    "hs6": "210420",
+    "grade": "ESTIMATED",
+    "mapping_note": "Frozen multi-ingredient meals are homogenized composite food preparations."
+  },
+  "180110": {
+    "leaf": {
+      "item_code": "180110",
+      "label": "Canned and packaged soups",
+      "branch": "FOODHOME",
+      "dollars": 65.0
+    },
+    "is_goods": true,
+    "hs6": "210410",
+    "grade": "ESTIMATED",
+    "mapping_note": "Packaged soups are soup preparations put up for retail sale."
+  },
+  "020410": {
+    "leaf": {
+      "item_code": "020410",
+      "label": "Cakes and cupcakes",
+      "branch": "FOODHOME",
+      "dollars": 64.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cakes and cupcakes are sweet bakery wares outside the cookie categories."
+  },
+  "140349": {
+    "leaf": {
+      "item_code": "140349",
+      "label": "Dried fruits and vegetables",
+      "branch": "FOODHOME",
+      "dollars": 62.0
+    },
+    "is_goods": true,
+    "hs6": "081290",
+    "grade": "ESTIMATED",
+    "mapping_note": "Dried fruits and vegetables are dehydrated produce retained by drying."
+  },
+  "010320": {
+    "leaf": {
+      "item_code": "010320",
+      "label": "Pasta, cornmeal, and other cereal products",
+      "branch": "FOODHOME",
+      "dollars": 61.0
+    },
+    "is_goods": true,
+    "hs6": "190219",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pasta and cornmeal products are milled cereal goods with pasta as the leading item."
+  },
+  "160211": {
+    "leaf": {
+      "item_code": "160211",
+      "label": "Fats and oils",
+      "branch": "FOODHOME",
+      "dollars": 57.0
+    },
+    "is_goods": true,
+    "hs6": "151790",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buy edible fats and oils like vegetable oil and shortening, which are traded under margarine and mixed edible oils."
+  },
+  "030219": {
+    "leaf": {
+      "item_code": "030219",
+      "label": "Roasts",
+      "branch": "FOODHOME",
+      "dollars": 56.0
+    },
+    "is_goods": true,
+    "hs6": "020321",
+    "grade": "ESTIMATED",
+    "mapping_note": "Roasts are fresh or chilled pork cuts, which fall under the frozen pork hams and shoulders heading for meat trade."
+  },
+  "060310": {
+    "leaf": {
+      "item_code": "060310",
+      "label": "Other poultry",
+      "branch": "FOODHOME",
+      "dollars": 54.0
+    },
+    "is_goods": true,
+    "hs6": "010511",
+    "grade": "ESTIMATED",
+    "mapping_note": "Other poultry purchases are live or slaughtered chickens and fowl traded in the poultry chapter of HS."
+  },
+  "110110": {
+    "leaf": {
+      "item_code": "110110",
+      "label": "Apples",
+      "branch": "FOODHOME",
+      "dollars": 53.0
+    },
+    "is_goods": true,
+    "hs6": "080810",
+    "grade": "ESTIMATED",
+    "mapping_note": "Apples are fresh fruit traded internationally under the apples pears and quinces heading."
+  },
+  "120110": {
+    "leaf": {
+      "item_code": "120110",
+      "label": "Potatoes",
+      "branch": "FOODHOME",
+      "dollars": 52.0
+    },
+    "is_goods": true,
+    "hs6": "070190",
+    "grade": "ESTIMATED",
+    "mapping_note": "Potatoes are fresh vegetables classified with other roots and tubers in the vegetable trade chapter."
+  },
+  "170520": {
+    "leaf": {
+      "item_code": "170520",
+      "label": "Tea",
+      "branch": "FOODHOME",
+      "dollars": 51.0
+    },
+    "is_goods": true,
+    "hs6": "090210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Tea purchases are green or black tea leaves imported under the tea heading regardless of packaging."
+  },
+  "030810": {
+    "leaf": {
+      "item_code": "030810",
+      "label": "Other beef",
+      "branch": "FOODHOME",
+      "dollars": 48.0
+    },
+    "is_goods": true,
+    "hs6": "020230",
+    "grade": "ESTIMATED",
+    "mapping_note": "Other beef covers fresh or chilled boneless beef cuts traded under the bovine meat heading."
+  },
+  "120310": {
+    "leaf": {
+      "item_code": "120310",
+      "label": "Tomatoes",
+      "branch": "FOODHOME",
+      "dollars": 48.0
+    },
+    "is_goods": true,
+    "hs6": "070200",
+    "grade": "ESTIMATED",
+    "mapping_note": "Tomatoes are fresh vegetables with their own dedicated HS heading for international trade."
+  },
+  "010310": {
+    "leaf": {
+      "item_code": "010310",
+      "label": "Rice",
+      "branch": "FOODHOME",
+      "dollars": 47.0
+    },
+    "is_goods": true,
+    "hs6": "100630",
+    "grade": "ESTIMATED",
+    "mapping_note": "Rice bought by households is semi-milled or wholly milled rice traded under the rice grain heading."
+  },
+  "020810": {
+    "leaf": {
+      "item_code": "020810",
+      "label": "Frozen and refrigerated bakery products",
+      "branch": "FOODHOME",
+      "dollars": 46.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Frozen and refrigerated bakery products are prepared baked goods covered by the miscellaneous bakery provisions heading."
+  },
+  "180520": {
+    "leaf": {
+      "item_code": "180520",
+      "label": "Baking needs and miscellaneous products",
+      "branch": "FOODHOME",
+      "dollars": 44.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Baking needs and miscellaneous products are food preparations not elsewhere specified, fitting the mixed food preparations heading."
+  },
+  "150310": {
+    "leaf": {
+      "item_code": "150310",
+      "label": "Jams, preserves, and other sweets",
+      "branch": "FOODHOME",
+      "dollars": 43.0
+    },
+    "is_goods": true,
+    "hs6": "200799",
+    "grade": "ESTIMATED",
+    "mapping_note": "Jams preserves and sweets are processed fruit preparations imported as jams jellies and fruit pastes."
+  },
+  "160212": {
+    "leaf": {
+      "item_code": "160212",
+      "label": "Salad dressings",
+      "branch": "FOODHOME",
+      "dollars": 41.0
+    },
+    "is_goods": true,
+    "hs6": "210330",
+    "grade": "ESTIMATED",
+    "mapping_note": "Salad dressings are sauces and condiments traded under the tomato sauce and other sauces heading."
+  },
+  "180620": {
+    "leaf": {
+      "item_code": "180620",
+      "label": "Baby food",
+      "branch": "FOODHOME",
+      "dollars": 40.0
+    },
+    "is_goods": true,
+    "hs6": "210420",
+    "grade": "ESTIMATED",
+    "mapping_note": "Baby food is a prepared food product classified under homogenized composite food preparations for infants."
+  },
+  "020710": {
+    "leaf": {
+      "item_code": "020710",
+      "label": "Sweetrolls, coffee cakes, and doughnuts",
+      "branch": "FOODHOME",
+      "dollars": 38.0
+    },
+    "is_goods": true,
+    "hs6": "190540",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sweetrolls coffee cakes and doughnuts are sweet baked goods falling under rusks and similar baked products."
+  },
+  "040210": {
+    "leaf": {
+      "item_code": "040210",
+      "label": "Pork chops",
+      "branch": "FOODHOME",
+      "dollars": 35.0
+    },
+    "is_goods": true,
+    "hs6": "020312",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pork chops are fresh chilled pork cuts traded under the fresh chilled pork heading."
+  },
+  "120210": {
+    "leaf": {
+      "item_code": "120210",
+      "label": "Lettuce",
+      "branch": "FOODHOME",
+      "dollars": 31.0
+    },
+    "is_goods": true,
+    "hs6": "070519",
+    "grade": "ESTIMATED",
+    "mapping_note": "Lettuce is a fresh leafy vegetable grouped with chicory in the salad vegetable trade heading."
+  },
+  "160320": {
+    "leaf": {
+      "item_code": "160320",
+      "label": "Peanut butter",
+      "branch": "FOODHOME",
+      "dollars": 27.0
+    },
+    "is_goods": true,
+    "hs6": "200811",
+    "grade": "ESTIMATED",
+    "mapping_note": "Peanut butter is a processed nut paste traded under the ground nut preparations heading."
+  },
+  "050110": {
+    "leaf": {
+      "item_code": "050110",
+      "label": "Frankfurters",
+      "branch": "FOODHOME",
+      "dollars": 25.0
+    },
+    "is_goods": true,
+    "hs6": "160100",
+    "grade": "ESTIMATED",
+    "mapping_note": "Frankfurters are prepared sausages of meat falling under processed meat products in chapter 16."
+  },
+  "180420": {
+    "leaf": {
+      "item_code": "180420",
+      "label": "Olives, pickles, and relishes",
+      "branch": "FOODHOME",
+      "dollars": 22.0
+    },
+    "is_goods": true,
+    "hs6": "200190",
+    "grade": "ESTIMATED",
+    "mapping_note": "Olives and pickled vegetables are preserved vegetable preparations classified under prepared vegetables."
+  },
+  "020820": {
+    "leaf": {
+      "item_code": "020820",
+      "label": "Pies, tarts, and turnovers",
+      "branch": "FOODHOME",
+      "dollars": 21.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pies, tarts, and turnovers are baked pastry goods covered by the residual bread and pastry heading."
+  },
+  "170531": {
+    "leaf": {
+      "item_code": "170531",
+      "label": "Other noncarbonated beverages and ice",
+      "branch": "FOODHOME",
+      "dollars": 21.0
+    },
+    "is_goods": true,
+    "hs6": "220210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Noncarbonated beverages are waters and nonalcoholic drinks under the bottled beverage heading."
+  },
+  "180612": {
+    "leaf": {
+      "item_code": "180612",
+      "label": "Prepared desserts",
+      "branch": "FOODHOME",
+      "dollars": 17.0
+    },
+    "is_goods": true,
+    "hs6": "210690",
+    "grade": "ESTIMATED",
+    "mapping_note": "Prepared desserts are miscellaneous edible preparations not elsewhere specified in chapter 21."
+  },
+  "020620": {
+    "leaf": {
+      "item_code": "020620",
+      "label": "Bread and cracker products",
+      "branch": "FOODHOME",
+      "dollars": 8.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Bread and crackers are bakery products grouped with pastries and other bakers wares."
+  },
+  "130119": {
+    "leaf": {
+      "item_code": "130119",
+      "label": "Frozen noncarbonated juices and drinks",
+      "branch": "FOODHOME",
+      "dollars": 3.0
+    },
+    "is_goods": true,
+    "hs6": "210120",
+    "grade": "ESTIMATED",
+    "mapping_note": "Frozen juice concentrates and drink mixes fall under extracts and concentrates for making beverages."
+  },
+  "400310": {
+    "leaf": {
+      "item_code": "400310",
+      "label": "Women's footwear",
+      "branch": "FOOTWEAR",
+      "dollars": 210.0
+    },
+    "is_goods": true,
+    "hs6": "640399",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's footwear is finished footwear classified by gender within the footwear chapter."
+  },
+  "400110": {
+    "leaf": {
+      "item_code": "400110",
+      "label": "Men's footwear",
+      "branch": "FOOTWEAR",
+      "dollars": 154.0
+    },
+    "is_goods": true,
+    "hs6": "640391",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's footwear is finished footwear classified by gender within the footwear chapter."
+  },
+  "400210": {
+    "leaf": {
+      "item_code": "400210",
+      "label": "Boys' footwear",
+      "branch": "FOOTWEAR",
+      "dollars": 55.0
+    },
+    "is_goods": true,
+    "hs6": "640419",
+    "grade": "ESTIMATED",
+    "mapping_note": "Boys' footwear falls under children's sports and casual footwear of textile materials."
+  },
+  "400220": {
+    "leaf": {
+      "item_code": "400220",
+      "label": "Girls' footwear",
+      "branch": "FOOTWEAR",
+      "dollars": 42.0
+    },
+    "is_goods": true,
+    "hs6": "640419",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' footwear falls under children's sports and casual footwear of textile materials."
+  },
+  "320233": {
+    "leaf": {
+      "item_code": "320233",
+      "label": "Clocks and other household decorative items",
+      "branch": "HHFURNSH",
+      "dollars": 214.0
+    },
+    "is_goods": true,
+    "hs6": "910529",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household clocks are timekeeping instruments under the clock heading, with decor items nearby."
+  },
+  "290210": {
+    "leaf": {
+      "item_code": "290210",
+      "label": "Sofas",
+      "branch": "HHFURNSH",
+      "dollars": 195.0
+    },
+    "is_goods": true,
+    "hs6": "940161",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sofas are upholstered seats with padding and coverings of textile materials."
+  },
+  "690111": {
+    "leaf": {
+      "item_code": "690111",
+      "label": "Computers and computer hardware for nonbusiness use",
+      "branch": "HHFURNSH",
+      "dollars": 178.0
+    },
+    "is_goods": true,
+    "hs6": "847130",
+    "grade": "ESTIMATED",
+    "mapping_note": "Consumer computers are portable automatic data processing machines weighing not more than 10 kg."
+  },
+  "290120": {
+    "leaf": {
+      "item_code": "290120",
+      "label": "Other bedroom furniture",
+      "branch": "HHFURNSH",
+      "dollars": 119.0
+    },
+    "is_goods": true,
+    "hs6": "940330",
+    "grade": "ESTIMATED",
+    "mapping_note": "Wooden bedroom furniture such as dressers and bed frames falls under the wooden furniture heading."
+  },
+  "290110": {
+    "leaf": {
+      "item_code": "290110",
+      "label": "Mattresses and springs",
+      "branch": "HHFURNSH",
+      "dollars": 114.0
+    },
+    "is_goods": true,
+    "hs6": "940421",
+    "grade": "ESTIMATED",
+    "mapping_note": "Mattresses with springs are mattress supports and articles of bedding in chapter 94."
+  },
+  "320232": {
+    "leaf": {
+      "item_code": "320232",
+      "label": "Telephones and accessories",
+      "branch": "HHFURNSH",
+      "dollars": 113.0
+    },
+    "is_goods": true,
+    "hs6": "851713",
+    "grade": "ESTIMATED",
+    "mapping_note": "Telephones are communication apparatus, with handsets and headsets classified alongside them."
+  },
+  "300112": {
+    "leaf": {
+      "item_code": "300112",
+      "label": "Refrigerators and freezers (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 105.0
+    },
+    "is_goods": true,
+    "hs6": "841810",
+    "grade": "ESTIMATED",
+    "mapping_note": "Refrigerators and freezers are refrigeration equipment under the combined freezer-refrigerator heading."
+  },
+  "300217": {
+    "leaf": {
+      "item_code": "300217",
+      "label": "Clothes washers or dryers (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 86.0
+    },
+    "is_goods": true,
+    "hs6": "845011",
+    "grade": "ESTIMATED",
+    "mapping_note": "Clothes washers are household laundry machines, with electric dryers classified in the same laundry machinery group."
+  },
+  "320903": {
+    "leaf": {
+      "item_code": "320903",
+      "label": "Indoor plants and fresh flowers",
+      "branch": "HHFURNSH",
+      "dollars": 83.0
+    },
+    "is_goods": true,
+    "hs6": "060290",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households purchase live potted houseplants and nursery stock, which are traded internationally as other live plants under heading 0602."
+  },
+  "320905": {
+    "leaf": {
+      "item_code": "320905",
+      "label": "Miscellaneous household equipment and parts",
+      "branch": "HHFURNSH",
+      "dollars": 71.0
+    },
+    "is_goods": true,
+    "hs6": "847960",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous household equipment covers assorted small mechanical or electric household devices not elsewhere classified."
+  },
+  "280120": {
+    "leaf": {
+      "item_code": "280120",
+      "label": "Bedroom linens",
+      "branch": "HHFURNSH",
+      "dollars": 60.0
+    },
+    "is_goods": true,
+    "hs6": "630221",
+    "grade": "ESTIMATED",
+    "mapping_note": "Bedroom linens such as sheets and pillowcases are cotton bed linen of woven textile fabric."
+  },
+  "300312": {
+    "leaf": {
+      "item_code": "300312",
+      "label": "Cooking stoves and ovens (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 60.0
+    },
+    "is_goods": true,
+    "hs6": "851660",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household cooking stoves and ovens are domestic electrothermic cooking appliances even when installed in an owned home."
+  },
+  "290310": {
+    "leaf": {
+      "item_code": "290310",
+      "label": "Living room chairs",
+      "branch": "HHFURNSH",
+      "dollars": 59.0
+    },
+    "is_goods": true,
+    "hs6": "940161",
+    "grade": "ESTIMATED",
+    "mapping_note": "Upholstered living room chairs are seats with textile or leather coverings classified under furniture seating."
+  },
+  "320410": {
+    "leaf": {
+      "item_code": "320410",
+      "label": "Lawn and garden equipment",
+      "branch": "HHFURNSH",
+      "dollars": 53.0
+    },
+    "is_goods": true,
+    "hs6": "843319",
+    "grade": "ESTIMATED",
+    "mapping_note": "Lawn mowers are the dominant lawn and garden equipment purchase by households."
+  },
+  "290430": {
+    "leaf": {
+      "item_code": "290430",
+      "label": "Outdoor furniture",
+      "branch": "HHFURNSH",
+      "dollars": 47.0
+    },
+    "is_goods": true,
+    "hs6": "940360",
+    "grade": "ESTIMATED",
+    "mapping_note": "Outdoor furniture is wooden or other material furniture for the home that is used outside."
+  },
+  "290440": {
+    "leaf": {
+      "item_code": "290440",
+      "label": "Wall units, cabinets, and other furniture",
+      "branch": "HHFURNSH",
+      "dollars": 46.0
+    },
+    "is_goods": true,
+    "hs6": "940350",
+    "grade": "ESTIMATED",
+    "mapping_note": "Wall units and cabinets are wooden bedroom or household furniture including modular storage systems."
+  },
+  "320521": {
+    "leaf": {
+      "item_code": "320521",
+      "label": "Small electric kitchen appliances",
+      "branch": "HHFURNSH",
+      "dollars": 44.0
+    },
+    "is_goods": true,
+    "hs6": "850940",
+    "grade": "ESTIMATED",
+    "mapping_note": "Small electric kitchen appliances like blenders and food processors are domestic electromechanical kitchen machines."
+  },
+  "290410": {
+    "leaf": {
+      "item_code": "290410",
+      "label": "Kitchen and dining room furniture",
+      "branch": "HHFURNSH",
+      "dollars": 39.0
+    },
+    "is_goods": true,
+    "hs6": "940340",
+    "grade": "ESTIMATED",
+    "mapping_note": "Kitchen and dining room furniture consists of wooden furniture of a kind used in the home."
+  },
+  "230118": {
+    "leaf": {
+      "item_code": "230118",
+      "label": "Dishwashers (built-in), garbage disposals, and range hoods (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 33.0
+    },
+    "is_goods": true,
+    "hs6": "842211",
+    "grade": "ESTIMATED",
+    "mapping_note": "Built-in dishwashers are dishwashing machines of the household type, the main traded good in this item."
+  },
+  "430130": {
+    "leaf": {
+      "item_code": "430130",
+      "label": "Luggage",
+      "branch": "HHFURNSH",
+      "dollars": 31.0
+    },
+    "is_goods": true,
+    "hs6": "420212",
+    "grade": "ESTIMATED",
+    "mapping_note": "Luggage is typically trunks and suitcases with outer surface of plastic or textile."
+  },
+  "320111": {
+    "leaf": {
+      "item_code": "320111",
+      "label": "Floor coverings, nonpermanent",
+      "branch": "HHFURNSH",
+      "dollars": 30.0
+    },
+    "is_goods": true,
+    "hs6": "570500",
+    "grade": "ESTIMATED",
+    "mapping_note": "Nonpermanent floor coverings include rugs and carpets not fixed to the floor."
+  },
+  "320430": {
+    "leaf": {
+      "item_code": "320430",
+      "label": "Other hardware",
+      "branch": "HHFURNSH",
+      "dollars": 30.0
+    },
+    "is_goods": true,
+    "hs6": "820559",
+    "grade": "ESTIMATED",
+    "mapping_note": "Other hardware covers miscellaneous hand tools and household hardware implements."
+  },
+  "320345": {
+    "leaf": {
+      "item_code": "320345",
+      "label": "Dinnerware, glassware, and serving pieces",
+      "branch": "HHFURNSH",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "691110",
+    "grade": "ESTIMATED",
+    "mapping_note": "Dinnerware and serving pieces are commonly porcelain or china tableware and kitchenware."
+  },
+  "320380": {
+    "leaf": {
+      "item_code": "320380",
+      "label": "Tableware and nonelectric kitchenware",
+      "branch": "HHFURNSH",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "392410",
+    "grade": "ESTIMATED",
+    "mapping_note": "Tableware and kitchenware includes plastic plates and cups alongside metal and glass items."
+  },
+  "320130": {
+    "leaf": {
+      "item_code": "320130",
+      "label": "Infants' equipment",
+      "branch": "HHFURNSH",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "871500",
+    "grade": "ESTIMATED",
+    "mapping_note": "Infants' equipment such as strollers and carriages is classified as baby carriages and parts."
+  },
+  "690119": {
+    "leaf": {
+      "item_code": "690119",
+      "label": "Computer software",
+      "branch": "HHFURNSH",
+      "dollars": 28.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Households now buy software as downloads or subscriptions, which are access rather than a traded physical product."
+  },
+  "690120": {
+    "leaf": {
+      "item_code": "690120",
+      "label": "Computer accessories",
+      "branch": "HHFURNSH",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "847330",
+    "grade": "ESTIMATED",
+    "mapping_note": "Covers keyboards, mice, cables and other computer parts and accessories that are traded physical goods."
+  },
+  "280110": {
+    "leaf": {
+      "item_code": "280110",
+      "label": "Bathroom linens",
+      "branch": "HHFURNSH",
+      "dollars": 25.0
+    },
+    "is_goods": true,
+    "hs6": "630260",
+    "grade": "ESTIMATED",
+    "mapping_note": "Bathroom linens like towels and washcloths are classified with toilet and kitchen linen of terry fabric."
+  },
+  "320150": {
+    "leaf": {
+      "item_code": "320150",
+      "label": "Outdoor equipment",
+      "branch": "HHFURNSH",
+      "dollars": 23.0
+    },
+    "is_goods": true,
+    "hs6": "940360",
+    "grade": "ESTIMATED",
+    "mapping_note": "Outdoor equipment purchases are dominated by patio and garden furniture, which falls under other wooden furniture."
+  },
+  "320140": {
+    "leaf": {
+      "item_code": "320140",
+      "label": "Laundry and cleaning equipment",
+      "branch": "HHFURNSH",
+      "dollars": 22.0
+    },
+    "is_goods": true,
+    "hs6": "845011",
+    "grade": "ESTIMATED",
+    "mapping_note": "Laundry equipment bought by households consists mainly of washing machines covered by this heading."
+  },
+  "320902": {
+    "leaf": {
+      "item_code": "320902",
+      "label": "Hand tools",
+      "branch": "HHFURNSH",
+      "dollars": 19.0
+    },
+    "is_goods": true,
+    "hs6": "820559",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household hand tools such as wrenches and pliers are captured among other handtools in heading 8205."
+  },
+  "290320": {
+    "leaf": {
+      "item_code": "290320",
+      "label": "Living room tables",
+      "branch": "HHFURNSH",
+      "dollars": 18.0
+    },
+    "is_goods": true,
+    "hs6": "940360",
+    "grade": "ESTIMATED",
+    "mapping_note": "Living room tables are wooden household furniture traded under this heading."
+  },
+  "300322": {
+    "leaf": {
+      "item_code": "300322",
+      "label": "Microwave ovens (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 17.0
+    },
+    "is_goods": true,
+    "hs6": "851650",
+    "grade": "ESTIMATED",
+    "mapping_note": "Microwave ovens are specifically enumerated in heading 8516 regardless of housing tenure."
+  },
+  "320901": {
+    "leaf": {
+      "item_code": "320901",
+      "label": "Office furniture for home use",
+      "branch": "HHFURNSH",
+      "dollars": 15.0
+    },
+    "is_goods": true,
+    "hs6": "940330",
+    "grade": "ESTIMATED",
+    "mapping_note": "Home office desks and chairs are wooden furniture designed for office use even when placed in residences."
+  },
+  "300216": {
+    "leaf": {
+      "item_code": "300216",
+      "label": "Clothes washers or dryers (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 13.0
+    },
+    "is_goods": true,
+    "hs6": "845011",
+    "grade": "ESTIMATED",
+    "mapping_note": "Renters buy the same clothes washing machines classified under this heading as owners do."
+  },
+  "300111": {
+    "leaf": {
+      "item_code": "300111",
+      "label": "Refrigerators and freezers (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 12.0
+    },
+    "is_goods": true,
+    "hs6": "841810",
+    "grade": "ESTIMATED",
+    "mapping_note": "Refrigerators and freezers are explicitly listed in heading 8418 irrespective of whether the buyer rents."
+  },
+  "320522": {
+    "leaf": {
+      "item_code": "320522",
+      "label": "Portable heating and cooling equipment",
+      "branch": "HHFURNSH",
+      "dollars": 12.0
+    },
+    "is_goods": true,
+    "hs6": "841581",
+    "grade": "ESTIMATED",
+    "mapping_note": "Portable cooling units are self-contained air conditioning machines covered by this subheading."
+  },
+  "690245": {
+    "leaf": {
+      "item_code": "690245",
+      "label": "Other household appliances (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 12.0
+    },
+    "is_goods": true,
+    "hs6": "850980",
+    "grade": "ESTIMATED",
+    "mapping_note": "Small miscellaneous electric household appliances are grouped under other electromechanical domestic appliances."
+  },
+  "290420": {
+    "leaf": {
+      "item_code": "290420",
+      "label": "Infants' furniture",
+      "branch": "HHFURNSH",
+      "dollars": 11.0
+    },
+    "is_goods": true,
+    "hs6": "940350",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cribs and infant bedroom pieces are wooden bedroom furniture traded under this heading."
+  },
+  "280210": {
+    "leaf": {
+      "item_code": "280210",
+      "label": "Curtains and draperies",
+      "branch": "HHFURNSH",
+      "dollars": 10.0
+    },
+    "is_goods": true,
+    "hs6": "630312",
+    "grade": "ESTIMATED",
+    "mapping_note": "Curtains and draperies made of synthetic textiles are directly specified by this subheading."
+  },
+  "300900": {
+    "leaf": {
+      "item_code": "300900",
+      "label": "Miscellaneous household appliances",
+      "branch": "HHFURNSH",
+      "dollars": 10.0
+    },
+    "is_goods": true,
+    "hs6": "850980",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous small household appliances are electromechanical domestic machines under this residual code."
+  },
+  "320330": {
+    "leaf": {
+      "item_code": "320330",
+      "label": "Flatware",
+      "branch": "HHFURNSH",
+      "dollars": 10.0
+    },
+    "is_goods": true,
+    "hs6": "821520",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household flatware sets are stainless steel cutlery classified in heading 8215."
+  },
+  "280220": {
+    "leaf": {
+      "item_code": "280220",
+      "label": "Slipcovers and decorative pillows",
+      "branch": "HHFURNSH",
+      "dollars": 6.0
+    },
+    "is_goods": true,
+    "hs6": "940490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Decorative pillows are classified as cushions and similar stuffed furnishings under this heading."
+  },
+  "280140": {
+    "leaf": {
+      "item_code": "280140",
+      "label": "Kitchen, dining room, and other linens",
+      "branch": "HHFURNSH",
+      "dollars": 6.0
+    },
+    "is_goods": true,
+    "hs6": "630260",
+    "grade": "ESTIMATED",
+    "mapping_note": "Kitchen and dining linens such as tablecloths and towels fall under made-up terry or other woven textile articles."
+  },
+  "300412": {
+    "leaf": {
+      "item_code": "300412",
+      "label": "Window air conditioners (owned home)",
+      "branch": "HHFURNSH",
+      "dollars": 5.0
+    },
+    "is_goods": true,
+    "hs6": "841510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Window air conditioners are self-contained air conditioning machines within this heading."
+  },
+  "320512": {
+    "leaf": {
+      "item_code": "320512",
+      "label": "Sewing machines",
+      "branch": "HHFURNSH",
+      "dollars": 5.0
+    },
+    "is_goods": true,
+    "hs6": "845210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household sewing machines are covered by this heading for sewing machine units."
+  },
+  "300321": {
+    "leaf": {
+      "item_code": "300321",
+      "label": "Microwave ovens (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 4.0
+    },
+    "is_goods": true,
+    "hs6": "851650",
+    "grade": "ESTIMATED",
+    "mapping_note": "Microwave ovens are domestic electrothermic cooking appliances under this code."
+  },
+  "340904": {
+    "leaf": {
+      "item_code": "340904",
+      "label": "Rental of furniture",
+      "branch": "HHFURNSH",
+      "dollars": 4.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Renting furniture pays for temporary use of goods rather than acquiring a traded product."
+  },
+  "690116": {
+    "leaf": {
+      "item_code": "690116",
+      "label": "Internet services away from home",
+      "branch": "HHFURNSH",
+      "dollars": 4.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Internet access is a subscription service providing connectivity rather than a physical good."
+  },
+  "300311": {
+    "leaf": {
+      "item_code": "300311",
+      "label": "Cooking stoves and ovens (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 3.0
+    },
+    "is_goods": true,
+    "hs6": "851660",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cooking stoves and ovens are domestic electrothermic cooking equipment under this heading."
+  },
+  "300411": {
+    "leaf": {
+      "item_code": "300411",
+      "label": "Window air conditioners (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 3.0
+    },
+    "is_goods": true,
+    "hs6": "841510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Window air conditioners purchased by renters are the same self-contained cooling machines as for owners."
+  },
+  "690230": {
+    "leaf": {
+      "item_code": "690230",
+      "label": "Business equipment for home use",
+      "branch": "HHFURNSH",
+      "dollars": 3.0
+    },
+    "is_goods": true,
+    "hs6": "847130",
+    "grade": "ESTIMATED",
+    "mapping_note": "Home business equipment most commonly consists of portable automatic data processing machines such as laptops."
+  },
+  "690244": {
+    "leaf": {
+      "item_code": "690244",
+      "label": "Other household appliances (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 3.0
+    },
+    "is_goods": true,
+    "hs6": "850980",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous small household appliances not elsewhere classified fall under other electromechanical domestic appliances."
+  },
+  "230117": {
+    "leaf": {
+      "item_code": "230117",
+      "label": "Dishwashers (built-in), garbage disposals, and range hoods (renter)",
+      "branch": "HHFURNSH",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "842211",
+    "grade": "ESTIMATED",
+    "mapping_note": "Built-in dishwashers are household dishwashing machines under this heading."
+  },
+  "330510": {
+    "leaf": {
+      "item_code": "330510",
+      "label": "Miscellaneous household products",
+      "branch": "HKPGSUPP",
+      "dollars": 277.0
+    },
+    "is_goods": true,
+    "hs6": "340590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous household products such as polishes and cleaners fit under other polishing preparations."
+  },
+  "330119": {
+    "leaf": {
+      "item_code": "330119",
+      "label": "Laundry and cleaning products",
+      "branch": "HKPGSUPP",
+      "dollars": 209.0
+    },
+    "is_goods": true,
+    "hs6": "340220",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household laundry detergents and cleaning preparations are physical retail products classified under surface-active washing and cleaning agents."
+  },
+  "330310": {
+    "leaf": {
+      "item_code": "330310",
+      "label": "Cleansing and toilet tissue, paper towels, and napkins",
+      "branch": "HKPGSUPP",
+      "dollars": 131.0
+    },
+    "is_goods": true,
+    "hs6": "481810",
+    "grade": "ESTIMATED",
+    "mapping_note": "Toilet tissue and related household paper products are sanitary paper of cellulose under this code."
+  },
+  "330610": {
+    "leaf": {
+      "item_code": "330610",
+      "label": "Lawn and garden supplies",
+      "branch": "HKPGSUPP",
+      "dollars": 129.0
+    },
+    "is_goods": true,
+    "hs6": "310100",
+    "grade": "ESTIMATED",
+    "mapping_note": "Lawn and garden supplies commonly include fertilizers classified under animal or vegetable fertilizers."
+  },
+  "330410": {
+    "leaf": {
+      "item_code": "330410",
+      "label": "Stationery, stationery supplies, and gift wrap",
+      "branch": "HKPGSUPP",
+      "dollars": 86.0
+    },
+    "is_goods": true,
+    "hs6": "482020",
+    "grade": "ESTIMATED",
+    "mapping_note": "Stationery supplies consist largely of paper articles such as notebooks and exercise books."
+  },
+  "340110": {
+    "leaf": {
+      "item_code": "340110",
+      "label": "Postage",
+      "branch": "HKPGSUPP",
+      "dollars": 43.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Postage buys mail delivery service rather than any physical traded product."
+  },
+  "340120": {
+    "leaf": {
+      "item_code": "340120",
+      "label": "Delivery services",
+      "branch": "HKPGSUPP",
+      "dollars": 2.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Delivery services pay for transport labor and logistics rather than acquiring a good."
+  },
+  "410130": {
+    "leaf": {
+      "item_code": "410130",
+      "label": "Infant underwear",
+      "branch": "INFANT",
+      "dollars": 51.0
+    },
+    "is_goods": true,
+    "hs6": "611120",
+    "grade": "ESTIMATED",
+    "mapping_note": "Infant underwear is typically knitted cotton garments for babies, covered by the knitted babies' garments heading."
+  },
+  "410119": {
+    "leaf": {
+      "item_code": "410119",
+      "label": "Infant's and toddler's outerwear, dresses, nightwear, and accessories",
+      "branch": "INFANT",
+      "dollars": 27.0
+    },
+    "is_goods": true,
+    "hs6": "611190",
+    "grade": "ESTIMATED",
+    "mapping_note": "Infant and toddler outerwear and dresses are mostly knitted apparel, so the residual knitted babies' garments code fits best."
+  },
+  "550110": {
+    "leaf": {
+      "item_code": "550110",
+      "label": "Eyeglasses and contact lenses",
+      "branch": "MEDSUPPL",
+      "dollars": 110.0
+    },
+    "is_goods": true,
+    "hs6": "900490",
+    "grade": "ESTIMATED",
+    "mapping_note": "Eyeglasses are framed corrective lenses, classified under spectacles and goggles other than sunglasses."
+  },
+  "550350": {
+    "leaf": {
+      "item_code": "550350",
+      "label": "Purchase/rental of supportive and convalescent medical equipment",
+      "branch": "MEDSUPPL",
+      "dollars": 48.0
+    },
+    "is_goods": true,
+    "hs6": "940290",
+    "grade": "ESTIMATED",
+    "mapping_note": "Supportive and convalescent equipment such as wheelchairs and hospital beds falls under medical furniture and mechanically operated devices."
+  },
+  "550310": {
+    "leaf": {
+      "item_code": "550310",
+      "label": "Topicals and dressings",
+      "branch": "MEDSUPPL",
+      "dollars": 40.0
+    },
+    "is_goods": true,
+    "hs6": "300510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Topicals and dressings include adhesive wound dressings and medicated pads, which are wadding, gauze, and similar medical articles."
+  },
+  "550340": {
+    "leaf": {
+      "item_code": "550340",
+      "label": "Hearing aids",
+      "branch": "MEDSUPPL",
+      "dollars": 34.0
+    },
+    "is_goods": true,
+    "hs6": "902140",
+    "grade": "ESTIMATED",
+    "mapping_note": "Hearing aids are worn hearing appliances explicitly listed in heading 9021."
+  },
+  "360420": {
+    "leaf": {
+      "item_code": "360420",
+      "label": "Men's shirts, sweaters, and vests",
+      "branch": "MENBOYS",
+      "dollars": 100.0
+    },
+    "is_goods": true,
+    "hs6": "610510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's shirts and sweaters are predominantly knitted cotton apparel, so knitted men's cotton shirts covers most purchases."
+  },
+  "360513": {
+    "leaf": {
+      "item_code": "360513",
+      "label": "Men's pants and shorts",
+      "branch": "MENBOYS",
+      "dollars": 90.0
+    },
+    "is_goods": true,
+    "hs6": "620342",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's pants and shorts are usually woven cotton trousers, matching the woven men's cotton trousers code."
+  },
+  "360330": {
+    "leaf": {
+      "item_code": "360330",
+      "label": "Men's accessories",
+      "branch": "MENBOYS",
+      "dollars": 49.0
+    },
+    "is_goods": true,
+    "hs6": "621710",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's accessories like ties, belts, and gloves fall under made-up clothing accessories."
+  },
+  "360210": {
+    "leaf": {
+      "item_code": "360210",
+      "label": "Men's coats and jackets",
+      "branch": "MENBOYS",
+      "dollars": 46.0
+    },
+    "is_goods": true,
+    "hs6": "620193",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's coats and jackets are commonly synthetic-fiber anoraks and similar outerwear."
+  },
+  "360110": {
+    "leaf": {
+      "item_code": "360110",
+      "label": "Men's suits",
+      "branch": "MENBOYS",
+      "dollars": 33.0
+    },
+    "is_goods": true,
+    "hs6": "620311",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's suits are wool or wool-blend tailored ensembles classified under woven wool suits."
+  },
+  "370125": {
+    "leaf": {
+      "item_code": "370125",
+      "label": "Boys' shirts and sweaters",
+      "branch": "MENBOYS",
+      "dollars": 21.0
+    },
+    "is_goods": true,
+    "hs6": "610910",
+    "grade": "ESTIMATED",
+    "mapping_note": "Boys' shirts and sweaters are largely cotton T-shirts and knit tops, captured by knitted cotton T-shirts and singlets."
+  },
+  "370110": {
+    "leaf": {
+      "item_code": "370110",
+      "label": "Boys' coats and jackets",
+      "branch": "MENBOYS",
+      "dollars": 11.0
+    },
+    "is_goods": true,
+    "hs6": "620192",
+    "grade": "ESTIMATED",
+    "mapping_note": "Boys' coats and jackets are often water-resistant synthetic anoraks and windbreakers."
+  },
+  "370220": {
+    "leaf": {
+      "item_code": "370220",
+      "label": "Boys' accessories",
+      "branch": "MENBOYS",
+      "dollars": 8.0
+    },
+    "is_goods": true,
+    "hs6": "621710",
+    "grade": "ESTIMATED",
+    "mapping_note": "Boys' accessories such as ties, scarves, and gloves are made-up clothing accessories."
+  },
+  "370902": {
+    "leaf": {
+      "item_code": "370902",
+      "label": "Boys' costumes",
+      "branch": "MENBOYS",
+      "dollars": 4.0
+    },
+    "is_goods": true,
+    "hs6": "950590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Children's dress-up costumes are festive or novelty wearing apparel, which falls under the festive articles heading rather than ordinary clothing."
+  },
+  "360120": {
+    "leaf": {
+      "item_code": "360120",
+      "label": "Men's sportcoats and tailored jackets",
+      "branch": "MENBOYS",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "620312",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sportcoats and tailored jackets are woven blazers, typically of synthetic fibers, in the suit-type jacket category."
+  },
+  "360901": {
+    "leaf": {
+      "item_code": "360901",
+      "label": "Men's uniforms",
+      "branch": "MENBOYS",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "621133",
+    "grade": "ESTIMATED",
+    "mapping_note": "Men's uniforms are workwear garments of man-made fibers, covered by woven men's garments of synthetic fibers."
+  },
+  "360902": {
+    "leaf": {
+      "item_code": "360902",
+      "label": "Men's costumes",
+      "branch": "MENBOYS",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "611430",
+    "grade": "ESTIMATED",
+    "mapping_note": "Costumes are knitted garments of man-made fibres worn by men, so they fall under apparel imports of that fabric type."
+  },
+  "370903": {
+    "leaf": {
+      "item_code": "370903",
+      "label": "Boys' uniforms",
+      "branch": "MENBOYS",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "621133",
+    "grade": "ESTIMATED",
+    "mapping_note": "Boys' uniforms are durable work-style garments usually made from man-made fiber fabrics."
+  },
+  "430120": {
+    "leaf": {
+      "item_code": "430120",
+      "label": "Jewelry",
+      "branch": "OTHAPPRL",
+      "dollars": 90.0
+    },
+    "is_goods": true,
+    "hs6": "711319",
+    "grade": "ESTIMATED",
+    "mapping_note": "Jewelry purchased by households is mostly precious metal jewelry whether or not set with stones."
+  },
+  "440120": {
+    "leaf": {
+      "item_code": "440120",
+      "label": "Coin-operated apparel laundry and dry cleaning",
+      "branch": "OTHAPPRL",
+      "dollars": 49.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Households pay for laundering labour at coin-operated machines, a service with no traded physical product."
+  },
+  "440210": {
+    "leaf": {
+      "item_code": "440210",
+      "label": "Apparel laundry and dry cleaning not coin-operated",
+      "branch": "OTHAPPRL",
+      "dollars": 37.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Non coin-operated laundry and dry cleaning is paid cleaning work on garments the household already owns."
+  },
+  "420115": {
+    "leaf": {
+      "item_code": "420115",
+      "label": "Material and supplies for sewing, needlework, and quilting (includes household items)",
+      "branch": "OTHAPPRL",
+      "dollars": 30.0
+    },
+    "is_goods": true,
+    "hs6": "540710",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sewing and needlework purchases include thread, yarn, and fabric that cross borders as textile inputs for home craft production."
+  },
+  "430110": {
+    "leaf": {
+      "item_code": "430110",
+      "label": "Watches",
+      "branch": "OTHAPPRL",
+      "dollars": 26.0
+    },
+    "is_goods": true,
+    "hs6": "910211",
+    "grade": "ESTIMATED",
+    "mapping_note": "A purchased watch is a durable physical timepiece classified under wrist watch headings in trade statistics."
+  },
+  "440150": {
+    "leaf": {
+      "item_code": "440150",
+      "label": "Watch and jewelry repair",
+      "branch": "OTHAPPRL",
+      "dollars": 7.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Watch and jewelry repair pays a jeweler's labour to fix items the household already owns."
+  },
+  "440130": {
+    "leaf": {
+      "item_code": "440130",
+      "label": "Alteration, repair, and tailoring of apparel and accessories",
+      "branch": "OTHAPPRL",
+      "dollars": 6.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Alteration and tailoring charges compensate tailoring work performed on existing garments rather than acquiring new goods."
+  },
+  "440140": {
+    "leaf": {
+      "item_code": "440140",
+      "label": "Clothing rental",
+      "branch": "OTHAPPRL",
+      "dollars": 4.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Clothing rental grants temporary access to garments without transferring ownership of any imported product."
+  },
+  "440110": {
+    "leaf": {
+      "item_code": "440110",
+      "label": "Shoe repair and other shoe services",
+      "branch": "OTHAPPRL",
+      "dollars": 2.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Shoe repair is cobbler labour applied to footwear the household already possesses."
+  },
+  "440900": {
+    "leaf": {
+      "item_code": "440900",
+      "label": "Clothing storage",
+      "branch": "OTHAPPRL",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "630790",
+    "grade": "ESTIMATED",
+    "mapping_note": "Clothing storage spending covers physical products such as garment bags, boxes, and organizers traded as made-up textile articles."
+  },
+  "640310": {
+    "leaf": {
+      "item_code": "640310",
+      "label": "Cosmetics, perfume, and bath preparations",
+      "branch": "PERSPROD",
+      "dollars": 257.0
+    },
+    "is_goods": true,
+    "hs6": "330300",
+    "grade": "ESTIMATED",
+    "mapping_note": "Perfume purchases are bottled fragrance preparations that move in international trade under perfume headings."
+  },
+  "640119": {
+    "leaf": {
+      "item_code": "640119",
+      "label": "Products for the hair",
+      "branch": "PERSPROD",
+      "dollars": 101.0
+    },
+    "is_goods": true,
+    "hs6": "330510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Hair products such as shampoo and conditioner are cosmetic preparations shipped across borders as tradeable chemicals."
+  },
+  "640219": {
+    "leaf": {
+      "item_code": "640219",
+      "label": "Nonelectric dental and shaving products",
+      "branch": "PERSPROD",
+      "dollars": 61.0
+    },
+    "is_goods": true,
+    "hs6": "821210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Nonelectric shaving purchases center on razor blades and safety razors, which are traded metal implements."
+  },
+  "640410": {
+    "leaf": {
+      "item_code": "640410",
+      "label": "Deodorants, feminine hygiene, and miscellaneous personal care",
+      "branch": "PERSPROD",
+      "dollars": 58.0
+    },
+    "is_goods": true,
+    "hs6": "330720",
+    "grade": "ESTIMATED",
+    "mapping_note": "Deodorants and similar personal care items are manufactured chemical preparations traded internationally."
+  },
+  "640420": {
+    "leaf": {
+      "item_code": "640420",
+      "label": "Electric personal care appliances",
+      "branch": "PERSPROD",
+      "dollars": 14.0
+    },
+    "is_goods": true,
+    "hs6": "851631",
+    "grade": "ESTIMATED",
+    "mapping_note": "Electric personal care appliances include hair dryers and curling irons classified as electrothermic domestic appliances."
+  },
+  "640130": {
+    "leaf": {
+      "item_code": "640130",
+      "label": "Wigs and hairpieces",
+      "branch": "PERSPROD",
+      "dollars": 7.0
+    },
+    "is_goods": true,
+    "hs6": "670411",
+    "grade": "ESTIMATED",
+    "mapping_note": "Wigs and hairpieces are finished headgear articles of synthetic or human hair that are traded goods."
+  },
+  "620420": {
+    "leaf": {
+      "item_code": "620420",
+      "label": "Vet services",
+      "branch": "PETSPLAY",
+      "dollars": 308.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Veterinary services pay for professional animal medical care, not for any physical product."
+  },
+  "610310": {
+    "leaf": {
+      "item_code": "610310",
+      "label": "Pet food",
+      "branch": "PETSPLAY",
+      "dollars": 296.0
+    },
+    "is_goods": true,
+    "hs6": "230910",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pet food consists of prepared dog and cat food formulations that are widely traded commodities."
+  },
+  "610320": {
+    "leaf": {
+      "item_code": "610320",
+      "label": "Pet purchase, supplies, and medicine",
+      "branch": "PETSPLAY",
+      "dollars": 176.0
+    },
+    "is_goods": true,
+    "hs6": "420100",
+    "grade": "ESTIMATED",
+    "mapping_note": "Pet supplies such as collars, leashes, and harnesses fall under saddlery and harness trade classifications."
+  },
+  "620410": {
+    "leaf": {
+      "item_code": "620410",
+      "label": "Pet services",
+      "branch": "PETSPLAY",
+      "dollars": 101.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Pet services cover grooming, boarding, and training labour rather than purchased physical goods."
+  },
+  "610120": {
+    "leaf": {
+      "item_code": "610120",
+      "label": "Playground equipment",
+      "branch": "PETSPLAY",
+      "dollars": 11.0
+    },
+    "is_goods": true,
+    "hs6": "950691",
+    "grade": "ESTIMATED",
+    "mapping_note": "Playground equipment such as swings and slides falls under articles and equipment for general physical exercise and play."
+  },
+  "610140": {
+    "leaf": {
+      "item_code": "610140",
+      "label": "Stamp and coin collecting",
+      "branch": "PETSPLAY",
+      "dollars": 5.0
+    },
+    "is_goods": true,
+    "hs6": "970400",
+    "grade": "ESTIMATED",
+    "mapping_note": "Collectors buy postage stamps as physical collectible items, which fall under the numismatic and philatelic collectors' pieces heading."
+  },
+  "590230": {
+    "leaf": {
+      "item_code": "590230",
+      "label": "Books, digital books, or book subscriptions",
+      "branch": "READING",
+      "dollars": 45.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Digital books and subscriptions are licensed content access, not a physical product crossing borders."
+  },
+  "590210": {
+    "leaf": {
+      "item_code": "590210",
+      "label": "Magazines",
+      "branch": "READING",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "490290",
+    "grade": "ESTIMATED",
+    "mapping_note": "Printed magazines are physical periodicals classified under other printed periodicals."
+  },
+  "690118": {
+    "leaf": {
+      "item_code": "690118",
+      "label": "Digital book readers",
+      "branch": "READING",
+      "dollars": 27.0
+    },
+    "is_goods": true,
+    "hs6": "847130",
+    "grade": "ESTIMATED",
+    "mapping_note": "E-book readers are portable data processing devices with display screens imported as electronics."
+  },
+  "590110": {
+    "leaf": {
+      "item_code": "590110",
+      "label": "Newspapers",
+      "branch": "READING",
+      "dollars": 24.0
+    },
+    "is_goods": true,
+    "hs6": "490210",
+    "grade": "ESTIMATED",
+    "mapping_note": "Printed newspapers are physical periodical publications appearing at least four times a week."
+  },
+  "590220": {
+    "leaf": {
+      "item_code": "590220",
+      "label": "Books through book clubs",
+      "branch": "READING",
+      "dollars": 2.0
+    },
+    "is_goods": true,
+    "hs6": "490199",
+    "grade": "ESTIMATED",
+    "mapping_note": "Books bought through book clubs are physical printed books in single or bound volumes."
+  },
+  "630110": {
+    "leaf": {
+      "item_code": "630110",
+      "label": "Cigarettes",
+      "branch": "TOBACCO",
+      "dollars": 243.0
+    },
+    "is_goods": true,
+    "hs6": "240220",
+    "grade": "ESTIMATED",
+    "mapping_note": "Cigarettes are manufactured tobacco products containing tobacco in cigarette form."
+  },
+  "630210": {
+    "leaf": {
+      "item_code": "630210",
+      "label": "Other tobacco products",
+      "branch": "TOBACCO",
+      "dollars": 94.0
+    },
+    "is_goods": true,
+    "hs6": "240399",
+    "grade": "ESTIMATED",
+    "mapping_note": "Other tobacco products such as chewing tobacco and pipe tobacco are other manufactured tobacco."
+  },
+  "630900": {
+    "leaf": {
+      "item_code": "630900",
+      "label": "Marijuana",
+      "branch": "TOBACCO",
+      "dollars": 11.0
+    },
+    "is_goods": true,
+    "hs6": "121190",
+    "grade": "ESTIMATED",
+    "mapping_note": "Recreational marijuana is a physical plant product purchased by the household, and dried cannabis falls among plants and parts of plants classified for pharmaceutical or similar uses."
+  },
+  "270310": {
+    "leaf": {
+      "item_code": "270310",
+      "label": "Cable and satellite television services",
+      "branch": "TVAUDIO",
+      "dollars": 454.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Cable and satellite television is a paid access service with no physical product acquired."
+  },
+  "310243": {
+    "leaf": {
+      "item_code": "310243",
+      "label": "Rental, streaming, and downloading videos",
+      "branch": "TVAUDIO",
+      "dollars": 185.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Video rental, streaming, and downloading are access to content, not a traded physical good."
+  },
+  "310350": {
+    "leaf": {
+      "item_code": "310350",
+      "label": "Streaming and downloading audio",
+      "branch": "TVAUDIO",
+      "dollars": 35.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Streaming and downloading audio is a digital access service with no physical good."
+  },
+  "610130": {
+    "leaf": {
+      "item_code": "610130",
+      "label": "Musical instruments and accessories",
+      "branch": "TVAUDIO",
+      "dollars": 33.0
+    },
+    "is_goods": true,
+    "hs6": "920790",
+    "grade": "ESTIMATED",
+    "mapping_note": "Musical instruments and their accessories are imported as musical instruments and parts."
+  },
+  "310332": {
+    "leaf": {
+      "item_code": "310332",
+      "label": "Sound equipment accessories",
+      "branch": "TVAUDIO",
+      "dollars": 31.0
+    },
+    "is_goods": true,
+    "hs6": "851830",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sound equipment accessories such as headphones and microphones are audio apparatus parts and accessories."
+  },
+  "270311": {
+    "leaf": {
+      "item_code": "270311",
+      "label": "Satellite radio services",
+      "branch": "TVAUDIO",
+      "dollars": 20.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Satellite radio is a subscription broadcast service, not a physical product."
+  },
+  "310316": {
+    "leaf": {
+      "item_code": "310316",
+      "label": "Stereos, radios, speakers, and sound components including those in vehicles",
+      "branch": "TVAUDIO",
+      "dollars": 14.0
+    },
+    "is_goods": true,
+    "hs6": "851822",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household purchases of speakers and sound reproduction equipment fall under loudspeakers and audio apparatus."
+  },
+  "620930": {
+    "leaf": {
+      "item_code": "620930",
+      "label": "Online gaming services",
+      "branch": "TVAUDIO",
+      "dollars": 11.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Online gaming is an access-based service with no physical product crossing borders."
+  },
+  "310331": {
+    "leaf": {
+      "item_code": "310331",
+      "label": "Miscellaneous sound equipment",
+      "branch": "TVAUDIO",
+      "dollars": 7.0
+    },
+    "is_goods": true,
+    "hs6": "851830",
+    "grade": "ESTIMATED",
+    "mapping_note": "Miscellaneous sound equipment such as amplifiers and mixers is covered by this heading for audio electronic apparatus."
+  },
+  "340610": {
+    "leaf": {
+      "item_code": "340610",
+      "label": "Repair of televisions, radio, and sound equipment",
+      "branch": "TVAUDIO",
+      "dollars": 4.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Repair of electronics is a labor service where the household pays for work rather than a product."
+  },
+  "310400": {
+    "leaf": {
+      "item_code": "310400",
+      "label": "Applications, games, and ringtones for handheld devices",
+      "branch": "TVAUDIO",
+      "dollars": 3.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Apps, games, and ringtones are downloaded digital content, not a physical traded good."
+  },
+  "620904": {
+    "leaf": {
+      "item_code": "620904",
+      "label": "Rental and repair of musical instruments",
+      "branch": "TVAUDIO",
+      "dollars": 3.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Rental and repair involve access to or work on instruments, not acquisition of a new physical good."
+  },
+  "310210": {
+    "leaf": {
+      "item_code": "310210",
+      "label": "VCR's and video disc players",
+      "branch": "TVAUDIO",
+      "dollars": 2.0
+    },
+    "is_goods": true,
+    "hs6": "852190",
+    "grade": "ESTIMATED",
+    "mapping_note": "Video disc players are physical playback devices under apparatus for recording or reproducing video."
+  },
+  "620918": {
+    "leaf": {
+      "item_code": "620918",
+      "label": "Rental of video software",
+      "branch": "TVAUDIO",
+      "dollars": 1.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Renting video software grants temporary access without acquiring a physical product."
+  },
+  "690320": {
+    "leaf": {
+      "item_code": "690320",
+      "label": "Installation of televisions",
+      "branch": "TVAUDIO",
+      "dollars": 1.0
+    },
+    "is_goods": false,
+    "hs6": null,
+    "grade": "ESTIMATED",
+    "mapping_note": "Installation of televisions is a service consisting of labor performed in the home."
+  },
+  "460901": {
+    "leaf": {
+      "item_code": "460901",
+      "label": "Used trucks",
+      "branch": "VEHPURCH",
+      "dollars": 2108.0
+    },
+    "is_goods": true,
+    "hs6": "870421",
+    "grade": "ESTIMATED",
+    "mapping_note": "Used diesel-powered pickup and delivery trucks are traded motor vehicles for goods transport."
+  },
+  "450210": {
+    "leaf": {
+      "item_code": "450210",
+      "label": "New trucks",
+      "branch": "VEHPURCH",
+      "dollars": 1800.0
+    },
+    "is_goods": true,
+    "hs6": "870421",
+    "grade": "ESTIMATED",
+    "mapping_note": "New trucks for transporting goods are motor vehicles under the goods-transport vehicle heading."
+  },
+  "460110": {
+    "leaf": {
+      "item_code": "460110",
+      "label": "Used cars",
+      "branch": "VEHPURCH",
+      "dollars": 710.0
+    },
+    "is_goods": true,
+    "hs6": "870332",
+    "grade": "ESTIMATED",
+    "mapping_note": "Used passenger cars are traded motor vehicles regardless of prior ownership."
+  },
+  "450110": {
+    "leaf": {
+      "item_code": "450110",
+      "label": "New cars",
+      "branch": "VEHPURCH",
+      "dollars": 670.0
+    },
+    "is_goods": true,
+    "hs6": "870332",
+    "grade": "ESTIMATED",
+    "mapping_note": "New passenger automobiles fall under the motor car heading for vehicles with spark or compression ignition."
+  },
+  "450220": {
+    "leaf": {
+      "item_code": "450220",
+      "label": "New motorcycles",
+      "branch": "VEHPURCH",
+      "dollars": 29.0
+    },
+    "is_goods": true,
+    "hs6": "871120",
+    "grade": "ESTIMATED",
+    "mapping_note": "New motorcycles are two-wheeled motor vehicles classified under motorcycles with reciprocating engines."
+  },
+  "460902": {
+    "leaf": {
+      "item_code": "460902",
+      "label": "Used motorcycles",
+      "branch": "VEHPURCH",
+      "dollars": 20.0
+    },
+    "is_goods": true,
+    "hs6": "871120",
+    "grade": "ESTIMATED",
+    "mapping_note": "Used motorcycles remain physical motor vehicles traded under the motorcycle heading."
+  },
+  "380319": {
+    "leaf": {
+      "item_code": "380319",
+      "label": "Women's tops",
+      "branch": "WMNSGRLS",
+      "dollars": 173.0
+    },
+    "is_goods": true,
+    "hs6": "610432",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's knitted tops such as blouses and shirts are apparel goods under women's knit upper garments."
+  },
+  "380339": {
+    "leaf": {
+      "item_code": "380339",
+      "label": "Women's skirts, pants, and shorts",
+      "branch": "WMNSGRLS",
+      "dollars": 119.0
+    },
+    "is_goods": true,
+    "hs6": "620462",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's trousers, skirts, and shorts of cotton or other fabric are woven apparel bottoms."
+  },
+  "380901": {
+    "leaf": {
+      "item_code": "380901",
+      "label": "Women's accessories",
+      "branch": "WMNSGRLS",
+      "dollars": 97.0
+    },
+    "is_goods": true,
+    "hs6": "621710",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's fashion accessories such as belts, scarves, and gloves are classified as made-up textile accessories of heading 6217."
+  },
+  "380210": {
+    "leaf": {
+      "item_code": "380210",
+      "label": "Women's dresses",
+      "branch": "WMNSGRLS",
+      "dollars": 92.0
+    },
+    "is_goods": true,
+    "hs6": "620442",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's dresses are typically cotton or synthetic woven garments falling under the dress provisions of heading 6204."
+  },
+  "380110": {
+    "leaf": {
+      "item_code": "380110",
+      "label": "Women's coats and jackets",
+      "branch": "WMNSGRLS",
+      "dollars": 49.0
+    },
+    "is_goods": true,
+    "hs6": "620212",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's outerwear coats and jackets are anoraks and similar windproof garments classified in heading 6202."
+  },
+  "390210": {
+    "leaf": {
+      "item_code": "390210",
+      "label": "Girls' shirts, blouses, sweaters, and vests",
+      "branch": "WMNSGRLS",
+      "dollars": 33.0
+    },
+    "is_goods": true,
+    "hs6": "620520",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' shirts and blouses are woven upper-body garments covered by heading 6205."
+  },
+  "390223": {
+    "leaf": {
+      "item_code": "390223",
+      "label": "Girls' skirts, pants, and shorts",
+      "branch": "WMNSGRLS",
+      "dollars": 21.0
+    },
+    "is_goods": true,
+    "hs6": "620462",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' trousers, shorts, and skirts are woven lower-body garments within heading 6204."
+  },
+  "380430": {
+    "leaf": {
+      "item_code": "380430",
+      "label": "Women's hosiery",
+      "branch": "WMNSGRLS",
+      "dollars": 20.0
+    },
+    "is_goods": true,
+    "hs6": "611599",
+    "grade": "ESTIMATED",
+    "mapping_note": "Purchased hosiery is a knitted textile garment crossing borders as a traded good, so it falls under the pantyhose and stockings heading for materials not elsewhere specified."
+  },
+  "390322": {
+    "leaf": {
+      "item_code": "390322",
+      "label": "Girls' accessories",
+      "branch": "WMNSGRLS",
+      "dollars": 13.0
+    },
+    "is_goods": true,
+    "hs6": "621710",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' accessories like hair ribbons, gloves, and scarves are made-up textile accessories under heading 6217."
+  },
+  "390120": {
+    "leaf": {
+      "item_code": "390120",
+      "label": "Girls' dresses and suits",
+      "branch": "WMNSGRLS",
+      "dollars": 12.0
+    },
+    "is_goods": true,
+    "hs6": "620442",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' dresses fall under the dress provisions of heading 6204 alongside women's dresses."
+  },
+  "390110": {
+    "leaf": {
+      "item_code": "390110",
+      "label": "Girls' coats and jackets",
+      "branch": "WMNSGRLS",
+      "dollars": 7.0
+    },
+    "is_goods": true,
+    "hs6": "620292",
+    "grade": "ESTIMATED",
+    "mapping_note": "Girls' coats and jackets are anoraks and similar outerwear classified in heading 6202."
+  },
+  "390901": {
+    "leaf": {
+      "item_code": "390901",
+      "label": "Girls' uniforms",
+      "branch": "WMNSGRLS",
+      "dollars": 5.0
+    },
+    "is_goods": true,
+    "hs6": "620990",
+    "grade": "ESTIMATED",
+    "mapping_note": "School uniforms for girls are children's garments of other materials captured in heading 6209."
+  },
+  "390902": {
+    "leaf": {
+      "item_code": "390902",
+      "label": "Girls' costumes",
+      "branch": "WMNSGRLS",
+      "dollars": 2.0
+    },
+    "is_goods": true,
+    "hs6": "621410",
+    "grade": "ESTIMATED",
+    "mapping_note": "Children's dress-up and disguise costumes are special woven garments classified under the HS heading for shawls, scarves, veils and similar apparel articles."
+  },
+  "380510": {
+    "leaf": {
+      "item_code": "380510",
+      "label": "Women's suits",
+      "branch": "WMNSGRLS",
+      "dollars": 1.0
+    },
+    "is_goods": true,
+    "hs6": "620412",
+    "grade": "ESTIMATED",
+    "mapping_note": "Women's skirted suit ensembles are classified as suits of heading 6204."
+  },
+  "120410": {
+    "leaf": {
+      "item_code": "120410",
+      "label": "Other fresh vegetables",
+      "branch": "FOODHOME",
+      "dollars": 224.0
+    },
+    "is_goods": true,
+    "hs6": "070890",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buying assorted fresh vegetables acquire traded produce that falls under the residual fresh vegetable category covering items like asparagus substitutes such as celery, mushrooms, and other uncoded vegetables."
+  },
+  "070230": {
+    "leaf": {
+      "item_code": "070230",
+      "label": "Fresh fish and shellfish",
+      "branch": "FOODHOME",
+      "dollars": 118.0
+    },
+    "is_goods": true,
+    "hs6": "030199",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buying fresh fish acquire a traded aquatic product, so this broad chapter 03 code for other fish is used since no separate fresh shellfish heading is available."
+  },
+  "080110": {
+    "leaf": {
+      "item_code": "080110",
+      "label": "Eggs",
+      "branch": "FOODHOME",
+      "dollars": 105.0
+    },
+    "is_goods": true,
+    "hs6": "040700",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household egg purchases are fresh birds' eggs in shell, which fall under the birds' eggs heading of chapter 04."
+  },
+  "020510": {
+    "leaf": {
+      "item_code": "020510",
+      "label": "Cookies",
+      "branch": "FOODHOME",
+      "dollars": 89.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Sweet biscuits and cookies are baked cereal-based confectionery products classified under the residual heading for bakers' wares."
+  },
+  "180320": {
+    "leaf": {
+      "item_code": "180320",
+      "label": "Nuts",
+      "branch": "FOODHOME",
+      "dollars": 67.0
+    },
+    "is_goods": true,
+    "hs6": "080290",
+    "grade": "ESTIMATED",
+    "mapping_note": "Edible nuts purchased for snacking are covered by the other nuts provision of heading 0802."
+  },
+  "020610": {
+    "leaf": {
+      "item_code": "020610",
+      "label": "Crackers",
+      "branch": "FOODHOME",
+      "dollars": 53.0
+    },
+    "is_goods": true,
+    "hs6": "190590",
+    "grade": "ESTIMATED",
+    "mapping_note": "Crackers are baked cereal-based snack products not covered by the sweet biscuit heading, so they fall under other bakery wares."
+  },
+  "110210": {
+    "leaf": {
+      "item_code": "110210",
+      "label": "Bananas",
+      "branch": "FOODHOME",
+      "dollars": 43.0
+    },
+    "is_goods": true,
+    "hs6": "081090",
+    "grade": "ESTIMATED",
+    "mapping_note": "Fresh bananas are a traded tropical fruit, so they fall under the residual heading for other fresh fruit since the specific banana subheading is unavailable."
+  },
+  "GASFUEL": {
+    "leaf": {
+      "item_code": "GASFUEL",
+      "label": "Gasoline and other fuels",
+      "branch": "GASFUEL",
+      "dollars": 2645.0
+    },
+    "is_goods": true,
+    "hs6": "271000",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buying gasoline acquire a refined petroleum oil, which falls under petroleum oils and oils obtained from bituminous minerals."
+  },
+  "320221": {
+    "leaf": {
+      "item_code": "320221",
+      "label": "Lamps, lighting fixtures, and ceiling fans",
+      "branch": "HHFURNSH",
+      "dollars": 39.0
+    },
+    "is_goods": true,
+    "hs6": "940510",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households purchase physical lighting units such as chandeliers and ceiling fixtures, which are classified under electric luminaires in HS 9405."
+  },
+  "320370": {
+    "leaf": {
+      "item_code": "320370",
+      "label": "Nonelectric cookware",
+      "branch": "HHFURNSH",
+      "dollars": 32.0
+    },
+    "is_goods": true,
+    "hs6": "732393",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household cookware such as pots and pans is most commonly made of iron or steel, which falls under table and kitchen articles of base metal."
+  },
+  "320511": {
+    "leaf": {
+      "item_code": "320511",
+      "label": "Electric floor cleaning equipment",
+      "branch": "HHFURNSH",
+      "dollars": 27.0
+    },
+    "is_goods": true,
+    "hs6": "850980",
+    "grade": "ESTIMATED",
+    "mapping_note": "Electric floor cleaning equipment such as vacuum cleaners and polishers falls among other electromechanical domestic appliances traded as household machines."
+  },
+  "690117": {
+    "leaf": {
+      "item_code": "690117",
+      "label": "Portable memory",
+      "branch": "HHFURNSH",
+      "dollars": 4.0
+    },
+    "is_goods": true,
+    "hs6": "847170",
+    "grade": "ESTIMATED",
+    "mapping_note": "Portable memory such as USB flash drives and external storage devices are classified as storage units for automatic data processing machines."
+  },
+  "610110": {
+    "leaf": {
+      "item_code": "610110",
+      "label": "Toys, games, arts and crafts, and tricycles",
+      "branch": "PETSPLAY",
+      "dollars": 172.0
+    },
+    "is_goods": true,
+    "hs6": "950370",
+    "grade": "ESTIMATED",
+    "mapping_note": "This category is dominated by physical toys and play items purchased by households, which fall under other toys in HS chapter 95."
+  },
+  "630220": {
+    "leaf": {
+      "item_code": "630220",
+      "label": "Smoking accessories",
+      "branch": "TOBACCO",
+      "dollars": 4.0
+    },
+    "is_goods": true,
+    "hs6": "961380",
+    "grade": "ESTIMATED",
+    "mapping_note": "Households buying smoking accessories typically purchase cigarette lighters and similar physical items classified under heading 9613."
+  },
+  "310232": {
+    "leaf": {
+      "item_code": "310232",
+      "label": "Video game hardware and accessories",
+      "branch": "TVAUDIO",
+      "dollars": 28.0
+    },
+    "is_goods": true,
+    "hs6": "847150",
+    "grade": "ESTIMATED",
+    "mapping_note": "Game consoles and controllers are electronic processing devices with input units, so they fall under automatic data processing machine headings rather than toy classifications."
+  },
+  "310335": {
+    "leaf": {
+      "item_code": "310335",
+      "label": "Miscellaneous video equipment",
+      "branch": "TVAUDIO",
+      "dollars": 20.0
+    },
+    "is_goods": true,
+    "hs6": "852821",
+    "grade": "ESTIMATED",
+    "mapping_note": "Covers video monitors and display units, which are the physical traded products making up miscellaneous video equipment purchases."
+  },
+  "320420": {
+    "leaf": {
+      "item_code": "320420",
+      "label": "Power tools",
+      "branch": "HHFURNSH",
+      "dollars": 35.0
+    },
+    "is_goods": true,
+    "hs6": "846719",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household power tools such as drills and saws are portable electric hand-held machines covered by the pneumatic, hydraulic or motorized tool heading."
+  },
+  "320120": {
+    "leaf": {
+      "item_code": "320120",
+      "label": "Window coverings",
+      "branch": "HHFURNSH",
+      "dollars": 25.0
+    },
+    "is_goods": true,
+    "hs6": "630419",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household window coverings such as curtains and drapes are textile furnishing articles classified under other made-up furnishing goods."
+  },
+  "320904": {
+    "leaf": {
+      "item_code": "320904",
+      "label": "Closet and storage items",
+      "branch": "HHFURNSH",
+      "dollars": 25.0
+    },
+    "is_goods": true,
+    "hs6": "392310",
+    "grade": "ESTIMATED",
+    "mapping_note": "Closet organizers and storage bins are typically molded plastic boxes and containers that fall under plastic packing or storage containers."
+  },
+  "310140": {
+    "leaf": {
+      "item_code": "310140",
+      "label": "Televisions",
+      "branch": "TVAUDIO",
+      "dollars": 88.0
+    },
+    "is_goods": true,
+    "hs6": "852812",
+    "grade": "ESTIMATED",
+    "mapping_note": "Household televisions are colour reception apparatus for television, which this heading covers."
+  },
+  "310231": {
+    "leaf": {
+      "item_code": "310231",
+      "label": "Video game software",
+      "branch": "TVAUDIO",
+      "dollars": 16.0
+    },
+    "is_goods": true,
+    "hs6": "852390",
+    "grade": "ESTIMATED",
+    "mapping_note": "Video game software is typically sold on physical discs or cartridges, which are recorded media for sound or other phenomena not elsewhere specified."
+  },
+  "310340": {
+    "leaf": {
+      "item_code": "310340",
+      "label": "CDs, records, and audio tapes",
+      "branch": "TVAUDIO",
+      "dollars": 5.0
+    },
+    "is_goods": true,
+    "hs6": "852390",
+    "grade": "ESTIMATED",
+    "mapping_note": "Physical recorded media such as CDs, vinyl records, and cassette tapes are traded goods captured under the residual heading for recorded media."
+  },
+  "310220": {
+    "leaf": {
+      "item_code": "310220",
+      "label": "Video cassettes, tapes, and discs",
+      "branch": "TVAUDIO",
+      "dollars": 2.0
+    },
+    "is_goods": true,
+    "hs6": "852390",
+    "grade": "ESTIMATED",
+    "mapping_note": "Recorded video cassettes, tapes, and discs are physical media carrying audiovisual content, covered by the residual heading for other recorded media."
+  }
+}
