@@ -175,26 +175,34 @@ Services are identified and excluded by construction, leaving $22,307 of
 goods, which is 28.4% of the household budget.
 
 Trace configuration: Comtrade 2023, max depth 2, at most 5 partners per hop.
-All 211 goods items traced with zero failures.
+All 211 goods items traced with zero failures. Every goods code is probed
+against live Comtrade by `tests/test_basket_vintage.py`, because a code can
+resolve in the HS96 label table and still be dead in the HS2022 data Comtrade
+serves.
 
 | Result | Share | Status |
 |---|---|---|
-| Foreign share of household goods spending | 78.29% | UPPER BOUND |
-| Foreign share of the total household budget | 22.24% | UPPER BOUND |
-| Unresolved | 17.01% | |
-| USA (domestic) | 4.69% | |
+| Foreign share of household goods spending | 93.38% | UPPER BOUND |
+| Foreign share of the total household budget | 26.52% | UPPER BOUND |
+| Unresolved | 1.37% | |
+| USA (domestic) | 5.25% | |
 
 Recursive versus one-hop, top sources:
 
 | Source | Recursive | One-hop |
 |---|---|---|
-| China | 9.62% | 8.57% |
-| Mexico | 9.36% | 12.06% |
-| Canada | 8.52% | 12.74% |
-| Japan | 6.21% | 6.57% |
-| USA | 4.69% | none |
-| Germany | 4.58% | 4.06% |
-| Vietnam | 1.64% | 2.96% |
+| China | 10.93% | 9.86% |
+| Canada | 10.36% | 14.87% |
+| Mexico | 9.93% | 13.01% |
+| Japan | 6.31% | 6.66% |
+| USA | 5.25% | none |
+| Germany | 4.74% | 4.14% |
+| Vietnam | 1.78% | 3.19% |
+
+Customs makes Canada the largest single source of American household goods.
+The recursive walk makes it China. That reordering is the headline result:
+the shipment record and the value record disagree about who the top supplier
+is, not merely by how much.
 
 The pattern is the roasted-coffee entrepot effect measured across a whole
 household instead of one product. Customs credits Canada and Mexico with much
@@ -212,8 +220,8 @@ wrong as a consumption measure, because it assumes every good is entirely
 imported. So:
 
 - the foreign figures are ceilings, not estimates of foreign content;
-- the 4.69% domestic share is far too low to be credible;
-- the 17.01% unresolved contains real domestic supply, since a good the United
+- the 5.25% domestic share is far too low to be credible;
+- the 1.37% unresolved contains real domestic supply, since a good the United
   States reports no imports of is booked unknown rather than domestic.
 
 Closing this needs imports over apparent domestic consumption per HS6, which
@@ -224,7 +232,7 @@ the project does not yet have.
 A cold run understates the foreign share and overstates unresolved until the
 Comtrade cache saturates, because each newly resolved partner opens recursion
 paths that were previously dead ends. Run it until the numbers stop moving.
-The converged cache for this basket is about 1,700 Comtrade responses.
+The converged cache for this basket is about 2,040 Comtrade responses.
 
 ```bash
 atlas basket
