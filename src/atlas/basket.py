@@ -16,12 +16,14 @@ visible.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .evidence import Grade
+from .recipe import Recipe
 
 
 class BasketItem(BaseModel):
@@ -92,3 +94,87 @@ def weights(basket: Basket, means: dict[str, float]) -> dict[str, float]:
         for i in basket.items
         if i.is_goods and i.item_code in means
     }
+
+
+@dataclass
+class BasketResult:
+    """Weighted provenance for a whole basket of consumer spending.
+
+    `origins` and `unresolved` are shares of total GOODS value, so they sum
+    to one. The budget-level figures scale that by how much of household
+    spending the goods actually represent.
+    """
+
+    year: int
+    market: str
+    origins: dict[str, float]
+    """iso3 -> weighted share of goods value."""
+    unresolved: float
+    per_item: dict[str, TraceResult]
+    goods_share_of_total: float
+    foreign_share_of_goods: float
+    foreign_share_of_budget: float
+
+    def check_conservation(self, tol: float = 1e-6) -> None:
+        total = sum(self.origins.values()) + self.unresolved
+        if abs(total - 1.0) > tol:
+            raise AssertionError(
+                f"value not conserved: resolved {sum(self.origins.values()):.9f} + "
+                f"unresolved {self.unresolved:.9f} = {total:.9f}"
+            )
+
+
+def aggregate(
+    basket: Basket,
+    means: dict[str, float],
+    tracer,
+    recipes_by_hs6: dict[str, Recipe],
+) -> BasketResult:
+    """Trace every weighted goods item and pool the results.
+
+    Each goods item is traced with its curated recipe when one exists, else
+    with a bare recipe whose only content is the hs6 code: the walk then does
+    a trade hop on that code and absorbs, which is the honest default when no
+    bill of materials is known. An item whose trace fails for any reason
+    contributes its entire weight to `unresolved` rather than disappearing.
+    """
+    w = weights(basket, means)
+    items_by_code = {i.item_code: i for i in basket.items}
+
+    origins: dict[str, float] = {}
+    unresolved = 0.0
+    per_item: dict[str, TraceResult] = {}
+    weighted_spend = 0.0
+
+    for code, weight in w.items():
+        item = items_by_code[code]
+        if item.hs6 in recipes_by_hs6:
+            recipe = recipes_by_hs6[item.hs6]
+        else:
+            recipe = Recipe(slug=item.item_code, name=item.label,
+                             hs6=item.hs6, components=[])
+        try:
+            result = tracer.trace(recipe, market=basket.market)
+        except Exception:
+            unresolved += weight
+            continue
+        per_item[code] = result
+        weighted_spend += means[code]
+        for iso3, share in result.origins.items():
+            origins[iso3] = origins.get(iso3, 0.0) + weight * share
+        unresolved += weight * result.unresolved
+
+    goods_share_of_total = weighted_spend / means["TOTALEXP"]
+    foreign_share_of_goods = sum(
+        v for k, v in origins.items() if k != basket.market
+    )
+    return BasketResult(
+        year=basket.year,
+        market=basket.market,
+        origins=origins,
+        unresolved=unresolved,
+        per_item=per_item,
+        goods_share_of_total=goods_share_of_total,
+        foreign_share_of_goods=foreign_share_of_goods,
+        foreign_share_of_budget=foreign_share_of_goods * goods_share_of_total,
+    )

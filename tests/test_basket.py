@@ -58,3 +58,80 @@ def test_round_trip_yaml(tmp_path):
     assert got.year == 2024
     assert len(got.items) == 3
     assert got.items[0].hs6 == "090121"
+
+
+from atlas.basket import aggregate, BasketResult
+from atlas.provenance import TraceResult, TraceNode
+from atlas.recipe import Recipe
+
+
+class _StubTracer:
+    def __init__(self, table):
+        self.table = table
+
+    def trace(self, recipe, market="USA"):
+        origins, unresolved = self.table[recipe.hs6]
+        node = TraceNode(recipe.hs6, market, 1.0, "market", Grade.MEASURED)
+        r = TraceResult(product=recipe.name, hs6=recipe.hs6, market=market,
+                        year=2023, origins=dict(origins),
+                        unresolved=unresolved, root=node)
+        r.check_conservation()
+        return r
+
+
+_MEANS = {"A": 30.0, "B": 70.0, "C": 900.0, "TOTALEXP": 1000.0}
+
+
+def test_aggregate_conserves_value():
+    tracer = _StubTracer({"090121": ({"BRA": 0.6, "USA": 0.3}, 0.1),
+                          "610910": ({"CHN": 0.5, "USA": 0.5}, 0.0)})
+    res = aggregate(_basket(), _MEANS, tracer, {})
+    res.check_conservation()
+    assert res.unresolved == pytest.approx(0.03)
+
+
+def test_aggregate_weights_by_spending():
+    tracer = _StubTracer({"090121": ({"BRA": 1.0}, 0.0),
+                          "610910": ({"CHN": 1.0}, 0.0)})
+    res = aggregate(_basket(), _MEANS, tracer, {})
+    assert res.origins["BRA"] == pytest.approx(0.30)
+    assert res.origins["CHN"] == pytest.approx(0.70)
+
+
+def test_failed_item_contributes_full_weight_to_unresolved():
+    class _Failing(_StubTracer):
+        def trace(self, recipe, market="USA"):
+            if recipe.hs6 == "610910":
+                raise RuntimeError("no data")
+            return super().trace(recipe, market)
+    tracer = _Failing({"090121": ({"BRA": 1.0}, 0.0)})
+    res = aggregate(_basket(), _MEANS, tracer, {})
+    res.check_conservation()
+    assert res.unresolved == pytest.approx(0.70)
+    assert res.origins["BRA"] == pytest.approx(0.30)
+
+
+def test_budget_figure_is_derived_from_goods_figure():
+    tracer = _StubTracer({"090121": ({"BRA": 1.0}, 0.0),
+                          "610910": ({"USA": 1.0}, 0.0)})
+    res = aggregate(_basket(), _MEANS, tracer, {})
+    assert res.goods_share_of_total == pytest.approx(0.1)
+    assert res.foreign_share_of_goods == pytest.approx(0.30)
+    assert res.foreign_share_of_budget == pytest.approx(0.03)
+
+
+def test_curated_recipe_is_preferred_over_a_bare_one():
+    seen = {}
+
+    class _Recording(_StubTracer):
+        def trace(self, recipe, market="USA"):
+            seen[recipe.hs6] = recipe.name
+            return super().trace(recipe, market)
+
+    curated = Recipe(slug="coffee", name="Roasted coffee", hs6="090121",
+                     assembly_value_share=0.2)
+    tracer = _Recording({"090121": ({"BRA": 1.0}, 0.0),
+                         "610910": ({"CHN": 1.0}, 0.0)})
+    aggregate(_basket(), _MEANS, tracer, {"090121": curated})
+    assert seen["090121"] == "Roasted coffee"
+    assert seen["610910"] == "b"
