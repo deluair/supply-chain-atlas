@@ -1,0 +1,1394 @@
+[
+  {
+    "item_code": "200310",
+    "label": "Wine",
+    "branch": "ALCHOME",
+    "dollars": 117.0
+  },
+  {
+    "item_code": "200119",
+    "label": "Beer, ale, and other malt beverage",
+    "branch": "ALCHOME",
+    "dollars": 90.0
+  },
+  {
+    "item_code": "200219",
+    "label": "Distilled spirits",
+    "branch": "ALCHOME",
+    "dollars": 61.0
+  },
+  {
+    "item_code": "540000",
+    "label": "Prescription drugs",
+    "branch": "DRUGS",
+    "dollars": 381.0
+  },
+  {
+    "item_code": "550210",
+    "label": "Nonprescription drugs",
+    "branch": "DRUGS",
+    "dollars": 143.0
+  },
+  {
+    "item_code": "550219",
+    "label": "Vitamins and supplements",
+    "branch": "DRUGS",
+    "dollars": 134.0
+  },
+  {
+    "item_code": "FRUITVEG",
+    "label": "Fruits and vegetables",
+    "branch": "FOODHOME",
+    "dollars": 953.0
+  },
+  {
+    "item_code": "180710",
+    "label": "Miscellaneous prepared foods",
+    "branch": "FOODHOME",
+    "dollars": 336.0
+  },
+  {
+    "item_code": "POULTRY",
+    "label": "Poultry",
+    "branch": "FOODHOME",
+    "dollars": 267.0
+  },
+  {
+    "item_code": "110410",
+    "label": "Other fresh fruits",
+    "branch": "FOODHOME",
+    "dollars": 240.0
+  },
+  {
+    "item_code": "120410",
+    "label": "Other fresh vegetables",
+    "branch": "FOODHOME",
+    "dollars": 224.0
+  },
+  {
+    "item_code": "180310",
+    "label": "Potato chips and other snacks",
+    "branch": "FOODHOME",
+    "dollars": 214.0
+  },
+  {
+    "item_code": "PROCFRVG",
+    "label": "Processed fruits and vegetables",
+    "branch": "FOODHOME",
+    "dollars": 203.0
+  },
+  {
+    "item_code": "100210",
+    "label": "Cheese",
+    "branch": "FOODHOME",
+    "dollars": 201.0
+  },
+  {
+    "item_code": "180220",
+    "label": "Other frozen prepared foods",
+    "branch": "FOODHOME",
+    "dollars": 163.0
+  },
+  {
+    "item_code": "150110",
+    "label": "Candy and chewing gum",
+    "branch": "FOODHOME",
+    "dollars": 162.0
+  },
+  {
+    "item_code": "030110",
+    "label": "Ground beef",
+    "branch": "FOODHOME",
+    "dollars": 153.0
+  },
+  {
+    "item_code": "170210",
+    "label": "Other carbonated drinks",
+    "branch": "FOODHOME",
+    "dollars": 152.0
+  },
+  {
+    "item_code": "090110",
+    "label": "Fresh milk, all types",
+    "branch": "FOODHOME",
+    "dollars": 141.0
+  },
+  {
+    "item_code": "070230",
+    "label": "Fresh fish and shellfish",
+    "branch": "FOODHOME",
+    "dollars": 118.0
+  },
+  {
+    "item_code": "080110",
+    "label": "Eggs",
+    "branch": "FOODHOME",
+    "dollars": 105.0
+  },
+  {
+    "item_code": "050319",
+    "label": "Lunchmeats",
+    "branch": "FOODHOME",
+    "dollars": 104.0
+  },
+  {
+    "item_code": "010210",
+    "label": "Cereal, breakfast, and granola bars",
+    "branch": "FOODHOME",
+    "dollars": 101.0
+  },
+  {
+    "item_code": "040119",
+    "label": "Bacon, breakfast sausage, and related products",
+    "branch": "FOODHOME",
+    "dollars": 101.0
+  },
+  {
+    "item_code": "180510",
+    "label": "Sauces and gravies",
+    "branch": "FOODHOME",
+    "dollars": 98.0
+  },
+  {
+    "item_code": "170110",
+    "label": "Cola",
+    "branch": "FOODHOME",
+    "dollars": 95.0
+  },
+  {
+    "item_code": "190904",
+    "label": "Food prepared by consumer unit on out of town trips",
+    "branch": "FOODHOME",
+    "dollars": 94.0
+  },
+  {
+    "item_code": "020510",
+    "label": "Cookies",
+    "branch": "FOODHOME",
+    "dollars": 89.0
+  },
+  {
+    "item_code": "020310",
+    "label": "Biscuits and rolls",
+    "branch": "FOODHOME",
+    "dollars": 88.0
+  },
+  {
+    "item_code": "100410",
+    "label": "Ice cream and related products",
+    "branch": "FOODHOME",
+    "dollars": 87.0
+  },
+  {
+    "item_code": "180410",
+    "label": "Salt, spices, and other seasonings",
+    "branch": "FOODHOME",
+    "dollars": 75.0
+  },
+  {
+    "item_code": "180611",
+    "label": "Prepared salads",
+    "branch": "FOODHOME",
+    "dollars": 75.0
+  },
+  {
+    "item_code": "140219",
+    "label": "Canned fruits and vegetables",
+    "branch": "FOODHOME",
+    "dollars": 73.0
+  },
+  {
+    "item_code": "040410",
+    "label": "Other pork",
+    "branch": "FOODHOME",
+    "dollars": 72.0
+  },
+  {
+    "item_code": "180210",
+    "label": "Frozen meals",
+    "branch": "FOODHOME",
+    "dollars": 67.0
+  },
+  {
+    "item_code": "180320",
+    "label": "Nuts",
+    "branch": "FOODHOME",
+    "dollars": 67.0
+  },
+  {
+    "item_code": "180110",
+    "label": "Canned and packaged soups",
+    "branch": "FOODHOME",
+    "dollars": 65.0
+  },
+  {
+    "item_code": "020410",
+    "label": "Cakes and cupcakes",
+    "branch": "FOODHOME",
+    "dollars": 64.0
+  },
+  {
+    "item_code": "140349",
+    "label": "Dried fruits and vegetables",
+    "branch": "FOODHOME",
+    "dollars": 62.0
+  },
+  {
+    "item_code": "010320",
+    "label": "Pasta, cornmeal, and other cereal products",
+    "branch": "FOODHOME",
+    "dollars": 61.0
+  },
+  {
+    "item_code": "160211",
+    "label": "Fats and oils",
+    "branch": "FOODHOME",
+    "dollars": 57.0
+  },
+  {
+    "item_code": "030219",
+    "label": "Roasts",
+    "branch": "FOODHOME",
+    "dollars": 56.0
+  },
+  {
+    "item_code": "060310",
+    "label": "Other poultry",
+    "branch": "FOODHOME",
+    "dollars": 54.0
+  },
+  {
+    "item_code": "020610",
+    "label": "Crackers",
+    "branch": "FOODHOME",
+    "dollars": 53.0
+  },
+  {
+    "item_code": "110110",
+    "label": "Apples",
+    "branch": "FOODHOME",
+    "dollars": 53.0
+  },
+  {
+    "item_code": "120110",
+    "label": "Potatoes",
+    "branch": "FOODHOME",
+    "dollars": 52.0
+  },
+  {
+    "item_code": "170520",
+    "label": "Tea",
+    "branch": "FOODHOME",
+    "dollars": 51.0
+  },
+  {
+    "item_code": "030810",
+    "label": "Other beef",
+    "branch": "FOODHOME",
+    "dollars": 48.0
+  },
+  {
+    "item_code": "120310",
+    "label": "Tomatoes",
+    "branch": "FOODHOME",
+    "dollars": 48.0
+  },
+  {
+    "item_code": "010310",
+    "label": "Rice",
+    "branch": "FOODHOME",
+    "dollars": 47.0
+  },
+  {
+    "item_code": "020810",
+    "label": "Frozen and refrigerated bakery products",
+    "branch": "FOODHOME",
+    "dollars": 46.0
+  },
+  {
+    "item_code": "180520",
+    "label": "Baking needs and miscellaneous products",
+    "branch": "FOODHOME",
+    "dollars": 44.0
+  },
+  {
+    "item_code": "110210",
+    "label": "Bananas",
+    "branch": "FOODHOME",
+    "dollars": 43.0
+  },
+  {
+    "item_code": "150310",
+    "label": "Jams, preserves, and other sweets",
+    "branch": "FOODHOME",
+    "dollars": 43.0
+  },
+  {
+    "item_code": "160212",
+    "label": "Salad dressings",
+    "branch": "FOODHOME",
+    "dollars": 41.0
+  },
+  {
+    "item_code": "180620",
+    "label": "Baby food",
+    "branch": "FOODHOME",
+    "dollars": 40.0
+  },
+  {
+    "item_code": "020710",
+    "label": "Sweetrolls, coffee cakes, and doughnuts",
+    "branch": "FOODHOME",
+    "dollars": 38.0
+  },
+  {
+    "item_code": "040210",
+    "label": "Pork chops",
+    "branch": "FOODHOME",
+    "dollars": 35.0
+  },
+  {
+    "item_code": "120210",
+    "label": "Lettuce",
+    "branch": "FOODHOME",
+    "dollars": 31.0
+  },
+  {
+    "item_code": "160320",
+    "label": "Peanut butter",
+    "branch": "FOODHOME",
+    "dollars": 27.0
+  },
+  {
+    "item_code": "050110",
+    "label": "Frankfurters",
+    "branch": "FOODHOME",
+    "dollars": 25.0
+  },
+  {
+    "item_code": "180420",
+    "label": "Olives, pickles, and relishes",
+    "branch": "FOODHOME",
+    "dollars": 22.0
+  },
+  {
+    "item_code": "020820",
+    "label": "Pies, tarts, and turnovers",
+    "branch": "FOODHOME",
+    "dollars": 21.0
+  },
+  {
+    "item_code": "170531",
+    "label": "Other noncarbonated beverages and ice",
+    "branch": "FOODHOME",
+    "dollars": 21.0
+  },
+  {
+    "item_code": "180612",
+    "label": "Prepared desserts",
+    "branch": "FOODHOME",
+    "dollars": 17.0
+  },
+  {
+    "item_code": "020620",
+    "label": "Bread and cracker products",
+    "branch": "FOODHOME",
+    "dollars": 8.0
+  },
+  {
+    "item_code": "130119",
+    "label": "Frozen noncarbonated juices and drinks",
+    "branch": "FOODHOME",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "400310",
+    "label": "Women's footwear",
+    "branch": "FOOTWEAR",
+    "dollars": 210.0
+  },
+  {
+    "item_code": "400110",
+    "label": "Men's footwear",
+    "branch": "FOOTWEAR",
+    "dollars": 154.0
+  },
+  {
+    "item_code": "400210",
+    "label": "Boys' footwear",
+    "branch": "FOOTWEAR",
+    "dollars": 55.0
+  },
+  {
+    "item_code": "400220",
+    "label": "Girls' footwear",
+    "branch": "FOOTWEAR",
+    "dollars": 42.0
+  },
+  {
+    "item_code": "GASFUEL",
+    "label": "Gasoline and other fuels",
+    "branch": "GASFUEL",
+    "dollars": 2645.0
+  },
+  {
+    "item_code": "320233",
+    "label": "Clocks and other household decorative items",
+    "branch": "HHFURNSH",
+    "dollars": 214.0
+  },
+  {
+    "item_code": "290210",
+    "label": "Sofas",
+    "branch": "HHFURNSH",
+    "dollars": 195.0
+  },
+  {
+    "item_code": "690111",
+    "label": "Computers and computer hardware for nonbusiness use",
+    "branch": "HHFURNSH",
+    "dollars": 178.0
+  },
+  {
+    "item_code": "290120",
+    "label": "Other bedroom furniture",
+    "branch": "HHFURNSH",
+    "dollars": 119.0
+  },
+  {
+    "item_code": "290110",
+    "label": "Mattresses and springs",
+    "branch": "HHFURNSH",
+    "dollars": 114.0
+  },
+  {
+    "item_code": "320232",
+    "label": "Telephones and accessories",
+    "branch": "HHFURNSH",
+    "dollars": 113.0
+  },
+  {
+    "item_code": "300112",
+    "label": "Refrigerators and freezers (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 105.0
+  },
+  {
+    "item_code": "300217",
+    "label": "Clothes washers or dryers (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 86.0
+  },
+  {
+    "item_code": "320903",
+    "label": "Indoor plants and fresh flowers",
+    "branch": "HHFURNSH",
+    "dollars": 83.0
+  },
+  {
+    "item_code": "320905",
+    "label": "Miscellaneous household equipment and parts",
+    "branch": "HHFURNSH",
+    "dollars": 71.0
+  },
+  {
+    "item_code": "280120",
+    "label": "Bedroom linens",
+    "branch": "HHFURNSH",
+    "dollars": 60.0
+  },
+  {
+    "item_code": "300312",
+    "label": "Cooking stoves and ovens (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 60.0
+  },
+  {
+    "item_code": "290310",
+    "label": "Living room chairs",
+    "branch": "HHFURNSH",
+    "dollars": 59.0
+  },
+  {
+    "item_code": "320410",
+    "label": "Lawn and garden equipment",
+    "branch": "HHFURNSH",
+    "dollars": 53.0
+  },
+  {
+    "item_code": "290430",
+    "label": "Outdoor furniture",
+    "branch": "HHFURNSH",
+    "dollars": 47.0
+  },
+  {
+    "item_code": "290440",
+    "label": "Wall units, cabinets, and other furniture",
+    "branch": "HHFURNSH",
+    "dollars": 46.0
+  },
+  {
+    "item_code": "320521",
+    "label": "Small electric kitchen appliances",
+    "branch": "HHFURNSH",
+    "dollars": 44.0
+  },
+  {
+    "item_code": "290410",
+    "label": "Kitchen and dining room furniture",
+    "branch": "HHFURNSH",
+    "dollars": 39.0
+  },
+  {
+    "item_code": "320221",
+    "label": "Lamps, lighting fixtures, and ceiling fans",
+    "branch": "HHFURNSH",
+    "dollars": 39.0
+  },
+  {
+    "item_code": "320420",
+    "label": "Power tools",
+    "branch": "HHFURNSH",
+    "dollars": 35.0
+  },
+  {
+    "item_code": "230118",
+    "label": "Dishwashers (built-in), garbage disposals, and range hoods (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 33.0
+  },
+  {
+    "item_code": "320370",
+    "label": "Nonelectric cookware",
+    "branch": "HHFURNSH",
+    "dollars": 32.0
+  },
+  {
+    "item_code": "430130",
+    "label": "Luggage",
+    "branch": "HHFURNSH",
+    "dollars": 31.0
+  },
+  {
+    "item_code": "320111",
+    "label": "Floor coverings, nonpermanent",
+    "branch": "HHFURNSH",
+    "dollars": 30.0
+  },
+  {
+    "item_code": "320430",
+    "label": "Other hardware",
+    "branch": "HHFURNSH",
+    "dollars": 30.0
+  },
+  {
+    "item_code": "320345",
+    "label": "Dinnerware, glassware, and serving pieces",
+    "branch": "HHFURNSH",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "320380",
+    "label": "Tableware and nonelectric kitchenware",
+    "branch": "HHFURNSH",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "320130",
+    "label": "Infants' equipment",
+    "branch": "HHFURNSH",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "690119",
+    "label": "Computer software",
+    "branch": "HHFURNSH",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "690120",
+    "label": "Computer accessories",
+    "branch": "HHFURNSH",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "320511",
+    "label": "Electric floor cleaning equipment",
+    "branch": "HHFURNSH",
+    "dollars": 27.0
+  },
+  {
+    "item_code": "280110",
+    "label": "Bathroom linens",
+    "branch": "HHFURNSH",
+    "dollars": 25.0
+  },
+  {
+    "item_code": "320120",
+    "label": "Window coverings",
+    "branch": "HHFURNSH",
+    "dollars": 25.0
+  },
+  {
+    "item_code": "320904",
+    "label": "Closet and storage items",
+    "branch": "HHFURNSH",
+    "dollars": 25.0
+  },
+  {
+    "item_code": "320150",
+    "label": "Outdoor equipment",
+    "branch": "HHFURNSH",
+    "dollars": 23.0
+  },
+  {
+    "item_code": "320140",
+    "label": "Laundry and cleaning equipment",
+    "branch": "HHFURNSH",
+    "dollars": 22.0
+  },
+  {
+    "item_code": "320902",
+    "label": "Hand tools",
+    "branch": "HHFURNSH",
+    "dollars": 19.0
+  },
+  {
+    "item_code": "290320",
+    "label": "Living room tables",
+    "branch": "HHFURNSH",
+    "dollars": 18.0
+  },
+  {
+    "item_code": "300322",
+    "label": "Microwave ovens (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 17.0
+  },
+  {
+    "item_code": "320901",
+    "label": "Office furniture for home use",
+    "branch": "HHFURNSH",
+    "dollars": 15.0
+  },
+  {
+    "item_code": "300216",
+    "label": "Clothes washers or dryers (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 13.0
+  },
+  {
+    "item_code": "300111",
+    "label": "Refrigerators and freezers (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 12.0
+  },
+  {
+    "item_code": "320522",
+    "label": "Portable heating and cooling equipment",
+    "branch": "HHFURNSH",
+    "dollars": 12.0
+  },
+  {
+    "item_code": "690245",
+    "label": "Other household appliances (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 12.0
+  },
+  {
+    "item_code": "290420",
+    "label": "Infants' furniture",
+    "branch": "HHFURNSH",
+    "dollars": 11.0
+  },
+  {
+    "item_code": "280210",
+    "label": "Curtains and draperies",
+    "branch": "HHFURNSH",
+    "dollars": 10.0
+  },
+  {
+    "item_code": "300900",
+    "label": "Miscellaneous household appliances",
+    "branch": "HHFURNSH",
+    "dollars": 10.0
+  },
+  {
+    "item_code": "320330",
+    "label": "Flatware",
+    "branch": "HHFURNSH",
+    "dollars": 10.0
+  },
+  {
+    "item_code": "280220",
+    "label": "Slipcovers and decorative pillows",
+    "branch": "HHFURNSH",
+    "dollars": 6.0
+  },
+  {
+    "item_code": "280140",
+    "label": "Kitchen, dining room, and other linens",
+    "branch": "HHFURNSH",
+    "dollars": 6.0
+  },
+  {
+    "item_code": "300412",
+    "label": "Window air conditioners (owned home)",
+    "branch": "HHFURNSH",
+    "dollars": 5.0
+  },
+  {
+    "item_code": "320512",
+    "label": "Sewing machines",
+    "branch": "HHFURNSH",
+    "dollars": 5.0
+  },
+  {
+    "item_code": "300321",
+    "label": "Microwave ovens (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "340904",
+    "label": "Rental of furniture",
+    "branch": "HHFURNSH",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "690117",
+    "label": "Portable memory",
+    "branch": "HHFURNSH",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "690116",
+    "label": "Internet services away from home",
+    "branch": "HHFURNSH",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "300311",
+    "label": "Cooking stoves and ovens (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "300411",
+    "label": "Window air conditioners (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "690230",
+    "label": "Business equipment for home use",
+    "branch": "HHFURNSH",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "690244",
+    "label": "Other household appliances (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "230117",
+    "label": "Dishwashers (built-in), garbage disposals, and range hoods (renter)",
+    "branch": "HHFURNSH",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "330510",
+    "label": "Miscellaneous household products",
+    "branch": "HKPGSUPP",
+    "dollars": 277.0
+  },
+  {
+    "item_code": "330119",
+    "label": "Laundry and cleaning products",
+    "branch": "HKPGSUPP",
+    "dollars": 209.0
+  },
+  {
+    "item_code": "330310",
+    "label": "Cleansing and toilet tissue, paper towels, and napkins",
+    "branch": "HKPGSUPP",
+    "dollars": 131.0
+  },
+  {
+    "item_code": "330610",
+    "label": "Lawn and garden supplies",
+    "branch": "HKPGSUPP",
+    "dollars": 129.0
+  },
+  {
+    "item_code": "330410",
+    "label": "Stationery, stationery supplies, and gift wrap",
+    "branch": "HKPGSUPP",
+    "dollars": 86.0
+  },
+  {
+    "item_code": "340110",
+    "label": "Postage",
+    "branch": "HKPGSUPP",
+    "dollars": 43.0
+  },
+  {
+    "item_code": "340120",
+    "label": "Delivery services",
+    "branch": "HKPGSUPP",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "410130",
+    "label": "Infant underwear",
+    "branch": "INFANT",
+    "dollars": 51.0
+  },
+  {
+    "item_code": "410119",
+    "label": "Infant's and toddler's outerwear, dresses, nightwear, and accessories",
+    "branch": "INFANT",
+    "dollars": 27.0
+  },
+  {
+    "item_code": "550110",
+    "label": "Eyeglasses and contact lenses",
+    "branch": "MEDSUPPL",
+    "dollars": 110.0
+  },
+  {
+    "item_code": "550350",
+    "label": "Purchase/rental of supportive and convalescent medical equipment",
+    "branch": "MEDSUPPL",
+    "dollars": 48.0
+  },
+  {
+    "item_code": "550310",
+    "label": "Topicals and dressings",
+    "branch": "MEDSUPPL",
+    "dollars": 40.0
+  },
+  {
+    "item_code": "550340",
+    "label": "Hearing aids",
+    "branch": "MEDSUPPL",
+    "dollars": 34.0
+  },
+  {
+    "item_code": "360420",
+    "label": "Men's shirts, sweaters, and vests",
+    "branch": "MENBOYS",
+    "dollars": 100.0
+  },
+  {
+    "item_code": "360513",
+    "label": "Men's pants and shorts",
+    "branch": "MENBOYS",
+    "dollars": 90.0
+  },
+  {
+    "item_code": "360330",
+    "label": "Men's accessories",
+    "branch": "MENBOYS",
+    "dollars": 49.0
+  },
+  {
+    "item_code": "360210",
+    "label": "Men's coats and jackets",
+    "branch": "MENBOYS",
+    "dollars": 46.0
+  },
+  {
+    "item_code": "360110",
+    "label": "Men's suits",
+    "branch": "MENBOYS",
+    "dollars": 33.0
+  },
+  {
+    "item_code": "370125",
+    "label": "Boys' shirts and sweaters",
+    "branch": "MENBOYS",
+    "dollars": 21.0
+  },
+  {
+    "item_code": "370110",
+    "label": "Boys' coats and jackets",
+    "branch": "MENBOYS",
+    "dollars": 11.0
+  },
+  {
+    "item_code": "370220",
+    "label": "Boys' accessories",
+    "branch": "MENBOYS",
+    "dollars": 8.0
+  },
+  {
+    "item_code": "370902",
+    "label": "Boys' costumes",
+    "branch": "MENBOYS",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "360120",
+    "label": "Men's sportcoats and tailored jackets",
+    "branch": "MENBOYS",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "360901",
+    "label": "Men's uniforms",
+    "branch": "MENBOYS",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "360902",
+    "label": "Men's costumes",
+    "branch": "MENBOYS",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "370903",
+    "label": "Boys' uniforms",
+    "branch": "MENBOYS",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "430120",
+    "label": "Jewelry",
+    "branch": "OTHAPPRL",
+    "dollars": 90.0
+  },
+  {
+    "item_code": "440120",
+    "label": "Coin-operated apparel laundry and dry cleaning",
+    "branch": "OTHAPPRL",
+    "dollars": 49.0
+  },
+  {
+    "item_code": "440210",
+    "label": "Apparel laundry and dry cleaning not coin-operated",
+    "branch": "OTHAPPRL",
+    "dollars": 37.0
+  },
+  {
+    "item_code": "420115",
+    "label": "Material and supplies for sewing, needlework, and quilting (includes household items)",
+    "branch": "OTHAPPRL",
+    "dollars": 30.0
+  },
+  {
+    "item_code": "430110",
+    "label": "Watches",
+    "branch": "OTHAPPRL",
+    "dollars": 26.0
+  },
+  {
+    "item_code": "440150",
+    "label": "Watch and jewelry repair",
+    "branch": "OTHAPPRL",
+    "dollars": 7.0
+  },
+  {
+    "item_code": "440130",
+    "label": "Alteration, repair, and tailoring of apparel and accessories",
+    "branch": "OTHAPPRL",
+    "dollars": 6.0
+  },
+  {
+    "item_code": "440140",
+    "label": "Clothing rental",
+    "branch": "OTHAPPRL",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "440110",
+    "label": "Shoe repair and other shoe services",
+    "branch": "OTHAPPRL",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "440900",
+    "label": "Clothing storage",
+    "branch": "OTHAPPRL",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "640310",
+    "label": "Cosmetics, perfume, and bath preparations",
+    "branch": "PERSPROD",
+    "dollars": 257.0
+  },
+  {
+    "item_code": "640119",
+    "label": "Products for the hair",
+    "branch": "PERSPROD",
+    "dollars": 101.0
+  },
+  {
+    "item_code": "640219",
+    "label": "Nonelectric dental and shaving products",
+    "branch": "PERSPROD",
+    "dollars": 61.0
+  },
+  {
+    "item_code": "640410",
+    "label": "Deodorants, feminine hygiene, and miscellaneous personal care",
+    "branch": "PERSPROD",
+    "dollars": 58.0
+  },
+  {
+    "item_code": "640420",
+    "label": "Electric personal care appliances",
+    "branch": "PERSPROD",
+    "dollars": 14.0
+  },
+  {
+    "item_code": "640130",
+    "label": "Wigs and hairpieces",
+    "branch": "PERSPROD",
+    "dollars": 7.0
+  },
+  {
+    "item_code": "620420",
+    "label": "Vet services",
+    "branch": "PETSPLAY",
+    "dollars": 308.0
+  },
+  {
+    "item_code": "610310",
+    "label": "Pet food",
+    "branch": "PETSPLAY",
+    "dollars": 296.0
+  },
+  {
+    "item_code": "610320",
+    "label": "Pet purchase, supplies, and medicine",
+    "branch": "PETSPLAY",
+    "dollars": 176.0
+  },
+  {
+    "item_code": "610110",
+    "label": "Toys, games, arts and crafts, and tricycles",
+    "branch": "PETSPLAY",
+    "dollars": 172.0
+  },
+  {
+    "item_code": "620410",
+    "label": "Pet services",
+    "branch": "PETSPLAY",
+    "dollars": 101.0
+  },
+  {
+    "item_code": "610120",
+    "label": "Playground equipment",
+    "branch": "PETSPLAY",
+    "dollars": 11.0
+  },
+  {
+    "item_code": "610140",
+    "label": "Stamp and coin collecting",
+    "branch": "PETSPLAY",
+    "dollars": 5.0
+  },
+  {
+    "item_code": "590230",
+    "label": "Books, digital books, or book subscriptions",
+    "branch": "READING",
+    "dollars": 45.0
+  },
+  {
+    "item_code": "590210",
+    "label": "Magazines",
+    "branch": "READING",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "690118",
+    "label": "Digital book readers",
+    "branch": "READING",
+    "dollars": 27.0
+  },
+  {
+    "item_code": "590110",
+    "label": "Newspapers",
+    "branch": "READING",
+    "dollars": 24.0
+  },
+  {
+    "item_code": "590220",
+    "label": "Books through book clubs",
+    "branch": "READING",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "630110",
+    "label": "Cigarettes",
+    "branch": "TOBACCO",
+    "dollars": 243.0
+  },
+  {
+    "item_code": "630210",
+    "label": "Other tobacco products",
+    "branch": "TOBACCO",
+    "dollars": 94.0
+  },
+  {
+    "item_code": "630900",
+    "label": "Marijuana",
+    "branch": "TOBACCO",
+    "dollars": 11.0
+  },
+  {
+    "item_code": "630220",
+    "label": "Smoking accessories",
+    "branch": "TOBACCO",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "270310",
+    "label": "Cable and satellite television services",
+    "branch": "TVAUDIO",
+    "dollars": 454.0
+  },
+  {
+    "item_code": "310243",
+    "label": "Rental, streaming, and downloading videos",
+    "branch": "TVAUDIO",
+    "dollars": 185.0
+  },
+  {
+    "item_code": "310140",
+    "label": "Televisions",
+    "branch": "TVAUDIO",
+    "dollars": 88.0
+  },
+  {
+    "item_code": "310350",
+    "label": "Streaming and downloading audio",
+    "branch": "TVAUDIO",
+    "dollars": 35.0
+  },
+  {
+    "item_code": "610130",
+    "label": "Musical instruments and accessories",
+    "branch": "TVAUDIO",
+    "dollars": 33.0
+  },
+  {
+    "item_code": "310332",
+    "label": "Sound equipment accessories",
+    "branch": "TVAUDIO",
+    "dollars": 31.0
+  },
+  {
+    "item_code": "310232",
+    "label": "Video game hardware and accessories",
+    "branch": "TVAUDIO",
+    "dollars": 28.0
+  },
+  {
+    "item_code": "310335",
+    "label": "Miscellaneous video equipment",
+    "branch": "TVAUDIO",
+    "dollars": 20.0
+  },
+  {
+    "item_code": "270311",
+    "label": "Satellite radio services",
+    "branch": "TVAUDIO",
+    "dollars": 20.0
+  },
+  {
+    "item_code": "310231",
+    "label": "Video game software",
+    "branch": "TVAUDIO",
+    "dollars": 16.0
+  },
+  {
+    "item_code": "310316",
+    "label": "Stereos, radios, speakers, and sound components including those in vehicles",
+    "branch": "TVAUDIO",
+    "dollars": 14.0
+  },
+  {
+    "item_code": "620930",
+    "label": "Online gaming services",
+    "branch": "TVAUDIO",
+    "dollars": 11.0
+  },
+  {
+    "item_code": "310331",
+    "label": "Miscellaneous sound equipment",
+    "branch": "TVAUDIO",
+    "dollars": 7.0
+  },
+  {
+    "item_code": "310340",
+    "label": "CDs, records, and audio tapes",
+    "branch": "TVAUDIO",
+    "dollars": 5.0
+  },
+  {
+    "item_code": "340610",
+    "label": "Repair of televisions, radio, and sound equipment",
+    "branch": "TVAUDIO",
+    "dollars": 4.0
+  },
+  {
+    "item_code": "310400",
+    "label": "Applications, games, and ringtones for handheld devices",
+    "branch": "TVAUDIO",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "620904",
+    "label": "Rental and repair of musical instruments",
+    "branch": "TVAUDIO",
+    "dollars": 3.0
+  },
+  {
+    "item_code": "310210",
+    "label": "VCR's and video disc players",
+    "branch": "TVAUDIO",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "310220",
+    "label": "Video cassettes, tapes, and discs",
+    "branch": "TVAUDIO",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "620918",
+    "label": "Rental of video software",
+    "branch": "TVAUDIO",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "690320",
+    "label": "Installation of televisions",
+    "branch": "TVAUDIO",
+    "dollars": 1.0
+  },
+  {
+    "item_code": "460901",
+    "label": "Used trucks",
+    "branch": "VEHPURCH",
+    "dollars": 2108.0
+  },
+  {
+    "item_code": "450210",
+    "label": "New trucks",
+    "branch": "VEHPURCH",
+    "dollars": 1800.0
+  },
+  {
+    "item_code": "460110",
+    "label": "Used cars",
+    "branch": "VEHPURCH",
+    "dollars": 710.0
+  },
+  {
+    "item_code": "450110",
+    "label": "New cars",
+    "branch": "VEHPURCH",
+    "dollars": 670.0
+  },
+  {
+    "item_code": "450220",
+    "label": "New motorcycles",
+    "branch": "VEHPURCH",
+    "dollars": 29.0
+  },
+  {
+    "item_code": "460902",
+    "label": "Used motorcycles",
+    "branch": "VEHPURCH",
+    "dollars": 20.0
+  },
+  {
+    "item_code": "380319",
+    "label": "Women's tops",
+    "branch": "WMNSGRLS",
+    "dollars": 173.0
+  },
+  {
+    "item_code": "380339",
+    "label": "Women's skirts, pants, and shorts",
+    "branch": "WMNSGRLS",
+    "dollars": 119.0
+  },
+  {
+    "item_code": "380901",
+    "label": "Women's accessories",
+    "branch": "WMNSGRLS",
+    "dollars": 97.0
+  },
+  {
+    "item_code": "380210",
+    "label": "Women's dresses",
+    "branch": "WMNSGRLS",
+    "dollars": 92.0
+  },
+  {
+    "item_code": "380110",
+    "label": "Women's coats and jackets",
+    "branch": "WMNSGRLS",
+    "dollars": 49.0
+  },
+  {
+    "item_code": "390210",
+    "label": "Girls' shirts, blouses, sweaters, and vests",
+    "branch": "WMNSGRLS",
+    "dollars": 33.0
+  },
+  {
+    "item_code": "390223",
+    "label": "Girls' skirts, pants, and shorts",
+    "branch": "WMNSGRLS",
+    "dollars": 21.0
+  },
+  {
+    "item_code": "380430",
+    "label": "Women's hosiery",
+    "branch": "WMNSGRLS",
+    "dollars": 20.0
+  },
+  {
+    "item_code": "390322",
+    "label": "Girls' accessories",
+    "branch": "WMNSGRLS",
+    "dollars": 13.0
+  },
+  {
+    "item_code": "390120",
+    "label": "Girls' dresses and suits",
+    "branch": "WMNSGRLS",
+    "dollars": 12.0
+  },
+  {
+    "item_code": "390110",
+    "label": "Girls' coats and jackets",
+    "branch": "WMNSGRLS",
+    "dollars": 7.0
+  },
+  {
+    "item_code": "390901",
+    "label": "Girls' uniforms",
+    "branch": "WMNSGRLS",
+    "dollars": 5.0
+  },
+  {
+    "item_code": "390902",
+    "label": "Girls' costumes",
+    "branch": "WMNSGRLS",
+    "dollars": 2.0
+  },
+  {
+    "item_code": "380510",
+    "label": "Women's suits",
+    "branch": "WMNSGRLS",
+    "dollars": 1.0
+  }
+]
