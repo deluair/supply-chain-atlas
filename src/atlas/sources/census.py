@@ -107,7 +107,9 @@ class CensusProvider:
     def shipments(self, year: int) -> dict[str, float]:
         """NAICS code to domestic value of shipments in DOLLARS.
 
-        Only 6 digit NAICS codes. Converts the AIES thousands to dollars.
+        Every NAICS level the AIES reports, 2 through 6 digits, so callers
+        can pair shipments and trade at the SAME level. Converts the AIES
+        thousands to dollars.
         """
         payload = self._fetch_json(
             f"aies_basic_{year}",
@@ -120,7 +122,9 @@ class CensusProvider:
             if not naics or val in (None, ""):
                 continue
             naics = str(naics).strip()
-            if len(naics) != 6 or not naics.isdigit():
+            if len(naics) > 6 or not naics.isdigit():
+                # AIES also reports 7 digit "kind of business" codes; those
+                # are outside the NAICS hierarchy this project walks.
                 continue
             # UNIT TRAP: RCPT_TOT_VAL is THOUSANDS of dollars. The trade
             # endpoints below report plain DOLLARS. This x1000 is the only
