@@ -217,6 +217,10 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
         "<p class=\"note\">Top 12 countries by recursive share of goods value. "
         "The two bars rarely agree: customs records the country of shipment, "
         "the recursive walk follows the inputs. The gap between them is the finding.</p>"
+        "<p class=\"note\">The domestic row has no one-hop bar, and that is not "
+        "missing data. One-hop reads the import record, and a country does not "
+        "import from itself, so the shipment view is structurally blind to value "
+        "added at home. Only the recursive walk can see it.</p>"
         f"{legend}"
         f'<div class="chart">{rows}</div>'
     )
