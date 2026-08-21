@@ -260,5 +260,75 @@ def agent(
     console.print(f"[dim]{len(run.steps)} tool calls, {len(failed)} failed[/]")
 
 
+BASKET_DIR = REPO / "data" / "basket"
+
+
+@app.command()
+def basket(
+    html: Path = typer.Option(None, help="Write a standalone HTML report here"),
+    year: int = typer.Option(2024, help="Consumer Expenditure Survey year"),
+    depth: int = typer.Option(2, help="Maximum recursion depth"),
+    partners: int = typer.Option(5, help="Maximum partners expanded per hop"),
+) -> None:
+    """Average American household dependency on foreign value added."""
+    from .basket import aggregate, load_basket, one_hop
+    from .report import render_html
+
+    basket_path = BASKET_DIR / "us_household_2024.yaml"
+    leaves_path = BASKET_DIR / "leaves_2024.json"
+
+    bk = load_basket(basket_path)
+    means = {row["item_code"]: float(row["dollars"])
+             for row in json.loads(leaves_path.read_text())}
+    means["TOTALEXP"] = 78535.0
+
+    recipes = index_by_hs6(load_all(RECIPE_DIR))
+    provider = ComtradeProvider()
+    tracer = ProvenanceTracer(
+        provider, recipes, year=year, max_depth=depth, max_partners=partners
+    )
+
+    with console.status("tracing the basket (Comtrade lookups are cached on disk)…"):
+        result = aggregate(bk, means, tracer, recipes)
+        result.check_conservation()
+        shipped_from = one_hop(bk, means, provider, year)
+
+    t = Table(title=f"US household goods basket, CE {year} | share of goods value")
+    t.add_column("rank", justify="right", style="dim")
+    t.add_column("country")
+    t.add_column("name", style="dim")
+    t.add_column("recursive", justify="right")
+    t.add_column("one-hop", justify="right")
+    for i, (iso, w) in enumerate(sorted(result.origins.items(), key=lambda kv: -kv[1])[:15], 1):
+        hop = shipped_from.get(iso)
+        hop_s = f"{hop:.2%}" if hop is not None else "-"
+        t.add_row(str(i), f"[bold]{iso}[/]", country_name_safe(iso),
+                  f"[bold]{w:.2%}[/]", hop_s)
+    t.add_section()
+    t.add_row("", "[dim]unresolved[/]", "",
+              f"[yellow]{result.unresolved:.2%}[/]", "")
+    console.print(t)
+
+    head = Table(title="Headline figures", show_header=False)
+    head.add_column("figure")
+    head.add_column("value", justify="right")
+    head.add_row("[dim]foreign share of goods spending[/]",
+                 f"[bold]{result.foreign_share_of_goods:.2%}[/]")
+    head.add_row("[dim]foreign share of total budget[/]",
+                 f"[bold]{result.foreign_share_of_budget:.2%}[/]")
+    head.add_row("[dim]unresolved, not attributed to any country[/]",
+                 f"[yellow]{result.unresolved:.2%}[/]")
+    console.print(head)
+    console.print(
+        f"[dim]{MARK[Grade.MEASURED]} measured  {MARK[Grade.DERIVED]} derived  "
+        f"{MARK[Grade.ESTIMATED]} estimated  {MARK[Grade.UNKNOWN]} unknown   |   "
+        "HS6 mappings are ESTIMATED; country attribution is Comtrade[/]"
+    )
+
+    if html:
+        labels = {i.item_code: i.label for i in bk.items}
+        html.write_text(render_html(result, shipped_from, item_labels=labels))
+        console.print(f"[dim]wrote {html}[/]")
+
 if __name__ == "__main__":
     app()
