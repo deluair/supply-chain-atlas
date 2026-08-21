@@ -270,10 +270,18 @@ def basket(
     depth: int = typer.Option(2, help="Maximum recursion depth"),
     partners: int = typer.Option(5, help="Maximum partners expanded per hop"),
     trade_year: int = typer.Option(2023, help="Comtrade trade year"),
+    penetration: bool = typer.Option(
+        True,
+        "--penetration/--no-penetration",
+        help="Split each good by measured import penetration. Without it every "
+             "good is assumed entirely imported and the figures are upper bounds.",
+    ),
 ) -> None:
     """Average American household dependency on foreign value added."""
     from .basket import aggregate, load_basket, one_hop
+    from .penetration import PenetrationTable
     from .report import render_html
+    from .sources.census import CensusProvider
 
     basket_path = BASKET_DIR / "us_household_2024.yaml"
     leaves_path = BASKET_DIR / "leaves_2024.json"
@@ -293,10 +301,14 @@ def basket(
         provider, recipes, year=trade_year, max_depth=depth, max_partners=partners
     )
 
-    with console.status("tracing the basket (Comtrade lookups are cached on disk)…"):
-        result = aggregate(bk, means, tracer, recipes)
+    table = None
+    if penetration:
+        table = PenetrationTable(CensusProvider(), trade_year)
+
+    with console.status("tracing the basket (lookups are cached on disk)…"):
+        result = aggregate(bk, means, tracer, recipes, penetration=table)
         result.check_conservation()
-        shipped_from = one_hop(bk, means, provider, trade_year)
+        shipped_from = one_hop(bk, means, provider, trade_year, penetration=table)
 
     t = Table(title=f"US household goods basket, CE {year} weights, Comtrade {trade_year} | share of goods value")
     t.add_column("rank", justify="right", style="dim")
@@ -317,10 +329,16 @@ def basket(
     head = Table(title="Headline figures", show_header=False)
     head.add_column("figure")
     head.add_column("value", justify="right")
-    head.add_row("[dim]foreign share of goods spending, UPPER BOUND[/]",
+    tag = "" if penetration else ", UPPER BOUND"
+    head.add_row(f"[dim]foreign share of goods spending{tag}[/]",
                  f"[bold]{result.foreign_share_of_goods:.2%}[/]")
-    head.add_row("[dim]foreign share of total budget, UPPER BOUND[/]",
+    head.add_row(f"[dim]foreign share of total budget{tag}[/]",
                  f"[bold]{result.foreign_share_of_budget:.2%}[/]")
+    if penetration:
+        head.add_row("[dim]domestic supply, measured by import penetration[/]",
+                     f"[bold]{result.domestic_supply:.2%}[/]")
+        head.add_row("[dim]weight with no penetration measure (agriculture)[/]",
+                     f"[yellow]{result.unmeasured_weight:.2%}[/]")
     head.add_row("[dim]unresolved, not attributed to any country[/]",
                  f"[yellow]{result.unresolved:.2%}[/]")
     console.print(head)
@@ -329,13 +347,19 @@ def basket(
         f"{MARK[Grade.ESTIMATED]} estimated  {MARK[Grade.UNKNOWN]} unknown   |   "
         "HS6 mappings are ESTIMATED; country attribution is Comtrade[/]"
     )
-    console.print(
-        "[yellow]Upper bound.[/] The walk starts from what the USA IMPORTS of each "
-        "good and spreads the whole good across its import partners, with no share "
-        "left for domestic production. There is no import penetration layer yet, so "
-        "the true foreign share is materially lower and the unresolved figure "
-        "contains real domestic supply."
-    )
+    if penetration:
+        console.print(
+            f"[dim]Each good is split by measured import penetration (Census AIES "
+            f"shipments with Census trade, {trade_year}) before tracing. "
+            f"{result.unmeasured_weight:.1%} of goods weight sits in industries the "
+            f"Census frame does not cover, mostly agriculture, and keeps the "
+            f"upper-bound treatment.[/]"
+        )
+    else:
+        console.print(
+            "[yellow]Upper bound.[/] Penetration is disabled, so every good is "
+            "treated as entirely imported and the foreign share is a ceiling."
+        )
 
     if html:
         labels = {i.item_code: i.label for i in bk.items}

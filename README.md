@@ -162,8 +162,8 @@ single-digit share of ex-factory cost.
 ## The average American household
 
 `atlas basket` builds a household basket from what Americans actually spend,
-then traces every goods item in it. The weights come from the BLS Consumer Expenditure
-Survey, 2024 vintage, all consumer units, mean (series pattern
+then traces every goods item in it. The weights come from the BLS Consumer
+Expenditure Survey, 2024 vintage, all consumer units, mean (series pattern
 `CXU<item>LB1101M`). Average annual expenditures per consumer unit are
 $78,535.
 
@@ -180,52 +180,79 @@ against live Comtrade by `tests/test_basket_vintage.py`, because a code can
 resolve in the HS96 label table and still be dead in the HS2022 data Comtrade
 serves.
 
-| Result | Share | Status |
-|---|---|---|
-| Foreign share of household goods spending | 93.38% | UPPER BOUND |
-| Foreign share of the total household budget | 26.52% | UPPER BOUND |
-| Unresolved | 1.37% | |
-| USA (domestic) | 5.25% | |
+| Result | Share |
+|---|---|
+| Foreign value added in household goods spending | 39.76% |
+| Foreign value added as a share of the total household budget | 11.29% |
+| Made in the United States, measured by import penetration | 57.61% |
+| Unresolved | 0.70% |
 
-Recursive versus one-hop, top sources:
+### The domestic share has to be measured, not assumed
 
-| Source | Recursive | One-hop |
-|---|---|---|
-| China | 10.93% | 9.86% |
-| Canada | 10.36% | 14.87% |
-| Mexico | 9.93% | 13.01% |
-| Japan | 6.31% | 6.66% |
-| USA | 5.25% | none |
-| Germany | 4.74% | 4.14% |
-| Vietnam | 1.78% | 3.19% |
+The trade record only shows imports. A walk that starts there credits every
+dollar of a good to foreign suppliers, which is right when the question is
+"of the coffee America imports, where did the value come from" and badly wrong
+when the question is "how much of what a household buys is foreign".
 
-Customs makes Canada the largest single source of American household goods.
-The recursive walk makes it China. That reordering is the headline result:
-the shipment record and the value record disagree about who the top supplier
-is, not merely by how much.
+So each good is split before it is traced, by the import penetration of the
+industry that makes it:
 
-The pattern is the roasted-coffee entrepot effect measured across a whole
-household instead of one product. Customs credits Canada and Mexico with much
-more than the recursive walk does, because goods shipped from a neighbour
-embody value created elsewhere. China runs the other way: recursive exceeds
-one-hop, because Chinese value arrives embodied in goods shipped from third
-countries. Vietnam behaves like the neighbours.
+    penetration = imports / (shipments + imports - exports)
 
-### Read these numbers as ceilings
+Shipments come from the Census Annual Integrated Economic Survey, imports and
+exports from Census trade, both 2023, joined through an HS to NAICS
+concordance in `data/reference/hs_naics.csv`. Only the imported part goes
+through the walk; the rest is credited to domestic production. Penetration is
+computed at the finest NAICS level where both shipments and trade exist,
+walking up the hierarchy when a level is missing, and clamped into [0, 1]
+because a few industries report more imports than apparent consumption.
 
-The walk begins by asking where the United States IMPORTS each good from, and
-spreads the whole good across its import partners, reserving nothing for
-domestic production. That is correct for a single-product import trace and
-wrong as a consumption measure, because it assumes every good is entirely
-imported. So:
+Without this split the same basket returns 93.4% foreign, which is not a
+dependency measure at all. It is very nearly one minus the small share that
+recursion happens to route back to the United States.
 
-- the foreign figures are ceilings, not estimates of foreign content;
-- the 5.25% domestic share is far too low to be credible;
-- the 1.37% unresolved contains real domestic supply, since a good the United
-  States reports no imports of is booked unknown rather than domestic.
+The measured weighted mean penetration across the basket is 36.6%.
 
-Closing this needs imports over apparent domestic consumption per HS6, which
-the project does not yet have.
+**External check.** The San Francisco Fed puts about 11% of US personal
+consumption expenditures on imported goods and services for 2017
+([FRBSF Economic Letter 2019-01](https://www.frbsf.org/research-and-insights/publications/economic-letter/2019/01/how-much-do-we-spend-on-imports/)).
+This project gets 11.29% of the household budget from entirely different
+inputs: BLS Consumer Expenditure weights rather than BEA PCE, and a recursive
+Comtrade walk plus Census penetration rather than an input-output table. The
+agreement is reassuring but it is not proof, and the two denominators are not
+identical: the CE total excludes imputed rent and employer-paid healthcare,
+which would push this figure up, while the numerator here excludes imported
+services, which pushes it down.
+
+### Recursive versus one-hop
+
+Both series carry the same penetration split, so they are comparable. The
+recursive column says where value was created; the one-hop column says only
+what customs records, the country each good shipped from.
+
+| Source | Recursive | One-hop | Gap |
+|---|---|---|---|
+| China | 7.47% | 6.83% | +0.64 pp |
+| Mexico | 5.68% | 7.20% | -1.52 pp |
+| Canada | 2.64% | 4.04% | -1.40 pp |
+| Japan | 2.34% | 2.43% | -0.09 pp |
+| Vietnam | 1.29% | 2.43% | -1.14 pp |
+| Germany | 1.81% | 1.58% | +0.23 pp |
+| Italy | 1.81% | 1.45% | +0.36 pp |
+
+China is the one large source that customs UNDERSTATES: Chinese value reaches
+American households embodied in goods shipped from somewhere else. Mexico,
+Canada and Vietnam run the other way, because goods shipped from them carry
+value created elsewhere. This is the roasted-coffee entrepot effect measured
+across a whole household rather than one product.
+
+### What is still missing
+
+The Census survey frame does not cover agriculture, so fresh produce, nuts and
+eggs have no penetration measure. That is 9.1% of goods weight, and those
+items keep the old treatment of being counted as entirely imported, which
+makes the foreign share slightly too high. The figure is reported on the
+report page rather than buried.
 
 ### Cache warm-up
 
@@ -237,6 +264,7 @@ The converged cache for this basket is about 2,040 Comtrade responses.
 ```bash
 atlas basket
 atlas basket --html report.html
+atlas basket --no-penetration    # the old upper bound, for comparison
 ```
 
 ## Usage
@@ -297,13 +325,15 @@ Honest limits, in rough order of severity.
    `data/reference/SOURCES.md`.
 6. **No mass or physical accounting.** Everything is value. A trace cannot
    currently answer how many kilograms of cobalt are in a phone.
-7. **The basket layer is goods only, and it has no import penetration
-   correction.** A household basket weighted by BLS Consumer Expenditure
+7. **The basket layer is goods only, and agriculture has no import
+   penetration measure.** A household basket weighted by BLS Consumer Expenditure
    Survey 2024 exists (`atlas basket`), but it covers goods only: services are
    excluded by construction. The HS6 mapping per survey item is ESTIMATED,
-   drafted by the model and audited in code. Most importantly, there is no
-   import penetration layer, so every basket figure is an UPPER BOUND. See
-   "The average American household" below.
+   drafted by the model and audited in code. Import penetration now splits
+   each good into an imported and a domestic part, but the Census survey frame
+   excludes agriculture, so 9.1% of goods weight still carries the old
+   assumption of being entirely imported. See "The average American household"
+   below.
 
 ## Layout
 

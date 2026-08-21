@@ -215,7 +215,7 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
         ("s2", "One-hop, country of shipment"),
     ])
     return (
-        '<div class="caveat"><strong>Read the headline as a ceiling, not an estimate.</strong> The walk begins by asking where the United States IMPORTS each good from, and spreads the whole of that good across its import partners. It carries no measure of how much of American consumption of that good is made at home. Every figure here therefore behaves as if every good in the basket were imported, which no good is. The true foreign share is materially lower. Closing the gap needs an import penetration ratio per good, imports over apparent domestic consumption, which this project does not yet have. Until it does, treat these numbers as an upper bound and read the unresolved share as containing real domestic supply: a good the United States reports no imports of is booked unknown, not domestic.</div><h2>Where the value comes from, two ways</h2>'
+        '<div class="caveat"><strong>How the domestic share is measured.</strong> The trade record only shows imports, so a walk that starts there credits every dollar of a good to foreign suppliers. Each good is therefore split before tracing, by the import penetration of the industry that makes it: imports over apparent domestic consumption, which is shipments plus imports minus exports, from the Census Annual Integrated Economic Survey and Census trade for 2023. Only the imported part goes through the walk. One gap remains: the Census survey frame does not cover agriculture, so fresh produce and eggs have no penetration measure and keep the old treatment of being counted as entirely imported. That weight is stated on this page rather than hidden, and it makes the foreign share slightly too high.</div><h2>Where the value comes from, two ways</h2>'
         "<p class=\"note\">Top 12 countries by recursive share of goods value. "
         "The two bars rarely agree: customs records the country of shipment, "
         "the recursive walk follows the inputs. The gap between them is the finding.</p>"
@@ -310,15 +310,16 @@ def _tiles(result: BasketResult) -> str:
         '<div class="tiles">'
         + tile(
             result.foreign_share_of_goods,
-            "of household goods spending is foreign value added, UPPER BOUND",
+            "of household goods spending is foreign value added",
             "derived",
         )
         + tile(
             result.foreign_share_of_budget,
-            "of the total household budget, UPPER BOUND",
+            "of the total household budget",
             "derived",
         )
-        + tile(result.unresolved, "unresolved, which also hides domestic supply", "unknown")
+        + tile(result.domestic_supply, "made at home, measured by import penetration", "derived")
+        + tile(result.unresolved, "unresolved, not attributed to any country", "unknown")
         + "</div>"
     )
 

@@ -1,0 +1,156 @@
+hs_prefix,naics,note
+02,3116,Animal slaughtering and processing
+0105,3116,Live poultry enters the slaughtering industry
+0301,3117,Seafood product preparation and packaging
+0302,3117,Seafood product preparation and packaging
+0303,3117,Seafood product preparation and packaging
+0306,3117,Seafood product preparation and packaging
+0401,3115,Dairy product manufacturing
+0402,3115,Dairy product manufacturing
+0403,3115,Dairy product manufacturing
+0405,3115,Dairy product manufacturing
+0406,3115,Dairy product manufacturing
+0409,3119,Other food manufacturing
+0602,111,Floriculture is agriculture and outside the Census AIES frame
+07,111,Fresh vegetables are agriculture and outside the Census AIES frame
+08,111,Fresh fruit and nuts are agriculture and outside the Census AIES frame
+0407,112,Egg production is agriculture and outside the Census AIES frame
+09,3119,Coffee and tea manufacturing sits in other food
+10,3112,Grain and oilseed milling
+11,3112,Grain and oilseed milling
+1517,3112,Fats and oils processing sits in grain and oilseed milling
+16,3116,Prepared meat products
+1604,3117,Prepared fish products
+1701,3113,Sugar manufacturing
+1704,3113,Confectionery manufacturing
+1806,3113,Chocolate confectionery manufacturing
+1902,3118,Pasta sits with bakeries and tortilla manufacturing
+1904,3112,Breakfast cereal is grain milling
+1905,3118,Bakeries and tortilla manufacturing
+2004,3114,Fruit and vegetable preserving and specialty food
+2005,3114,Fruit and vegetable preserving and specialty food
+2007,3114,Fruit and vegetable preserving and specialty food
+2008,3114,Fruit and vegetable preserving and specialty food
+2009,3114,Fruit and vegetable juice manufacturing
+2103,3119,Sauces and seasonings sit in other food manufacturing
+2104,3114,Soups and frozen meals sit in specialty food
+2105,3115,Ice cream is a dairy product
+2106,3119,Miscellaneous edible preparations sit in other food
+2201,3121,Beverage manufacturing
+2202,3121,Soft drink manufacturing
+2203,3121,Breweries
+2204,3121,Wineries
+2205,3121,Wineries
+2206,3121,Beverage manufacturing
+2208,3121,Distilleries
+2309,3111,Animal food manufacturing
+24,3122,Tobacco manufacturing
+27,32411,Petroleum and coal products refining
+30,3254,Pharmaceutical and medicine manufacturing
+3101,3253,Fertilizer manufacturing
+3102,3253,Fertilizer manufacturing
+3105,3253,Fertilizer manufacturing
+32,3255,Paint coating and adhesive manufacturing
+3303,3256,Soap cleaning compound and toilet preparation
+3304,3256,Soap cleaning compound and toilet preparation
+3305,3256,Soap cleaning compound and toilet preparation
+3306,3256,Soap cleaning compound and toilet preparation
+3307,3256,Soap cleaning compound and toilet preparation
+3401,3256,Soap and cleaning compound manufacturing
+3402,3256,Soap and cleaning compound manufacturing
+3405,3256,Polishes and cleaning preparations
+3506,3259,Other chemical product manufacturing
+36,3259,Other chemical product manufacturing
+37,3259,Other chemical product manufacturing
+39,3261,Plastics product manufacturing
+40,3262,Rubber product manufacturing
+4201,3169,Other leather and allied product manufacturing
+4202,3169,Luggage and cases sit in other leather products
+4203,3159,Leather apparel and accessories
+44,3219,Other wood product manufacturing
+46,3219,Other wood product manufacturing
+4818,3222,Converted paper product manufacturing
+4819,3222,Converted paper product manufacturing
+4820,3222,Stationery product manufacturing
+4823,3222,Converted paper product manufacturing
+49,3231,Printing and related support activities
+4901,5111,Book publishing
+4902,5111,Newspaper and periodical publishing
+57,3141,Textile furnishings mills
+61,3152,Cut and sew apparel manufacturing
+62,3152,Cut and sew apparel manufacturing
+63,3141,Textile furnishings such as linens and curtains
+6301,3141,Textile furnishings mills
+6302,3141,Textile furnishings mills
+64,3162,Footwear manufacturing
+65,3159,Apparel accessories manufacturing
+66,3399,Other miscellaneous manufacturing
+6702,3399,Artificial flowers sit in other miscellaneous manufacturing
+69,3272,Glass and ceramic product manufacturing
+70,3272,Glass product manufacturing
+7113,3399,Jewelry and silverware manufacturing
+7117,3399,Costume jewelry sits in other miscellaneous manufacturing
+73,3329,Other fabricated metal product manufacturing
+76,3329,Other fabricated metal product manufacturing
+8205,3322,Hand tool manufacturing
+8211,3322,Cutlery and hand tool manufacturing
+8212,3322,Razors sit with cutlery manufacturing
+8215,3322,Cutlery and flatware manufacturing
+8414,3352,Household fans sit in household appliance manufacturing
+8415,3334,Air conditioning equipment manufacturing
+8418,3352,Household refrigerator manufacturing
+8422,3352,Household dishwasher manufacturing
+8433,3331,Lawn and garden equipment manufacturing
+8450,3352,Household laundry equipment manufacturing
+8451,3352,Household laundry equipment manufacturing
+8467,3332,Power hand tool manufacturing
+8471,3341,Computer and peripheral equipment manufacturing
+8479,3339,Other general purpose machinery manufacturing
+8481,3339,Other general purpose machinery manufacturing
+8509,3352,Small electric household appliance manufacturing
+8508,3352,Vacuum cleaners sit in household appliance manufacturing
+8516,3352,Household cooking appliance manufacturing
+8517,3342,Communications equipment manufacturing
+8518,3343,Audio and video equipment manufacturing
+8519,3343,Audio and video equipment manufacturing
+8521,3343,Audio and video equipment manufacturing
+8523,3346,Manufacturing and reproducing magnetic and optical media
+8528,3343,Television receiver manufacturing
+8536,3353,Electrical equipment manufacturing
+8544,3359,Other electrical equipment and component manufacturing
+8703,3361,Motor vehicle manufacturing
+8704,3361,Motor vehicle manufacturing
+8708,3363,Motor vehicle parts manufacturing
+8711,3369,Motorcycles sit in other transportation equipment
+8712,3369,Bicycles sit in other transportation equipment
+8714,3363,Vehicle parts manufacturing
+9004,3391,Ophthalmic goods manufacturing
+9018,3391,Medical equipment and supplies manufacturing
+9021,3391,Medical equipment and supplies manufacturing
+9026,3345,Measuring and control instrument manufacturing
+9101,3345,Watch manufacturing
+9105,3345,Clock manufacturing
+9207,3399,Musical instrument manufacturing
+9401,3371,Household furniture manufacturing
+9402,3391,Medical furniture manufacturing
+9403,3371,Household furniture manufacturing
+9404,3371,Mattress manufacturing
+9405,3351,Electric lighting equipment manufacturing
+9503,3399,Doll toy and game manufacturing
+9504,3399,Game and toy manufacturing
+9506,3399,Sporting goods manufacturing
+9507,3399,Sporting goods manufacturing
+96,3399,Other miscellaneous manufacturing
+9603,3399,Broom and brush manufacturing
+9619,3222,Sanitary paper product manufacturing
+5407,3132,Fabric mills
+54,3132,Fabric mills
+5208,3132,Fabric mills
+8715,3399,Baby carriages sit in other miscellaneous manufacturing
+8473,3341,Computer parts and accessories
+9102,3345,Watch manufacturing
+2001,3114,Pickles and relishes sit in fruit and vegetable preserving
+1211,111,Cannabis is agriculture and outside the Census AIES frame
+6704,3399,Wigs sit in other miscellaneous manufacturing
+9704,3399,Collectibles sit in other miscellaneous manufacturing
+9705,3399,Collectibles sit in other miscellaneous manufacturing

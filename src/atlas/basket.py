@@ -23,6 +23,7 @@ import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .evidence import Grade
+from .naics import naics_for_hs6
 from .recipe import Recipe
 
 
@@ -114,6 +115,16 @@ class BasketResult:
     goods_share_of_total: float
     foreign_share_of_goods: float
     foreign_share_of_budget: float
+    domestic_supply: float = 0.0
+    """Weight credited to home production because penetration measured it.
+
+    Zero when no penetration table was supplied, in which case every good is
+    treated as entirely imported and the foreign figures are upper bounds.
+    """
+    unmeasured_weight: float = 0.0
+    """Goods weight whose industry has no penetration measure, mostly
+    agriculture, which the Census AIES frame does not cover. That weight keeps
+    the upper-bound treatment, so it is stated rather than buried."""
 
     def check_conservation(self, tol: float = 1e-6) -> None:
         total = sum(self.origins.values()) + self.unresolved
@@ -129,6 +140,7 @@ def aggregate(
     means: dict[str, float],
     tracer,
     recipes_by_hs6: dict[str, Recipe],
+    penetration=None,
 ) -> BasketResult:
     """Trace every weighted goods item and pool the results.
 
@@ -137,6 +149,17 @@ def aggregate(
     a trade hop on that code and absorbs, which is the honest default when no
     bill of materials is known. An item whose trace fails for any reason
     contributes its entire weight to `unresolved` rather than disappearing.
+
+    When `penetration` is given (a PenetrationTable), each good is split before
+    it is traced: the share of American consumption of that industry's output
+    that is actually imported goes through the walk, and the remainder is
+    credited to the market itself as domestic production. Without that split
+    the walk assumes every good is entirely imported, which is right for a
+    single-product import trace and badly wrong as a consumption measure.
+
+    A good whose industry has no penetration measure keeps the old treatment,
+    entirely traced, and its weight is reported in `unmeasured_weight` so the
+    residual upper bound stays visible.
     """
     w = weights(basket, means)
     items_by_code = {i.item_code: i for i in basket.items}
@@ -146,8 +169,33 @@ def aggregate(
     per_item: dict[str, TraceResult] = {}
     weighted_spend = 0.0
 
+    domestic_supply = 0.0
+    unmeasured_weight = 0.0
+
     for code, weight in w.items():
         item = items_by_code[code]
+        weighted_spend += means[code]
+
+        # Split the good into an imported part and a made-at-home part BEFORE
+        # anything is traced. The walk only ever sees the imported part.
+        traced_weight = weight
+        if penetration is not None:
+            naics = naics_for_hs6(item.hs6)
+            measure = penetration.for_naics(naics) if naics else None
+            if measure is None:
+                # No measure is not the same as no imports. Keep the whole
+                # weight on the traced path and report it as unmeasured.
+                unmeasured_weight += weight
+            else:
+                traced_weight = weight * measure.value
+                home = weight - traced_weight
+                if home > 0.0:
+                    origins[basket.market] = origins.get(basket.market, 0.0) + home
+                    domestic_supply += home
+
+        if traced_weight <= 0.0:
+            continue
+
         if item.hs6 in recipes_by_hs6:
             recipe = recipes_by_hs6[item.hs6]
         else:
@@ -156,13 +204,12 @@ def aggregate(
         try:
             result = tracer.trace(recipe, market=basket.market)
         except Exception:
-            unresolved += weight
+            unresolved += traced_weight
             continue
         per_item[code] = result
-        weighted_spend += means[code]
         for iso3, share in result.origins.items():
-            origins[iso3] = origins.get(iso3, 0.0) + weight * share
-        unresolved += weight * result.unresolved
+            origins[iso3] = origins.get(iso3, 0.0) + traced_weight * share
+        unresolved += traced_weight * result.unresolved
 
     goods_share_of_total = weighted_spend / means["TOTALEXP"]
     foreign_share_of_goods = sum(
@@ -177,6 +224,8 @@ def aggregate(
         goods_share_of_total=goods_share_of_total,
         foreign_share_of_goods=foreign_share_of_goods,
         foreign_share_of_budget=foreign_share_of_goods * goods_share_of_total,
+        domestic_supply=domestic_supply,
+        unmeasured_weight=unmeasured_weight,
     )
 
 
@@ -185,6 +234,7 @@ def one_hop(
     means: dict[str, float],
     provider,
     year: int,
+    penetration=None,
 ) -> dict[str, float]:
     """Spending-weighted country-of-shipment shares for the basket.
 
@@ -197,6 +247,12 @@ def one_hop(
     NOTHING. Its weight is not renormalised and not redistributed across the
     partners we do know: no data is not zero trade. Totals therefore may sum
     to less than 1.0, and that gap is the honest, intended result.
+
+    Pass the same `penetration` table used for `aggregate`. Without it the two
+    series are not comparable: the recursive result would carry a measured
+    domestic share while this one still assumed every good was imported, and
+    the gap between the bars would be mostly penetration rather than the
+    entrepot effect the comparison exists to show.
     """
     w = weights(basket, means)
     hs6_by_code = {i.item_code: i.hs6 for i in basket.items}
@@ -206,6 +262,15 @@ def one_hop(
         hs6 = hs6_by_code[code]
         if hs6 is None:
             continue
+        if penetration is not None:
+            naics = naics_for_hs6(hs6)
+            measure = penetration.for_naics(naics) if naics else None
+            # An industry with no measure keeps its full weight here, exactly
+            # as aggregate does, so the two series stay on the same footing.
+            if measure is not None:
+                weight = weight * measure.value
+                if weight <= 0.0:
+                    continue
         try:
             shares = provider.import_shares(basket.market, hs6, year)
         except Exception:
