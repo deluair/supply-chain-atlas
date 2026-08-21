@@ -238,6 +238,11 @@ def audit(proposal: dict) -> list[str]:
         if not (code.isdigit() and len(code) == 6):
             notes.append(f"{code}: not a 6-digit code")
             continue
+        if code == proposal.get("hs6"):
+            notes.append(
+                f"{code} ({c['name']}): same HS6 as the finished product, "
+                "a component cannot be the product itself"
+            )
         if code not in labels:
             notes.append(f"{code} ({c['name']}): not in our HS96 or patch tables, verify it exists")
         eu = bec.get(code)
