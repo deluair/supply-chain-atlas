@@ -159,6 +159,78 @@ China's 44.9% should be read as an **upper bound**. The smartphone recipe's
 whole residual to the assembling country. Assembly labour proper is a low
 single-digit share of ex-factory cost.
 
+## The average American household
+
+`atlas basket` builds a household basket from what Americans actually spend,
+then traces every goods item in it. The weights come from the BLS Consumer Expenditure
+Survey, 2024 vintage, all consumer units, mean (series pattern
+`CXU<item>LB1101M`). Average annual expenditures per consumer unit are
+$78,535.
+
+The basket is built from the goods branches of that survey: 18 branches sum to
+$23,668. Descending them gives 232 leaf items summing to $23,433, plus three
+residual items whose leaf detail is suppressed (FOODHOME $30, MENBOYS $101,
+WMNSGRLS $100). That is 235 basket items in total: 211 goods and 24 services.
+Services are identified and excluded by construction, leaving $22,307 of
+goods, which is 28.4% of the household budget.
+
+Trace configuration: Comtrade 2023, max depth 2, at most 5 partners per hop.
+All 211 goods items traced with zero failures.
+
+| Result | Share | Status |
+|---|---|---|
+| Foreign share of household goods spending | 78.29% | UPPER BOUND |
+| Foreign share of the total household budget | 22.24% | UPPER BOUND |
+| Unresolved | 17.01% | |
+| USA (domestic) | 4.69% | |
+
+Recursive versus one-hop, top sources:
+
+| Source | Recursive | One-hop |
+|---|---|---|
+| China | 9.62% | 8.57% |
+| Mexico | 9.36% | 12.06% |
+| Canada | 8.52% | 12.74% |
+| Japan | 6.21% | 6.57% |
+| USA | 4.69% | none |
+| Germany | 4.58% | 4.06% |
+| Vietnam | 1.64% | 2.96% |
+
+The pattern is the roasted-coffee entrepot effect measured across a whole
+household instead of one product. Customs credits Canada and Mexico with much
+more than the recursive walk does, because goods shipped from a neighbour
+embody value created elsewhere. China runs the other way: recursive exceeds
+one-hop, because Chinese value arrives embodied in goods shipped from third
+countries. Vietnam behaves like the neighbours.
+
+### Read these numbers as ceilings
+
+The walk begins by asking where the United States IMPORTS each good from, and
+spreads the whole good across its import partners, reserving nothing for
+domestic production. That is correct for a single-product import trace and
+wrong as a consumption measure, because it assumes every good is entirely
+imported. So:
+
+- the foreign figures are ceilings, not estimates of foreign content;
+- the 4.69% domestic share is far too low to be credible;
+- the 17.01% unresolved contains real domestic supply, since a good the United
+  States reports no imports of is booked unknown rather than domestic.
+
+Closing this needs imports over apparent domestic consumption per HS6, which
+the project does not yet have.
+
+### Cache warm-up
+
+A cold run understates the foreign share and overstates unresolved until the
+Comtrade cache saturates, because each newly resolved partner opens recursion
+paths that were previously dead ends. Run it until the numbers stop moving.
+The converged cache for this basket is about 1,700 Comtrade responses.
+
+```bash
+atlas basket
+atlas basket --html report.html
+```
+
 ## Usage
 
 ```bash
@@ -217,9 +289,13 @@ Honest limits, in rough order of severity.
    `data/reference/SOURCES.md`.
 6. **No mass or physical accounting.** Everything is value. A trace cannot
    currently answer how many kilograms of cobalt are in a phone.
-7. **No basket weighting yet.** "The average American" is not modelled. Doing
-   it properly means BEA Personal Consumption Expenditure or the BLS Consumer
-   Expenditure Survey to weight products by what households actually spend.
+7. **The basket layer is goods only, and it has no import penetration
+   correction.** A household basket weighted by BLS Consumer Expenditure
+   Survey 2024 exists (`atlas basket`), but it covers goods only: services are
+   excluded by construction. The HS6 mapping per survey item is ESTIMATED,
+   drafted by the model and audited in code. Most importantly, there is no
+   import penetration layer, so every basket figure is an UPPER BOUND. See
+   "The average American household" below.
 
 ## Layout
 
