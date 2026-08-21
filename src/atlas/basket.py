@@ -178,3 +178,40 @@ def aggregate(
         foreign_share_of_goods=foreign_share_of_goods,
         foreign_share_of_budget=foreign_share_of_goods * goods_share_of_total,
     )
+
+
+def one_hop(
+    basket: Basket,
+    means: dict[str, float],
+    provider,
+    year: int,
+) -> dict[str, float]:
+    """Spending-weighted country-of-shipment shares for the basket.
+
+    This is the contrast to `aggregate`: the recursive walk says where value
+    was CREATED, while one_hop reports only what customs data states directly,
+    the country each good was SHIPPED from. The two numbers are different on
+    purpose, and comparing them across a whole basket is the headline result.
+
+    An item whose import_shares returns an empty list (or raises) contributes
+    NOTHING. Its weight is not renormalised and not redistributed across the
+    partners we do know: no data is not zero trade. Totals therefore may sum
+    to less than 1.0, and that gap is the honest, intended result.
+    """
+    w = weights(basket, means)
+    hs6_by_code = {i.item_code: i.hs6 for i in basket.items}
+
+    shipped_from: dict[str, float] = {}
+    for code, weight in w.items():
+        hs6 = hs6_by_code[code]
+        if hs6 is None:
+            continue
+        try:
+            shares = provider.import_shares(basket.market, hs6, year)
+        except Exception:
+            continue
+        for share in shares:
+            shipped_from[share.partner_iso3] = (
+                shipped_from.get(share.partner_iso3, 0.0) + weight * share.share
+            )
+    return shipped_from

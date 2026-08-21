@@ -135,3 +135,49 @@ def test_curated_recipe_is_preferred_over_a_bare_one():
     aggregate(_basket(), _MEANS, tracer, {"090121": curated})
     assert seen["090121"] == "Roasted coffee"
     assert seen["610910"] == "b"
+
+
+from atlas.basket import one_hop
+from atlas.sources.base import ImportShare
+
+
+class _StubProvider:
+    def __init__(self, table):
+        self.table = table
+
+    def import_shares(self, reporter_iso3, hs6, year):
+        return [ImportShare(0, iso, 0.0, sh) for iso, sh in self.table.get(hs6, [])]
+
+
+def test_one_hop_uses_country_of_shipment_only():
+    p = _StubProvider({"090121": [("CHE", 1.0)], "610910": [("CHN", 1.0)]})
+    got = one_hop(_basket(), _MEANS, p, 2023)
+    assert got["CHE"] == pytest.approx(0.30)
+    assert got["CHN"] == pytest.approx(0.70)
+
+
+def test_one_hop_item_with_no_reported_trade_is_not_redistributed():
+    p = _StubProvider({"090121": [("CHE", 1.0)]})
+    got = one_hop(_basket(), _MEANS, p, 2023)
+    assert got["CHE"] == pytest.approx(0.30)
+    assert sum(got.values()) == pytest.approx(0.30)
+
+
+def test_one_hop_provider_error_is_treated_as_no_data():
+    class _Boom(_StubProvider):
+        def import_shares(self, reporter_iso3, hs6, year):
+            if hs6 == "610910":
+                raise RuntimeError("upstream down")
+            return super().import_shares(reporter_iso3, hs6, year)
+    p = _Boom({"090121": [("CHE", 1.0)]})
+    got = one_hop(_basket(), _MEANS, p, 2023)
+    assert got == {"CHE": pytest.approx(0.30)}
+
+
+def test_one_hop_sums_partners_within_an_item():
+    p = _StubProvider({"090121": [("CHE", 0.6), ("CAN", 0.4)],
+                       "610910": [("CHN", 1.0)]})
+    got = one_hop(_basket(), _MEANS, p, 2023)
+    assert got["CHE"] == pytest.approx(0.18)
+    assert got["CAN"] == pytest.approx(0.12)
+    assert sum(got.values()) == pytest.approx(1.0)
