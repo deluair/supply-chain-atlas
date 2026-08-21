@@ -1,0 +1,18 @@
+slug: cotton-yarn
+name: Cotton yarn, single, uncombed
+hs6: "520512"
+description: Intermediate stage linking fabric to raw cotton fibre.
+assembly_note: Spinning.
+assembly_value_share: 0.30
+components:
+  - hs6: "520100"
+    name: Raw cotton, not carded or combed
+    value_share: 0.70
+    grade: ESTIMATED
+    terminal: true
+    note: >-
+      Raw fibre. Note that the United States reports essentially zero imports
+      of HS 520100 because it is a major cotton exporter, so this hop only
+      resolves once the trace has reached a spinning country.
+sources:
+  - "UN Comtrade, bilateral imports HS 520512 and 520100."

@@ -1,0 +1,15 @@
+slug: knitted-cotton-fabric
+name: Knitted cotton fabric, dyed
+hs6: "600622"
+description: >-
+  Intermediate stage. Exists so the t-shirt trace can continue past the
+  garment into yarn and raw fibre.
+assembly_note: Knitting, dyeing and finishing.
+assembly_value_share: 0.30
+components:
+  - hs6: "520512"
+    name: Cotton yarn, single, uncombed
+    value_share: 0.70
+    grade: ESTIMATED
+sources:
+  - "UN Comtrade, bilateral imports HS 600622."

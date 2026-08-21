@@ -1,0 +1,120 @@
+"""UN Comtrade as the measured source of bilateral HS6 trade.
+
+Uses the free public preview endpoint, which needs no API key and returns up
+to 500 rows: enough for one reporter x one HS6 x all partners. Responses are
+cached to disk so a trace is reproducible and re-runnable offline.
+
+Convention note: Comtrade primaryValue is plain USD. BACI is thousands of USD.
+Do not mix them.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+import httpx
+
+from ..reference import iso3_to_m49, m49_to_iso3
+from .base import ImportShare
+
+API = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
+CACHE_DIR = Path(__file__).resolve().parents[3] / "data" / "cache" / "comtrade"
+
+#: The only code that must be excluded by hand: 0 is the "World" aggregate and
+#: would double-count every partner. Every other non-country code (regional
+#: aggregates, "areas nes", bunkers) fails the ISO3 lookup and is dropped
+#: there, with its value preserved in the unattributed residual below.
+#:
+#: An earlier version of this file carried a hand-written blacklist. It was
+#: wrong: it listed 251, which is France.
+WORLD_M49 = 0
+
+
+class ComtradeProvider:
+    """Partner-resolved import shares, cached on disk."""
+
+    def __init__(self, cache_dir: Path | None = None, timeout: float = 60.0) -> None:
+        self.cache_dir = cache_dir or CACHE_DIR
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.timeout = timeout
+        self._last_call = 0.0
+
+    def _cache_path(self, reporter_m49: int, hs6: str, year: int) -> Path:
+        return self.cache_dir / f"{reporter_m49}_{hs6}_{year}.json"
+
+    def _fetch(self, reporter_m49: int, hs6: str, year: int) -> dict:
+        path = self._cache_path(reporter_m49, hs6, year)
+        if path.exists():
+            return json.loads(path.read_text())
+
+        # Be polite to a free public endpoint.
+        gap = time.monotonic() - self._last_call
+        if gap < 1.0:
+            time.sleep(1.0 - gap)
+
+        params = {
+            "reporterCode": str(reporter_m49),
+            "period": str(year),
+            "partnerCode": "",       # all partners
+            "cmdCode": hs6,
+            "flowCode": "M",         # imports
+            "partner2Code": "0",
+            "customsCode": "C00",
+            "motCode": "0",
+        }
+        r = httpx.get(API, params=params, timeout=self.timeout)
+        self._last_call = time.monotonic()
+        r.raise_for_status()
+        payload = r.json()
+        path.write_text(json.dumps(payload))
+        return payload
+
+    def import_shares(
+        self, reporter_iso3: str, hs6: str, year: int
+    ) -> list[ImportShare]:
+        reporter_m49 = iso3_to_m49().get(reporter_iso3.upper())
+        if reporter_m49 is None:
+            return []
+
+        try:
+            payload = self._fetch(reporter_m49, hs6, year)
+        except httpx.HTTPError:
+            return []
+
+        iso = m49_to_iso3()
+        rows: list[tuple[int, float]] = []
+        denominator = 0.0
+
+        for r in payload.get("data") or []:
+            pc = r.get("partnerCode")
+            val = r.get("primaryValue")
+            if not pc or not val or pc == WORLD_M49:
+                continue
+            if r.get("cmdCode") != hs6:
+                continue
+            pc, val = int(pc), float(val)
+            # The denominator counts every genuine partner row, including ones
+            # we cannot resolve to a country. Normalising over resolved rows
+            # only would silently redistribute an aggregate's value across the
+            # countries we happen to recognise, inflating all of them. The
+            # returned shares therefore sum to less than one, and the caller
+            # books the gap as unresolved.
+            denominator += val
+            if pc in iso:
+                rows.append((pc, val))
+
+        if denominator <= 0:
+            return []
+
+        rows.sort(key=lambda t: -t[1])
+        return [
+            ImportShare(
+                partner_m49=pc,
+                partner_iso3=iso[pc],
+                value_usd=val,
+                share=val / denominator,
+            )
+            for pc, val in rows
+        ]

@@ -1,0 +1,279 @@
+"""Bill-of-materials proposal via OpenRouter.
+
+Why a language model is in this project at all: no open dataset publishes
+bills of materials. Comtrade tells you that the United States imported
+59.6 billion dollars of smartphones from particular countries. Nothing in it
+says a smartphone contains a lithium-ion cell. That link has to come from
+somewhere, and the options are a hand-written recipe or a model that has read
+a great many teardowns.
+
+What the model is NOT allowed to do:
+
+  * invent trade shares. Country attribution comes from Comtrade, always.
+  * produce a number this project will report as a fact. Everything it emits
+    is graded ESTIMATED and is checked against the UN BEC end-use table by
+    `atlas validate` before a human accepts it.
+
+The output is written to a YAML file for review. It is deliberately not fed
+straight into a trace.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+
+import httpx
+import yaml
+
+from ..reference import bec_end_use, hs6_labels
+
+API = "https://openrouter.ai/api/v1/chat/completions"
+DEFAULT_MODEL = "stealth/ox-alpha"
+
+SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["slug", "name", "hs6", "assembly_note", "assembly_value_share",
+                 "components"],
+    "properties": {
+        "slug": {"type": "string"},
+        "name": {"type": "string"},
+        "hs6": {"type": "string", "description": "6-digit HS code of the product"},
+        "description": {"type": "string"},
+        "assembly_note": {"type": "string"},
+        "assembly_value_share": {"type": "number", "minimum": 0, "maximum": 0.9},
+        "components": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["hs6", "name", "value_share", "reasoning"],
+                "properties": {
+                    "hs6": {"type": "string"},
+                    "name": {"type": "string"},
+                    "value_share": {"type": "number", "minimum": 0, "maximum": 1},
+                    "terminal": {"type": "boolean"},
+                    "reasoning": {"type": "string"},
+                },
+            },
+        },
+    },
+}
+
+PROMPT = """You are helping build a supply-chain provenance model.
+
+Propose a bill of materials for: {product}
+
+Return a single JSON object with EXACTLY these keys and no others:
+
+{{
+  "slug": "kebab-case-identifier",
+  "name": "Human readable product name",
+  "hs6": "6-digit HS2022 code of the finished product",
+  "description": "one or two sentences",
+  "assembly_note": "what happens at final assembly",
+  "assembly_value_share": 0.25,
+  "components": [
+    {{"hs6": "850760", "name": "...", "value_share": 0.30,
+      "terminal": false, "reasoning": "what this share is based on"}}
+  ]
+}}
+
+Rules:
+- Use HS2022. Every component must be a real, current 6-digit HS code. If you
+  are unsure a code exists, choose a broader one you are sure of.
+- Components must be INTERMEDIATE goods that physically go into the product,
+  not the finished product itself and not retail accessories.
+- value_share is the component's share of the product's EX-FACTORY value.
+- assembly_value_share covers final assembly, test and anything not itemised.
+- component value_shares plus assembly_value_share must sum to exactly 1.0.
+- Set terminal true only for raw materials (ores, fibres, unprocessed crops)
+  where tracing further upstream is meaningless.
+- In "reasoning", say what your estimate is based on. If it is a guess, say so.
+  Do not imply a precision you do not have.
+
+Output the JSON object and nothing else."""
+
+
+class OxClient:
+    def __init__(self, api_key: str | None = None, model: str | None = None) -> None:
+        self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY") or _key_from_zshrc()
+        if not self.api_key:
+            raise RuntimeError(
+                "No OPENROUTER_API_KEY. Set it in the environment or copy "
+                ".env.example to .env."
+            )
+        self.model = model or os.environ.get("ATLAS_MODEL") or DEFAULT_MODEL
+
+    def propose(self, product: str, timeout: float = 300.0) -> dict:
+        body = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": PROMPT.format(product=product)}],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "bom", "strict": True, "schema": SCHEMA},
+            },
+            "reasoning": {"effort": "high"},
+            "max_tokens": 8000,
+        }
+        r = httpx.post(
+            API,
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            },
+            json=body,
+            timeout=timeout,
+        )
+        r.raise_for_status()
+        payload = r.json()
+        if "error" in payload:
+            raise RuntimeError(payload["error"])
+        content = payload["choices"][0]["message"].get("content") or ""
+        if not content.strip():
+            raise RuntimeError("model returned empty content")
+        return _normalise(_extract_json(content))
+
+
+def _extract_json(text: str) -> dict:
+    """Pull a JSON object out of a reply.
+
+    This model is served without enforced structured output despite advertising
+    response_format, and wraps its answer in markdown fences. Parse defensively
+    rather than trusting the contract.
+    """
+    text = text.strip()
+    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
+    if fence:
+        text = fence.group(1).strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    start = text.find("{")
+    if start == -1:
+        raise ValueError(f"no JSON object in reply: {text[:200]!r}")
+    depth = 0
+    for i, ch in enumerate(text[start:], start):
+        depth += (ch == "{") - (ch == "}")
+        if depth == 0:
+            return json.loads(text[start : i + 1])
+    raise ValueError("unterminated JSON object in reply")
+
+
+#: The model does not reliably use our field names, so accept its synonyms.
+_ALIASES = {
+    "hs_code": "hs6", "hsCode": "hs6", "hs": "hs6", "code": "hs6",
+    "component": "name", "component_name": "name", "product": "name",
+    "share": "value_share", "value_share_pct": "value_share",
+    "rationale": "reasoning", "basis": "reasoning", "note": "reasoning",
+}
+
+
+def _normalise(obj: dict) -> dict:
+    """Map the model's field names onto ours and fill required gaps."""
+
+    def fix(d: dict) -> dict:
+        out = {}
+        for k, v in d.items():
+            out[_ALIASES.get(k, k)] = v
+        return out
+
+    obj = fix(obj)
+    obj["components"] = [fix(c) for c in obj.get("components", [])]
+
+    for c in obj["components"]:
+        c.setdefault("reasoning", "no rationale given by the model")
+        c.setdefault("terminal", False)
+        if isinstance(c.get("value_share"), str):
+            c["value_share"] = float(c["value_share"].rstrip("%")) / 100
+        # A model asked for shares sometimes answers in percent.
+        if c.get("value_share", 0) > 1.0:
+            c["value_share"] = c["value_share"] / 100.0
+
+    if "name" not in obj:
+        obj["name"] = obj.get("slug", "unnamed product")
+    if "slug" not in obj:
+        obj["slug"] = re.sub(r"[^a-z0-9]+", "-", obj["name"].lower()).strip("-")
+    if "assembly_value_share" not in obj:
+        listed = sum(c.get("value_share", 0) for c in obj["components"])
+        obj["assembly_value_share"] = max(0.0, round(1.0 - listed, 4))
+    obj.setdefault("hs6", "")
+    obj.setdefault("assembly_note", "")
+    return obj
+
+
+def _key_from_zshrc() -> str | None:
+    """Fall back to ~/.zshrc, where this machine keeps the key."""
+    rc = Path.home() / ".zshrc"
+    if not rc.exists():
+        return None
+    m = re.search(r'^\s*export\s+OPENROUTER_API_KEY=["\']?([^"\'\s]+)', rc.read_text(), re.M)
+    return m.group(1) if m else None
+
+
+def audit(proposal: dict) -> list[str]:
+    """Check a proposal against data the model does not control.
+
+    Two independent checks: does the HS code exist in our label tables, and
+    does the UN BEC classify it as an intermediate good. A model that invents
+    a plausible-looking code fails the first; one that proposes a finished
+    consumer good as a component fails the second.
+    """
+    notes: list[str] = []
+    labels, bec = hs6_labels(), bec_end_use()
+
+    total = sum(c["value_share"] for c in proposal["components"])
+    total += proposal["assembly_value_share"]
+    if abs(total - 1.0) > 0.02:
+        notes.append(f"shares sum to {total:.3f}, not 1.000")
+
+    for c in proposal["components"]:
+        code = c["hs6"]
+        if not (code.isdigit() and len(code) == 6):
+            notes.append(f"{code}: not a 6-digit code")
+            continue
+        if code not in labels:
+            notes.append(f"{code} ({c['name']}): not in our HS96 or patch tables, verify it exists")
+        eu = bec.get(code)
+        if eu in ("consumption", "capital"):
+            notes.append(f"{code} ({c['name']}): BEC classes this as {eu}, not intermediate")
+    return notes
+
+
+def propose_recipe(product: str, out_path: Path, model: str | None = None) -> tuple[dict, list[str]]:
+    """Propose a recipe, audit it, and write it for human review."""
+    proposal = OxClient(model=model).propose(product)
+    notes = audit(proposal)
+
+    recipe = {
+        "slug": proposal["slug"],
+        "name": proposal["name"],
+        "hs6": proposal["hs6"],
+        "description": proposal.get("description", ""),
+        "assembly_note": proposal.get("assembly_note", ""),
+        "assembly_value_share": proposal["assembly_value_share"],
+        "components": [
+            {
+                "hs6": c["hs6"],
+                "name": c["name"],
+                "value_share": c["value_share"],
+                "grade": "ESTIMATED",
+                "terminal": bool(c.get("terminal", False)),
+                "note": c["reasoning"],
+            }
+            for c in proposal["components"]
+        ],
+        "sources": [
+            f"Proposed by {model or DEFAULT_MODEL} via OpenRouter. NOT REVIEWED.",
+            "Every value_share here is ESTIMATED. Country attribution is not "
+            "affected: that comes from UN Comtrade.",
+        ],
+    }
+    out_path.write_text(yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True))
+    return recipe, notes

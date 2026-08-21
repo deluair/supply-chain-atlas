@@ -1,0 +1,26 @@
+slug: roasted-coffee
+name: Roasted coffee
+hs6: "090121"
+description: >-
+  Roasted, non-decaffeinated coffee as bought by a US consumer. Chosen as the
+  reference example because the naive one-hop answer is not merely incomplete,
+  it is wrong: the largest single source of US roasted-coffee imports is
+  Switzerland, which grows no coffee at all.
+assembly_note: >-
+  Roasting drives off roughly 15 to 18 percent of green bean mass, so one
+  kilogram of roasted coffee embodies about 1.2 kilograms of green beans.
+  The residual share here covers roasting, packaging, energy and trade margin.
+assembly_value_share: 0.40
+components:
+  - hs6: "090111"
+    name: Green coffee beans, not roasted
+    value_share: 0.60
+    grade: ESTIMATED
+    terminal: true
+    note: >-
+      The green bean share of roasted coffee value swings with the C-price and
+      with how much of the product is specialty versus commodity grade. 0.60 is
+      an order-of-magnitude figure, not a measured one. The country attribution
+      that follows it is measured; this share is not.
+sources:
+  - "UN Comtrade, US imports HS 090121 and 090111, annual, reporter 842."

@@ -1,0 +1,20 @@
+slug: cotton-tshirt
+name: Cotton t-shirt
+hs6: "610910"
+description: >-
+  A knitted cotton t-shirt. Traced through a genuine four-stage chain
+  (garment, fabric, yarn, raw fibre) rather than stopping at the country
+  printed on the label.
+assembly_note: >-
+  Cut-make-trim. Labour intensive and the reason final assembly sits in
+  Bangladesh, Vietnam, Honduras and Cambodia rather than where the fabric is
+  knitted.
+assembly_value_share: 0.40
+components:
+  - hs6: "600622"
+    name: Knitted cotton fabric, dyed
+    value_share: 0.60
+    grade: ESTIMATED
+    note: Fabric is the dominant material input to a knitted garment.
+sources:
+  - "UN Comtrade, US imports HS 610910, annual, reporter 842."

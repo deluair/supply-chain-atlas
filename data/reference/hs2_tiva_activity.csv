@@ -1,0 +1,97 @@
+hs2,isic2,isic2_label,tiva_activity
+01,01,Agriculture,A01_02
+02,01,Agriculture,A01_02
+03,03,Fishing,A03
+04,01,Agriculture,A01_02
+05,01,Agriculture,A01_02
+06,01,Agriculture,A01_02
+07,01,Agriculture,A01_02
+08,01,Agriculture,A01_02
+09,01,Agriculture,A01_02
+10,01,Agriculture,A01_02
+11,10,Food manufacturing,C10T12
+12,01,Agriculture,A01_02
+13,01,Agriculture,A01_02
+14,02,Forestry,A01_02
+15,10,Food manufacturing,C10T12
+16,10,Food manufacturing,C10T12
+17,10,Food manufacturing,C10T12
+18,10,Food manufacturing,C10T12
+19,10,Food manufacturing,C10T12
+20,10,Food manufacturing,C10T12
+21,10,Food manufacturing,C10T12
+22,11,Beverage manufacturing,C10T12
+23,10,Food manufacturing,C10T12
+24,12,Tobacco manufacturing,C10T12
+25,08,Other mining,B07_08
+26,07,Metal ore mining,B07_08
+27,06,Petroleum extraction,B05_06
+28,20,Chemical manufacturing,C20
+29,20,Chemical manufacturing,C20
+30,21,Pharmaceutical manufacturing,C21
+31,20,Chemical manufacturing,C20
+32,20,Chemical manufacturing,C20
+33,20,Chemical manufacturing,C20
+34,20,Chemical manufacturing,C20
+35,20,Chemical manufacturing,C20
+36,20,Chemical manufacturing,C20
+37,20,Chemical manufacturing,C20
+38,20,Chemical manufacturing,C20
+39,22,Rubber/plastics manufacturing,C22
+40,22,Rubber/plastics manufacturing,C22
+41,15,Leather/footwear manufacturing,C13T15
+42,15,Leather/footwear manufacturing,C13T15
+43,15,Leather/footwear manufacturing,C13T15
+44,16,Wood product manufacturing,C16
+45,16,Wood product manufacturing,C16
+46,16,Wood product manufacturing,C16
+47,17,Paper manufacturing,C17_18
+48,17,Paper manufacturing,C17_18
+49,18,Printing,C17_18
+50,13,Textile manufacturing,C13T15
+51,13,Textile manufacturing,C13T15
+52,13,Textile manufacturing,C13T15
+53,13,Textile manufacturing,C13T15
+54,13,Textile manufacturing,C13T15
+55,13,Textile manufacturing,C13T15
+56,13,Textile manufacturing,C13T15
+57,13,Textile manufacturing,C13T15
+58,13,Textile manufacturing,C13T15
+59,13,Textile manufacturing,C13T15
+60,13,Textile manufacturing,C13T15
+61,14,Apparel manufacturing,C13T15
+62,14,Apparel manufacturing,C13T15
+63,14,Apparel manufacturing,C13T15
+64,15,Leather/footwear manufacturing,C13T15
+65,15,Leather/footwear manufacturing,C13T15
+66,32,Other manufacturing,C31T33
+67,32,Other manufacturing,C31T33
+68,23,Non-metallic minerals,C23
+69,23,Non-metallic minerals,C23
+70,23,Non-metallic minerals,C23
+71,32,Other manufacturing,C31T33
+72,24,Basic metals,C24
+73,25,Fabricated metals,C25
+74,24,Basic metals,C24
+75,24,Basic metals,C24
+76,24,Basic metals,C24
+78,24,Basic metals,C24
+79,24,Basic metals,C24
+80,24,Basic metals,C24
+81,24,Basic metals,C24
+82,25,Fabricated metals,C25
+83,25,Fabricated metals,C25
+84,28,Industrial machinery,C28
+85,27,Electrical equipment,C27
+86,30,Other transport equipment,C30
+87,29,Motor vehicles,C29
+88,30,Other transport equipment,C30
+89,30,Other transport equipment,C30
+90,26,Computer/electronic products,C26
+91,26,Computer/electronic products,C26
+92,32,Other manufacturing,C31T33
+93,25,Fabricated metals,C25
+94,31,Furniture manufacturing,C31T33
+95,32,Other manufacturing,C31T33
+96,32,Other manufacturing,C31T33
+97,90,Arts/entertainment,

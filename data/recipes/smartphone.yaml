@@ -1,0 +1,47 @@
+slug: smartphone
+name: Smartphone
+hs6: "851713"
+description: >-
+  A smartphone, the hardest of the three reference products. Final assembly is
+  concentrated in China, India and Vietnam, but the assembling country
+  contributes a small share of the device's value; most of it is embodied in
+  semiconductors and display modules from Taiwan, South Korea, Japan and the
+  United States.
+assembly_note: >-
+  The residual covers final assembly, test and packaging plus components not
+  itemised below (camera modules, enclosure, connectors, passives). Assembly
+  labour proper is a low single-digit percentage of ex-factory cost; the rest
+  of this residual is unlisted material.
+assembly_value_share: 0.25
+components:
+  - hs6: "854231"
+    name: Processors and controllers (application processor, modem, PMIC)
+    value_share: 0.22
+    grade: ESTIMATED
+    note: Largest single line in every published smartphone teardown.
+  - hs6: "852491"
+    name: Flat panel display module
+    value_share: 0.20
+    grade: ESTIMATED
+  - hs6: "854232"
+    name: Memory integrated circuits (DRAM and NAND)
+    value_share: 0.14
+    grade: ESTIMATED
+  - hs6: "852990"
+    name: Radio transmission and reception parts (RF front end, antenna)
+    value_share: 0.08
+    grade: ESTIMATED
+  - hs6: "853400"
+    name: Printed circuit boards
+    value_share: 0.06
+    grade: ESTIMATED
+  - hs6: "850760"
+    name: Lithium-ion battery cell
+    value_share: 0.05
+    grade: ESTIMATED
+sources:
+  - "UN Comtrade, US imports HS 851713, annual, reporter 842."
+  - >-
+    Component value shares are engineering judgement informed by the general
+    structure of published teardowns. They are ESTIMATED. No line item here is
+    traceable to a primary source document, and the README says so.

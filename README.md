@@ -1,0 +1,254 @@
+# Supply Chain Atlas
+
+Trace a product an American buys back through its bill of materials to the
+countries where its value was actually created. Not the country on the label:
+the countries at every tier behind it.
+
+The project exists because the obvious answer is usually wrong. Here is the
+single largest source of United States roasted-coffee imports in 2023, by the
+country-of-shipment measure that customs data reports directly:
+
+| One hop (country of shipment) | Share |
+|---|---|
+| Switzerland | 54.4% |
+| Canada | 26.3% |
+| Italy | 6.7% |
+| Colombia | 3.4% |
+
+Switzerland grows no coffee. Neither does Canada. What that table measures is
+where the roasting happened, and roasting is the last step before the border.
+Tracing the same product recursively, through Swiss and Canadian imports of
+green beans, gives a different picture:
+
+| Recursive (where value was created) | Share |
+|---|---|
+| Switzerland | 22.0% |
+| **Brazil** | **14.8%** |
+| **Colombia** | **13.0%** |
+| Canada | 10.6% |
+| Guatemala | 4.2% |
+| Vietnam | 3.8% |
+
+Brazil is the second largest contributor to American coffee and does not
+appear in the one-hop table at all. Switzerland's remaining 22% is real: it is
+roasting, packaging and brand value genuinely added in Switzerland. The
+difference between the two tables is the entire point of this repository.
+
+```
+atlas trace roasted-coffee
+```
+
+## What is measured and what is not
+
+This is the part that matters, and it is stated before the features on
+purpose. The model has three layers and they do not have equal standing.
+
+**The trade layer is measured.** Which countries a given country buys a given
+six-digit HS good from, and in what proportion, comes from UN Comtrade. These
+are reported customs statistics. When the model says 54.4% of US roasted
+coffee imports came from Switzerland, that is a fact with a source.
+
+**The recipe layer is estimated.** No open dataset publishes bills of
+materials. They are commercial secrets. That a smartphone contains a
+lithium-ion cell is common knowledge; that the cell is 5% of its ex-factory
+value is an estimate, and this repository does not pretend otherwise. Every
+component share is graded `ESTIMATED` in the data and rendered `[E]` in
+output.
+
+**The value-split layer is derived.** At each hop, incoming value splits into
+domestic value added, where attribution stops, and embodied imports, where the
+trace continues. Where a recipe exists its own split governs, because it is
+product-specific. Otherwise the split comes from OECD TiVA `EXGR_FVA`, foreign
+value added as a share of gross exports. That is a published measured
+indicator, but it is an *industry* average: Swiss "food products" averages
+coffee together with chocolate and dairy. Good on average for the industry,
+not exact for the product.
+
+Grades appear in every output:
+
+```
+[M] measured   [D] derived   [E] estimated   [?] unknown
+```
+
+### Value is conserved and gaps are visible
+
+Every trace satisfies `resolved + unresolved == 1.0`, asserted in code on
+every run. Weight that hits a depth cap, a cycle guard, a missing reporter or
+an unresolvable partner aggregate is accumulated as `unresolved` rather than
+quietly dropped or redistributed. A trace that only explains 90% of a product
+says so:
+
+| Product | Resolved | Unresolved |
+|---|---|---|
+| Roasted coffee | 99.0% | 1.0% |
+| Smartphone | 98.0% | 2.0% |
+| Cotton t-shirt | 90.5% | 9.5% |
+
+An earlier version of the Comtrade reader normalised shares across the
+partners it recognised, which silently handed unrecognised trade to the
+countries it did know. That is fixed and there is a regression test for it
+(`test_unresolvable_partners_are_not_redistributed`).
+
+## How the recursion works
+
+The walk alternates between the two layers:
+
+```
+recipe layer   what a good is made of            ESTIMATED
+trade layer    where a country buys that input   MEASURED
+```
+
+Roasted coffee (HS 090121) has a recipe saying it is mostly green coffee
+(HS 090111). The United States imports roasted coffee from Switzerland; the
+trade layer then asks where *Switzerland* imports green coffee from, and
+Brazil appears. Without the recipe layer the trace would ask where Switzerland
+imports *roasted* coffee from and would never reach a farm.
+
+**Termination.** Trade networks contain cycles: the US imports a good from
+China which imports it back from the US. Three guards, all enforced:
+
+1. **Value decay**: each hop keeps only the foreign share, well under one, so
+   weight falls geometrically.
+2. **Cycle guard**: a `(good, country)` pair already on the current path is
+   not expanded again.
+3. **Depth and epsilon caps**, with anything they stop holding as
+   `unresolved`.
+
+**Terminal goods.** Raw materials (green coffee, raw cotton) stop the walk at
+the producing country. A farm has no upstream HS6, and continuing past it
+would invent a chain that does not exist.
+
+## The three reference products
+
+Chosen because they fail in different ways.
+
+**Roasted coffee.** The entrepôt problem. The shipping country is a processor,
+not a producer.
+
+**Cotton t-shirt.** A genuine four-stage chain: garment, knitted fabric, yarn,
+raw fibre. The result puts the **United States first at 10.7%**, ahead of
+China at 8.5%, because American-grown cotton is spun abroad and returns
+embodied in an imported garment. No one-hop method can see that. It is also
+the messiest trace: 9.5% unresolved, mostly because the US reports
+essentially zero raw-cotton imports (it is a major exporter), so that hop only
+resolves once the trace has reached a spinning country.
+
+**Smartphone.** The deepest. Six itemised components across semiconductors,
+displays and cells.
+
+| | Share |
+|---|---|
+| China | 44.9% |
+| Taiwan | 14.6% |
+| South Korea | 13.2% |
+| Vietnam | 6.2% |
+| Japan | 4.6% |
+
+Taiwan at second place is the check that the pipeline is honest. Comtrade
+files Taiwan under code 490, "Other Asia, nes". An early version of this code
+carried a hand-written blacklist of non-country codes that included 490, so
+Taiwan, the second largest source of US processor imports, was being dropped
+and its share silently spread across everyone else. The same blacklist also
+listed 251, which is France. Both were guesses and both were wrong. The
+blacklist is gone; unresolvable codes now fail an explicit lookup and their
+value is preserved as `unresolved`.
+
+China's 44.9% should be read as an **upper bound**. The smartphone recipe's
+25% residual covers final assembly together with components not itemised
+(camera modules, enclosure, connectors, passives), and the model credits that
+whole residual to the assembling country. Assembly labour proper is a low
+single-digit share of ex-factory cost.
+
+## Usage
+
+```bash
+uv venv && uv pip install -e .
+
+atlas list                          # available recipes
+atlas trace roasted-coffee          # trace, with an evidence-graded tree
+atlas trace smartphone --depth 3 --json out.json
+atlas validate                      # check every recipe
+atlas propose "a stainless steel kitchen knife"
+```
+
+Comtrade responses are cached under `data/cache/`, so a repeated trace is
+offline and reproducible. A cold smartphone trace makes about 250 lookups
+against a rate-limited public endpoint and takes a few minutes.
+
+### The language model
+
+`atlas propose` drafts a bill of materials using **`stealth/ox-alpha`** via
+OpenRouter, resolved by querying the model catalogue rather than assumed. It
+is the only genuine "ox" match among 419 models; 1M context, free, with
+reasoning.
+
+Three things to know:
+
+- It is a **stealth model**: the provider logs prompts and completions. Do not
+  route anything confidential through it. Public trade questions are fine.
+- Despite advertising `response_format`, it does **not** enforce the JSON
+  schema and wraps replies in markdown fences with its own field names. The
+  client parses defensively and normalises aliases.
+- **It never touches country attribution.** It proposes what a product is made
+  of. Where those inputs come from is always Comtrade.
+
+Every draft is audited against data the model does not control: whether the HS
+code resolves, and whether the UN Broad Economic Categories classify it as an
+intermediate good. Drafts land in `_draft.yaml` for review, not into a trace.
+
+## Where ground truth runs out
+
+Honest limits, in rough order of severity.
+
+1. **Bills of materials are not open data.** This is the binding constraint.
+   Everything else is downstream of it. Firm-level truth would need customs
+   bill-of-lading records (Panjiva, ImportGenius), SEC conflict-minerals
+   filings, or published supplier lists.
+2. **Value shares are not measured.** A teardown gives a cost structure for
+   one model of one product in one year, not an industry average.
+3. **TiVA is an industry average**, and only 94 economies to 2020. The model
+   defaults to 2018 to avoid the pandemic distortion.
+4. **Comtrade reports the country of shipment**, not origin. Transshipment
+   through Hong Kong, Singapore or the Netherlands attributes value to the
+   entrepôt. Recursion mitigates this but does not eliminate it.
+5. **Classification vintage seam.** BACI reference tables are HS96; live
+   Comtrade is HS2022. Codes created after 1996 (smartphones, lithium-ion
+   cells, flat panel display modules) are patched in explicitly. See
+   `data/reference/SOURCES.md`.
+6. **No mass or physical accounting.** Everything is value. A trace cannot
+   currently answer how many kilograms of cobalt are in a phone.
+7. **No basket weighting yet.** "The average American" is not modelled. Doing
+   it properly means BEA Personal Consumption Expenditure or the BLS Consumer
+   Expenditure Survey to weight products by what households actually spend.
+
+## Layout
+
+```
+src/atlas/
+  evidence.py      the grading scheme every fact carries
+  recipe.py        bill-of-materials model, with share reconciliation
+  provenance.py    the recursive walk, cycle guards, value conservation
+  absorption.py    domestic/foreign split, from OECD TiVA
+  reference.py     HS labels, country codes, BEC end use
+  sources/         the measured trade layer (Comtrade; BACI-shaped interface)
+  llm/             ox-alpha bill-of-materials proposer and its audit
+data/
+  recipes/         one YAML per product
+  reference/       vendored lookup tables, provenance in SOURCES.md
+  cache/           Comtrade responses (gitignored)
+```
+
+`sources/base.py` defines a `TradeSharesProvider` protocol. A BACI-parquet
+backend implementing it would drop in without the walk changing, which is the
+intended path once a full exporter x importer x HS6 matrix is available.
+
+## Tests
+
+```bash
+pytest -q     # 22 tests
+```
+
+They cover value conservation, cycle termination, missing data surfacing as
+`unresolved` rather than zero, the Taiwan and canonical-country-code
+regressions, and that the TiVA fallback constant equals the table median
+rather than a number someone typed.
