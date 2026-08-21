@@ -173,9 +173,13 @@ items:
   label: Eggs
   branch: FOODHOME
   is_goods: true
-  hs6: '040700'
-  mapping_note: Household egg purchases are fresh birds' eggs in shell, which fall
-    under the birds' eggs heading of chapter 04.
+  hs6: '040711'
+  mapping_note: Mapped first to HS6 040700, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    040711, which Comtrade reports against 12 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: 050319
   label: Lunchmeats
@@ -288,9 +292,13 @@ items:
   label: Nuts
   branch: FOODHOME
   is_goods: true
-  hs6: 080290
-  mapping_note: Edible nuts purchased for snacking are covered by the other nuts provision
-    of heading 0802.
+  hs6: 080292
+  mapping_note: Mapped first to HS6 080290, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    080292, which Comtrade reports against 19 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '180110'
   label: Canned and packaged soups
@@ -574,9 +582,11 @@ items:
   label: Gasoline and other fuels
   branch: GASFUEL
   is_goods: true
-  hs6: '271000'
-  mapping_note: Households buying gasoline acquire a refined petroleum oil, which
-    falls under petroleum oils and oils obtained from bituminous minerals.
+  hs6: '271012'
+  mapping_note: Motor gasoline is a light oil, HS 271012. The retired HS96 heading
+    271000 returns no Comtrade data, and 271019 is the residual subheading for kerosene,
+    gas oil and fuel oils, which is not what households buy at the pump. 271012 is
+    the correct destination even though 271019 carries more US import value.
   grade: ESTIMATED
 - item_code: '320233'
   label: Clocks and other household decorative items
@@ -726,9 +736,13 @@ items:
   label: Lamps, lighting fixtures, and ceiling fans
   branch: HHFURNSH
   is_goods: true
-  hs6: '940510'
-  mapping_note: Households purchase physical lighting units such as chandeliers and
-    ceiling fixtures, which are classified under electric luminaires in HS 9405.
+  hs6: '940541'
+  mapping_note: Mapped first to HS6 940510, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    940541, which Comtrade reports against 69 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '320420'
   label: Power tools
@@ -1078,9 +1092,14 @@ items:
   label: Laundry and cleaning products
   branch: HKPGSUPP
   is_goods: true
-  hs6: '340220'
-  mapping_note: Household laundry detergents and cleaning preparations are physical
-    retail products classified under surface-active washing and cleaning agents.
+  hs6: '340250'
+  mapping_note: Mapped first to HS6 340220, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage (its heading is served
+    at four digits only in 2023). Re-mapped to HS6 340250, which Comtrade reports
+    against 60 partner countries in 2023. Candidate codes were drafted by stealth/ox-alpha
+    and every one was verified against live Comtrade before acceptance; the accepted
+    code carried the largest reported import value. This mapping is coarser than the
+    original intent and remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '330310'
   label: Cleansing and toilet tissue, paper towels, and napkins
@@ -1198,9 +1217,13 @@ items:
   label: Men's coats and jackets
   branch: MENBOYS
   is_goods: true
-  hs6: '620193'
-  mapping_note: Men's coats and jackets are commonly synthetic-fiber anoraks and similar
-    outerwear.
+  hs6: '620332'
+  mapping_note: Mapped first to HS6 620193, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    620332, which Comtrade reports against 74 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '360110'
   label: Men's suits
@@ -1222,9 +1245,13 @@ items:
   label: Boys' coats and jackets
   branch: MENBOYS
   is_goods: true
-  hs6: '620192'
-  mapping_note: Boys' coats and jackets are often water-resistant synthetic anoraks
-    and windbreakers.
+  hs6: '620120'
+  mapping_note: Mapped first to HS6 620192, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    620120, which Comtrade reports against 85 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '370220'
   label: Boys' accessories
@@ -1431,9 +1458,13 @@ items:
   label: Toys, games, arts and crafts, and tricycles
   branch: PETSPLAY
   is_goods: true
-  hs6: '950370'
-  mapping_note: This category is dominated by physical toys and play items purchased
-    by households, which fall under other toys in HS chapter 95.
+  hs6: '950300'
+  mapping_note: Mapped first to HS6 950370, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    950300, which Comtrade reports against 103 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '620410'
   label: Pet services
@@ -1552,9 +1583,13 @@ items:
   label: Televisions
   branch: TVAUDIO
   is_goods: true
-  hs6: '852812'
-  mapping_note: Household televisions are colour reception apparatus for television,
-    which this heading covers.
+  hs6: '852872'
+  mapping_note: Mapped first to HS6 852812, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    852872, which Comtrade reports against 49 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '310350'
   label: Streaming and downloading audio
@@ -1593,9 +1628,13 @@ items:
   label: Miscellaneous video equipment
   branch: TVAUDIO
   is_goods: true
-  hs6: '852821'
-  mapping_note: Covers video monitors and display units, which are the physical traded
-    products making up miscellaneous video equipment purchases.
+  hs6: '852872'
+  mapping_note: Mapped first to HS6 852821, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    852872, which Comtrade reports against 49 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '270311'
   label: Satellite radio services
@@ -1609,9 +1648,13 @@ items:
   label: Video game software
   branch: TVAUDIO
   is_goods: true
-  hs6: '852390'
-  mapping_note: Video game software is typically sold on physical discs or cartridges,
-    which are recorded media for sound or other phenomena not elsewhere specified.
+  hs6: '950450'
+  mapping_note: Mapped first to HS6 852390, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    950450, which Comtrade reports against 65 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '310316'
   label: Stereos, radios, speakers, and sound components including those in vehicles
@@ -1641,9 +1684,13 @@ items:
   label: CDs, records, and audio tapes
   branch: TVAUDIO
   is_goods: true
-  hs6: '852390'
-  mapping_note: Physical recorded media such as CDs, vinyl records, and cassette tapes
-    are traded goods captured under the residual heading for recorded media.
+  hs6: '852349'
+  mapping_note: Mapped first to HS6 852390, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    852349, which Comtrade reports against 69 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '340610'
   label: Repair of televisions, radio, and sound equipment
@@ -1681,9 +1728,13 @@ items:
   label: Video cassettes, tapes, and discs
   branch: TVAUDIO
   is_goods: true
-  hs6: '852390'
-  mapping_note: Recorded video cassettes, tapes, and discs are physical media carrying
-    audiovisual content, covered by the residual heading for other recorded media.
+  hs6: '852349'
+  mapping_note: Mapped first to HS6 852390, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage. Re-mapped to HS6
+    852349, which Comtrade reports against 69 partner countries in 2023. Candidate
+    codes were drafted by stealth/ox-alpha and every one was verified against live
+    Comtrade before acceptance; the accepted code carried the largest reported import
+    value. The CE-item-to-HS6 mapping itself remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '620918'
   label: Rental of video software
@@ -1789,9 +1840,14 @@ items:
   label: Women's coats and jackets
   branch: WMNSGRLS
   is_goods: true
-  hs6: '620212'
-  mapping_note: Women's outerwear coats and jackets are anoraks and similar windproof
-    garments classified in heading 6202.
+  hs6: '611430'
+  mapping_note: Mapped first to HS6 620212, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage (its heading is served
+    at four digits only in 2023). Re-mapped to HS6 611430, which Comtrade reports
+    against 93 partner countries in 2023. Candidate codes were drafted by stealth/ox-alpha
+    and every one was verified against live Comtrade before acceptance; the accepted
+    code carried the largest reported import value. This mapping is coarser than the
+    original intent and remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '390210'
   label: Girls' shirts, blouses, sweaters, and vests
@@ -1838,9 +1894,14 @@ items:
   label: Girls' coats and jackets
   branch: WMNSGRLS
   is_goods: true
-  hs6: '620292'
-  mapping_note: Girls' coats and jackets are anoraks and similar outerwear classified
-    in heading 6202.
+  hs6: '611430'
+  mapping_note: Mapped first to HS6 620292, a retired HS96-era heading that returns
+    no US import records from UN Comtrade in its HS2022 vintage (its heading is served
+    at four digits only in 2023). Re-mapped to HS6 611430, which Comtrade reports
+    against 93 partner countries in 2023. Candidate codes were drafted by stealth/ox-alpha
+    and every one was verified against live Comtrade before acceptance; the accepted
+    code carried the largest reported import value. This mapping is coarser than the
+    original intent and remains ESTIMATED.
   grade: ESTIMATED
 - item_code: '390901'
   label: Girls' uniforms
