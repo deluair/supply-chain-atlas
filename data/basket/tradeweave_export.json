@@ -1,0 +1,4125 @@
+{
+ "meta": {
+  "source_repo": "github.com/deluair/supply-chain-atlas",
+  "source_commit": "1ad68f4",
+  "ce_year": 2024,
+  "trade_year": 2023,
+  "market": "USA",
+  "total_annual_expenditures_usd": 78535.0,
+  "goods_items": 211,
+  "service_items": 24,
+  "max_depth": 2,
+  "max_partners": 5
+ },
+ "headline": {
+  "foreign_share_of_goods": 0.39756822,
+  "foreign_share_of_budget": 0.11292487,
+  "domestic_supply": 0.5760567,
+  "unresolved": 0.00702002,
+  "unmeasured_weight": 0.09136146,
+  "goods_share_of_total": 0.28403896
+ },
+ "countries": [
+  {
+   "iso3": "ABW",
+   "name": "Aruba",
+   "recursive_share": 3.8e-07,
+   "one_hop_share": 3.5e-07
+  },
+  {
+   "iso3": "AFG",
+   "name": "Afghanistan",
+   "recursive_share": 2.995e-05,
+   "one_hop_share": 2.923e-05
+  },
+  {
+   "iso3": "AGO",
+   "name": "Angola",
+   "recursive_share": 2.737e-05,
+   "one_hop_share": 2.732e-05
+  },
+  {
+   "iso3": "AIA",
+   "name": "Anguilla",
+   "recursive_share": 1.4e-07,
+   "one_hop_share": 1.4e-07
+  },
+  {
+   "iso3": "ALB",
+   "name": "Albania",
+   "recursive_share": 8.313e-05,
+   "one_hop_share": 3.326e-05
+  },
+  {
+   "iso3": "AND",
+   "name": "Andorra",
+   "recursive_share": 6.7e-07,
+   "one_hop_share": 2e-08
+  },
+  {
+   "iso3": "ARE",
+   "name": "United Arab Emirates",
+   "recursive_share": 0.00053154,
+   "one_hop_share": 0.00033437
+  },
+  {
+   "iso3": "ARG",
+   "name": "Argentina",
+   "recursive_share": 0.00104849,
+   "one_hop_share": 0.00102236
+  },
+  {
+   "iso3": "ARM",
+   "name": "Armenia",
+   "recursive_share": 8.07e-06,
+   "one_hop_share": 7.47e-06
+  },
+  {
+   "iso3": "ASM",
+   "name": "American Samoa",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "ATF",
+   "name": "Fr. South Antarctic Terr.",
+   "recursive_share": 2.5e-07,
+   "one_hop_share": 2.4e-07
+  },
+  {
+   "iso3": "ATG",
+   "name": "Antigua and Barbuda",
+   "recursive_share": 2.9e-07,
+   "one_hop_share": 2.8e-07
+  },
+  {
+   "iso3": "AUS",
+   "name": "Australia",
+   "recursive_share": 0.00119505,
+   "one_hop_share": 0.00115413
+  },
+  {
+   "iso3": "AUT",
+   "name": "Austria",
+   "recursive_share": 0.00407197,
+   "one_hop_share": 0.00317768
+  },
+  {
+   "iso3": "AZE",
+   "name": "Azerbaijan",
+   "recursive_share": 8.5e-07,
+   "one_hop_share": 5.8e-07
+  },
+  {
+   "iso3": "BDI",
+   "name": "Burundi",
+   "recursive_share": 1e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "BEL",
+   "name": "Belgium",
+   "recursive_share": 0.00220953,
+   "one_hop_share": 0.00179214
+  },
+  {
+   "iso3": "BEN",
+   "name": "Benin",
+   "recursive_share": 4.8e-07,
+   "one_hop_share": 4.8e-07
+  },
+  {
+   "iso3": "BES",
+   "name": "Bonaire",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "BFA",
+   "name": "Burkina Faso",
+   "recursive_share": 5e-08,
+   "one_hop_share": 4e-08
+  },
+  {
+   "iso3": "BGD",
+   "name": "Bangladesh",
+   "recursive_share": 0.00539216,
+   "one_hop_share": 0.00622369
+  },
+  {
+   "iso3": "BGR",
+   "name": "Bulgaria",
+   "recursive_share": 0.00025612,
+   "one_hop_share": 0.00016721
+  },
+  {
+   "iso3": "BHR",
+   "name": "Bahrain",
+   "recursive_share": 7.314e-05,
+   "one_hop_share": 7.039e-05
+  },
+  {
+   "iso3": "BHS",
+   "name": "Bahamas",
+   "recursive_share": 0.00027946,
+   "one_hop_share": 0.000279
+  },
+  {
+   "iso3": "BIH",
+   "name": "Bosnia Herzegovina",
+   "recursive_share": 5.842e-05,
+   "one_hop_share": 4.074e-05
+  },
+  {
+   "iso3": "BLM",
+   "name": "Saint Barth\u00c3\u00a9lemy",
+   "recursive_share": 4e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "BLR",
+   "name": "Belarus",
+   "recursive_share": 3.21e-06,
+   "one_hop_share": 1.47e-06
+  },
+  {
+   "iso3": "BLZ",
+   "name": "Belize",
+   "recursive_share": 1.86e-06,
+   "one_hop_share": 1.83e-06
+  },
+  {
+   "iso3": "BMU",
+   "name": "Bermuda",
+   "recursive_share": 8e-08,
+   "one_hop_share": 8e-08
+  },
+  {
+   "iso3": "BOL",
+   "name": "Bolivia (Plurinational State of)",
+   "recursive_share": 5.98e-06,
+   "one_hop_share": 5.82e-06
+  },
+  {
+   "iso3": "BRA",
+   "name": "Brazil",
+   "recursive_share": 0.00154391,
+   "one_hop_share": 0.00119883
+  },
+  {
+   "iso3": "BRB",
+   "name": "Barbados",
+   "recursive_share": 4.6e-07,
+   "one_hop_share": 4e-07
+  },
+  {
+   "iso3": "BRN",
+   "name": "Brunei Darussalam",
+   "recursive_share": 3.424e-05,
+   "one_hop_share": 3.418e-05
+  },
+  {
+   "iso3": "BTN",
+   "name": "Bhutan",
+   "recursive_share": 2e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "BWA",
+   "name": "Botswana",
+   "recursive_share": 1.2e-07,
+   "one_hop_share": 3e-08
+  },
+  {
+   "iso3": "CAF",
+   "name": "Central African Rep.",
+   "recursive_share": 1.1e-07,
+   "one_hop_share": 1.1e-07
+  },
+  {
+   "iso3": "CAN",
+   "name": "Canada",
+   "recursive_share": 0.02636584,
+   "one_hop_share": 0.04043568
+  },
+  {
+   "iso3": "CCK",
+   "name": "Cocos Isds",
+   "recursive_share": 5e-08,
+   "one_hop_share": 4e-08
+  },
+  {
+   "iso3": "CHE",
+   "name": "Switzerland",
+   "recursive_share": 0.0030275,
+   "one_hop_share": 0.00311206
+  },
+  {
+   "iso3": "CHL",
+   "name": "Chile",
+   "recursive_share": 0.00361067,
+   "one_hop_share": 0.00384063
+  },
+  {
+   "iso3": "CHN",
+   "name": "China",
+   "recursive_share": 0.07469753,
+   "one_hop_share": 0.06832557
+  },
+  {
+   "iso3": "CIV",
+   "name": "C\u00c3\u00b4te d'Ivoire",
+   "recursive_share": 1.86e-06,
+   "one_hop_share": 1.54e-06
+  },
+  {
+   "iso3": "CMR",
+   "name": "Cameroon",
+   "recursive_share": 1.36e-06,
+   "one_hop_share": 1.28e-06
+  },
+  {
+   "iso3": "COD",
+   "name": "Dem. Rep. of the Congo",
+   "recursive_share": 1.9e-07,
+   "one_hop_share": 1.4e-07
+  },
+  {
+   "iso3": "COG",
+   "name": "Congo",
+   "recursive_share": 5e-08,
+   "one_hop_share": 4e-08
+  },
+  {
+   "iso3": "COK",
+   "name": "Cook Isds",
+   "recursive_share": 5e-08,
+   "one_hop_share": 5e-08
+  },
+  {
+   "iso3": "COL",
+   "name": "Colombia",
+   "recursive_share": 0.00066934,
+   "one_hop_share": 0.00062676
+  },
+  {
+   "iso3": "COM",
+   "name": "Comoros",
+   "recursive_share": 3e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "CPV",
+   "name": "Cabo Verde",
+   "recursive_share": 2.8e-07,
+   "one_hop_share": 2.8e-07
+  },
+  {
+   "iso3": "CRI",
+   "name": "Costa Rica",
+   "recursive_share": 0.00026205,
+   "one_hop_share": 0.00024781
+  },
+  {
+   "iso3": "CUB",
+   "name": "Cuba",
+   "recursive_share": 3.6e-07,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "CUW",
+   "name": "Cura\u00c3\u00a7ao",
+   "recursive_share": 1.4e-07,
+   "one_hop_share": 1.3e-07
+  },
+  {
+   "iso3": "CXR",
+   "name": "Christmas Isds",
+   "recursive_share": 7e-08,
+   "one_hop_share": 6e-08
+  },
+  {
+   "iso3": "CYM",
+   "name": "Cayman Isds",
+   "recursive_share": 3e-07,
+   "one_hop_share": 2.2e-07
+  },
+  {
+   "iso3": "CYP",
+   "name": "Cyprus",
+   "recursive_share": 1.24e-05,
+   "one_hop_share": 8.54e-06
+  },
+  {
+   "iso3": "CZE",
+   "name": "Czechia",
+   "recursive_share": 0.00043827,
+   "one_hop_share": 0.00015142
+  },
+  {
+   "iso3": "DEU",
+   "name": "Germany",
+   "recursive_share": 0.0180846,
+   "one_hop_share": 0.01579114
+  },
+  {
+   "iso3": "DJI",
+   "name": "Djibouti",
+   "recursive_share": 2.49e-06,
+   "one_hop_share": 2.44e-06
+  },
+  {
+   "iso3": "DMA",
+   "name": "Dominica",
+   "recursive_share": 4e-08,
+   "one_hop_share": 3e-08
+  },
+  {
+   "iso3": "DNK",
+   "name": "Denmark",
+   "recursive_share": 0.00099139,
+   "one_hop_share": 0.00070633
+  },
+  {
+   "iso3": "DOM",
+   "name": "Dominican Rep.",
+   "recursive_share": 0.00153703,
+   "one_hop_share": 0.00169034
+  },
+  {
+   "iso3": "DZA",
+   "name": "Algeria",
+   "recursive_share": 4.519e-05,
+   "one_hop_share": 3.35e-05
+  },
+  {
+   "iso3": "ECU",
+   "name": "Ecuador",
+   "recursive_share": 0.0126895,
+   "one_hop_share": 0.01476163
+  },
+  {
+   "iso3": "EGY",
+   "name": "Egypt",
+   "recursive_share": 0.0007866,
+   "one_hop_share": 0.00073615
+  },
+  {
+   "iso3": "ERI",
+   "name": "Eritrea",
+   "recursive_share": 9e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "ESP",
+   "name": "Spain",
+   "recursive_share": 0.00406592,
+   "one_hop_share": 0.00308635
+  },
+  {
+   "iso3": "EST",
+   "name": "Estonia",
+   "recursive_share": 4.413e-05,
+   "one_hop_share": 2.926e-05
+  },
+  {
+   "iso3": "ETH",
+   "name": "Ethiopia",
+   "recursive_share": 0.0001913,
+   "one_hop_share": 0.00019032
+  },
+  {
+   "iso3": "FIN",
+   "name": "Finland",
+   "recursive_share": 0.00085002,
+   "one_hop_share": 0.0007792
+  },
+  {
+   "iso3": "FJI",
+   "name": "Fiji",
+   "recursive_share": 1.692e-05,
+   "one_hop_share": 1.665e-05
+  },
+  {
+   "iso3": "FLK",
+   "name": "Falkland Isds (Malvinas)",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "FRA",
+   "name": "France",
+   "recursive_share": 0.00602103,
+   "one_hop_share": 0.00537056
+  },
+  {
+   "iso3": "FSM",
+   "name": "FS Micronesia",
+   "recursive_share": 1.2e-07,
+   "one_hop_share": 1.2e-07
+  },
+  {
+   "iso3": "GAB",
+   "name": "Gabon",
+   "recursive_share": 1.6e-07,
+   "one_hop_share": 8e-08
+  },
+  {
+   "iso3": "GBR",
+   "name": "United Kingdom",
+   "recursive_share": 0.01307689,
+   "one_hop_share": 0.01280926
+  },
+  {
+   "iso3": "GEO",
+   "name": "Georgia",
+   "recursive_share": 5.48e-06,
+   "one_hop_share": 3.31e-06
+  },
+  {
+   "iso3": "GHA",
+   "name": "Ghana",
+   "recursive_share": 1.492e-05,
+   "one_hop_share": 1.351e-05
+  },
+  {
+   "iso3": "GIB",
+   "name": "Gibraltar",
+   "recursive_share": 2e-07,
+   "one_hop_share": 2e-08
+  },
+  {
+   "iso3": "GIN",
+   "name": "Guinea",
+   "recursive_share": 1e-07,
+   "one_hop_share": 6e-08
+  },
+  {
+   "iso3": "GMB",
+   "name": "Gambia",
+   "recursive_share": 6.2e-07,
+   "one_hop_share": 6e-07
+  },
+  {
+   "iso3": "GNB",
+   "name": "Guinea-Bissau",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "GNQ",
+   "name": "Equatorial Guinea",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "GRC",
+   "name": "Greece",
+   "recursive_share": 0.00063092,
+   "one_hop_share": 0.00054522
+  },
+  {
+   "iso3": "GRD",
+   "name": "Grenada",
+   "recursive_share": 0.00015478,
+   "one_hop_share": 0.00015401
+  },
+  {
+   "iso3": "GRL",
+   "name": "Greenland",
+   "recursive_share": 3e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "GTM",
+   "name": "Guatemala",
+   "recursive_share": 0.00221514,
+   "one_hop_share": 0.00241571
+  },
+  {
+   "iso3": "GUM",
+   "name": "Guam",
+   "recursive_share": 2.5e-07,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "GUY",
+   "name": "Guyana",
+   "recursive_share": 1.68e-06,
+   "one_hop_share": 1.47e-06
+  },
+  {
+   "iso3": "HKG",
+   "name": "China, Hong Kong SAR",
+   "recursive_share": 0.00059888,
+   "one_hop_share": 0.0005492
+  },
+  {
+   "iso3": "HND",
+   "name": "Honduras",
+   "recursive_share": 0.00098106,
+   "one_hop_share": 0.00101987
+  },
+  {
+   "iso3": "HRV",
+   "name": "Croatia",
+   "recursive_share": 0.00015033,
+   "one_hop_share": 8.181e-05
+  },
+  {
+   "iso3": "HTI",
+   "name": "Haiti",
+   "recursive_share": 9.993e-05,
+   "one_hop_share": 9.978e-05
+  },
+  {
+   "iso3": "HUN",
+   "name": "Hungary",
+   "recursive_share": 0.00145209,
+   "one_hop_share": 0.0011328
+  },
+  {
+   "iso3": "IDN",
+   "name": "Indonesia",
+   "recursive_share": 0.00636218,
+   "one_hop_share": 0.00645879
+  },
+  {
+   "iso3": "IND",
+   "name": "India",
+   "recursive_share": 0.0148251,
+   "one_hop_share": 0.01593377
+  },
+  {
+   "iso3": "IOT",
+   "name": "Br. Indian Ocean Terr.",
+   "recursive_share": 1e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "IRL",
+   "name": "Ireland",
+   "recursive_share": 0.00163873,
+   "one_hop_share": 0.00214088
+  },
+  {
+   "iso3": "IRN",
+   "name": "Iran",
+   "recursive_share": 2.96e-06,
+   "one_hop_share": 4e-07
+  },
+  {
+   "iso3": "IRQ",
+   "name": "Iraq",
+   "recursive_share": 6.91e-06,
+   "one_hop_share": 2.23e-06
+  },
+  {
+   "iso3": "ISL",
+   "name": "Iceland",
+   "recursive_share": 6.25e-06,
+   "one_hop_share": 5.51e-06
+  },
+  {
+   "iso3": "ISR",
+   "name": "Israel",
+   "recursive_share": 0.00158733,
+   "one_hop_share": 0.00151618
+  },
+  {
+   "iso3": "ITA",
+   "name": "Italy",
+   "recursive_share": 0.01811148,
+   "one_hop_share": 0.01449943
+  },
+  {
+   "iso3": "JAM",
+   "name": "Jamaica",
+   "recursive_share": 0.00024176,
+   "one_hop_share": 0.00027913
+  },
+  {
+   "iso3": "JOR",
+   "name": "Jordan",
+   "recursive_share": 0.00039728,
+   "one_hop_share": 0.00039272
+  },
+  {
+   "iso3": "JPN",
+   "name": "Japan",
+   "recursive_share": 0.02341912,
+   "one_hop_share": 0.02430167
+  },
+  {
+   "iso3": "KAZ",
+   "name": "Kazakhstan",
+   "recursive_share": 3.99e-06,
+   "one_hop_share": 1.94e-06
+  },
+  {
+   "iso3": "KEN",
+   "name": "Kenya",
+   "recursive_share": 0.00021113,
+   "one_hop_share": 0.00020796
+  },
+  {
+   "iso3": "KGZ",
+   "name": "Kyrgyzstan",
+   "recursive_share": 1.26e-06,
+   "one_hop_share": 8e-07
+  },
+  {
+   "iso3": "KHM",
+   "name": "Cambodia",
+   "recursive_share": 0.00327697,
+   "one_hop_share": 0.00403106
+  },
+  {
+   "iso3": "KIR",
+   "name": "Kiribati",
+   "recursive_share": 2e-08,
+   "one_hop_share": 2e-08
+  },
+  {
+   "iso3": "KNA",
+   "name": "Saint Kitts and Nevis",
+   "recursive_share": 9e-08,
+   "one_hop_share": 9e-08
+  },
+  {
+   "iso3": "KOR",
+   "name": "Rep. of Korea",
+   "recursive_share": 0.0156275,
+   "one_hop_share": 0.01836346
+  },
+  {
+   "iso3": "KWT",
+   "name": "Kuwait",
+   "recursive_share": 2.597e-05,
+   "one_hop_share": 1.706e-05
+  },
+  {
+   "iso3": "LAO",
+   "name": "Lao People's Dem. Rep.",
+   "recursive_share": 0.00014885,
+   "one_hop_share": 0.00014492
+  },
+  {
+   "iso3": "LBN",
+   "name": "Lebanon",
+   "recursive_share": 3.67e-05,
+   "one_hop_share": 3.336e-05
+  },
+  {
+   "iso3": "LBR",
+   "name": "Liberia",
+   "recursive_share": 2.1e-07,
+   "one_hop_share": 6e-08
+  },
+  {
+   "iso3": "LBY",
+   "name": "Libya",
+   "recursive_share": 1.57e-06,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "LCA",
+   "name": "Saint Lucia",
+   "recursive_share": 5.8e-07,
+   "one_hop_share": 4.5e-07
+  },
+  {
+   "iso3": "LKA",
+   "name": "Sri Lanka",
+   "recursive_share": 0.00078259,
+   "one_hop_share": 0.00067194
+  },
+  {
+   "iso3": "LSO",
+   "name": "Lesotho",
+   "recursive_share": 6.197e-05,
+   "one_hop_share": 6.194e-05
+  },
+  {
+   "iso3": "LTU",
+   "name": "Lithuania",
+   "recursive_share": 0.00054638,
+   "one_hop_share": 0.00048123
+  },
+  {
+   "iso3": "LUX",
+   "name": "Luxembourg",
+   "recursive_share": 1.93e-05,
+   "one_hop_share": 4.45e-06
+  },
+  {
+   "iso3": "LVA",
+   "name": "Latvia",
+   "recursive_share": 2.635e-05,
+   "one_hop_share": 1.381e-05
+  },
+  {
+   "iso3": "MAC",
+   "name": "China, Macao SAR",
+   "recursive_share": 7.241e-05,
+   "one_hop_share": 6.349e-05
+  },
+  {
+   "iso3": "MAR",
+   "name": "Morocco",
+   "recursive_share": 0.00037801,
+   "one_hop_share": 0.00017799
+  },
+  {
+   "iso3": "MDA",
+   "name": "Rep. of Moldova",
+   "recursive_share": 3.593e-05,
+   "one_hop_share": 2.811e-05
+  },
+  {
+   "iso3": "MDG",
+   "name": "Madagascar",
+   "recursive_share": 0.00026055,
+   "one_hop_share": 0.00024613
+  },
+  {
+   "iso3": "MDV",
+   "name": "Maldives",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "MEX",
+   "name": "Mexico",
+   "recursive_share": 0.05683073,
+   "one_hop_share": 0.07199793
+  },
+  {
+   "iso3": "MHL",
+   "name": "Marshall Isds",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "MKD",
+   "name": "North Macedonia",
+   "recursive_share": 2.906e-05,
+   "one_hop_share": 2.317e-05
+  },
+  {
+   "iso3": "MLI",
+   "name": "Mali",
+   "recursive_share": 1.03e-06,
+   "one_hop_share": 1.3e-07
+  },
+  {
+   "iso3": "MLT",
+   "name": "Malta",
+   "recursive_share": 1.88e-05,
+   "one_hop_share": 9.92e-06
+  },
+  {
+   "iso3": "MMR",
+   "name": "Myanmar",
+   "recursive_share": 0.00053369,
+   "one_hop_share": 0.00051177
+  },
+  {
+   "iso3": "MNE",
+   "name": "Montenegro",
+   "recursive_share": 2.1e-07,
+   "one_hop_share": 5e-08
+  },
+  {
+   "iso3": "MNG",
+   "name": "Mongolia",
+   "recursive_share": 0.00062808,
+   "one_hop_share": 0.00062463
+  },
+  {
+   "iso3": "MNP",
+   "name": "N. Mariana Isds",
+   "recursive_share": 1e-07,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "MOZ",
+   "name": "Mozambique",
+   "recursive_share": 4e-07,
+   "one_hop_share": 2.9e-07
+  },
+  {
+   "iso3": "MRT",
+   "name": "Mauritania",
+   "recursive_share": 1.627e-05,
+   "one_hop_share": 1.615e-05
+  },
+  {
+   "iso3": "MSR",
+   "name": "Montserrat",
+   "recursive_share": 2e-08,
+   "one_hop_share": 2e-08
+  },
+  {
+   "iso3": "MUS",
+   "name": "Mauritius",
+   "recursive_share": 3.875e-05,
+   "one_hop_share": 3.603e-05
+  },
+  {
+   "iso3": "MWI",
+   "name": "Malawi",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "MYS",
+   "name": "Malaysia",
+   "recursive_share": 0.00144005,
+   "one_hop_share": 0.00107787
+  },
+  {
+   "iso3": "NAM",
+   "name": "Namibia",
+   "recursive_share": 3.3e-07,
+   "one_hop_share": 2.8e-07
+  },
+  {
+   "iso3": "NCL",
+   "name": "New Caledonia",
+   "recursive_share": 1e-07,
+   "one_hop_share": 7e-08
+  },
+  {
+   "iso3": "NER",
+   "name": "Niger",
+   "recursive_share": 3e-08,
+   "one_hop_share": 2e-08
+  },
+  {
+   "iso3": "NFK",
+   "name": "Norfolk Isds",
+   "recursive_share": 7.2e-07,
+   "one_hop_share": 7.1e-07
+  },
+  {
+   "iso3": "NGA",
+   "name": "Nigeria",
+   "recursive_share": 8.224e-05,
+   "one_hop_share": 7.965e-05
+  },
+  {
+   "iso3": "NIC",
+   "name": "Nicaragua",
+   "recursive_share": 0.00076422,
+   "one_hop_share": 0.00080268
+  },
+  {
+   "iso3": "NIU",
+   "name": "Niue",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "NLD",
+   "name": "Netherlands",
+   "recursive_share": 0.00423345,
+   "one_hop_share": 0.00406492
+  },
+  {
+   "iso3": "NOR",
+   "name": "Norway",
+   "recursive_share": 0.00076901,
+   "one_hop_share": 0.00068698
+  },
+  {
+   "iso3": "NPL",
+   "name": "Nepal",
+   "recursive_share": 2.217e-05,
+   "one_hop_share": 1.915e-05
+  },
+  {
+   "iso3": "NRU",
+   "name": "Nauru",
+   "recursive_share": 7e-08,
+   "one_hop_share": 7e-08
+  },
+  {
+   "iso3": "NZL",
+   "name": "New Zealand",
+   "recursive_share": 0.00146575,
+   "one_hop_share": 0.00143691
+  },
+  {
+   "iso3": "OMN",
+   "name": "Oman",
+   "recursive_share": 0.00013881,
+   "one_hop_share": 0.00011907
+  },
+  {
+   "iso3": "PAK",
+   "name": "Pakistan",
+   "recursive_share": 0.00261309,
+   "one_hop_share": 0.00264777
+  },
+  {
+   "iso3": "PAN",
+   "name": "Panama",
+   "recursive_share": 1.079e-05,
+   "one_hop_share": 8.58e-06
+  },
+  {
+   "iso3": "PCN",
+   "name": "Pitcairn",
+   "recursive_share": 0.0,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "PER",
+   "name": "Peru",
+   "recursive_share": 0.00609885,
+   "one_hop_share": 0.00418329
+  },
+  {
+   "iso3": "PHL",
+   "name": "Philippines",
+   "recursive_share": 0.00105359,
+   "one_hop_share": 0.000848
+  },
+  {
+   "iso3": "PLW",
+   "name": "Palau",
+   "recursive_share": 1e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "PNG",
+   "name": "Papua New Guinea",
+   "recursive_share": 1e-07,
+   "one_hop_share": 8e-08
+  },
+  {
+   "iso3": "POL",
+   "name": "Poland",
+   "recursive_share": 0.00132128,
+   "one_hop_share": 0.00088078
+  },
+  {
+   "iso3": "PRK",
+   "name": "Dem. People's Rep. of Korea",
+   "recursive_share": 5.55e-06,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "PRT",
+   "name": "Portugal",
+   "recursive_share": 0.00180523,
+   "one_hop_share": 0.00130084
+  },
+  {
+   "iso3": "PRY",
+   "name": "Paraguay",
+   "recursive_share": 4.082e-05,
+   "one_hop_share": 3.202e-05
+  },
+  {
+   "iso3": "PSE",
+   "name": "State of Palestine",
+   "recursive_share": 2.6e-07,
+   "one_hop_share": 2.5e-07
+  },
+  {
+   "iso3": "PYF",
+   "name": "French Polynesia",
+   "recursive_share": 5.4e-07,
+   "one_hop_share": 5.1e-07
+  },
+  {
+   "iso3": "QAT",
+   "name": "Qatar",
+   "recursive_share": 1.877e-05,
+   "one_hop_share": 1.97e-06
+  },
+  {
+   "iso3": "ROU",
+   "name": "Romania",
+   "recursive_share": 0.00052699,
+   "one_hop_share": 0.00024142
+  },
+  {
+   "iso3": "RUS",
+   "name": "Russian Federation",
+   "recursive_share": 0.00011446,
+   "one_hop_share": 1.47e-05
+  },
+  {
+   "iso3": "RWA",
+   "name": "Rwanda",
+   "recursive_share": 2.5e-07,
+   "one_hop_share": 1.2e-07
+  },
+  {
+   "iso3": "SAU",
+   "name": "Saudi Arabia",
+   "recursive_share": 0.0003584,
+   "one_hop_share": 0.00034488
+  },
+  {
+   "iso3": "SDN",
+   "name": "Sudan",
+   "recursive_share": 1.4e-07,
+   "one_hop_share": 3e-08
+  },
+  {
+   "iso3": "SEN",
+   "name": "Senegal",
+   "recursive_share": 1.83e-06,
+   "one_hop_share": 1.55e-06
+  },
+  {
+   "iso3": "SGP",
+   "name": "Singapore",
+   "recursive_share": 0.00224249,
+   "one_hop_share": 0.00268649
+  },
+  {
+   "iso3": "SHN",
+   "name": "Saint Helena",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "SLB",
+   "name": "Solomon Isds",
+   "recursive_share": 4.9e-07,
+   "one_hop_share": 4e-07
+  },
+  {
+   "iso3": "SLE",
+   "name": "Sierra Leone",
+   "recursive_share": 2.6e-07,
+   "one_hop_share": 1.3e-07
+  },
+  {
+   "iso3": "SLV",
+   "name": "El Salvador",
+   "recursive_share": 0.00029942,
+   "one_hop_share": 0.0002908
+  },
+  {
+   "iso3": "SMR",
+   "name": "San Marino",
+   "recursive_share": 5.1e-07,
+   "one_hop_share": 3.8e-07
+  },
+  {
+   "iso3": "SOM",
+   "name": "Somalia",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "SPM",
+   "name": "Saint Pierre and Miquelon",
+   "recursive_share": 6e-08,
+   "one_hop_share": 6e-08
+  },
+  {
+   "iso3": "SRB",
+   "name": "Serbia",
+   "recursive_share": 0.0002769,
+   "one_hop_share": 0.00022592
+  },
+  {
+   "iso3": "SSD",
+   "name": "South Sudan",
+   "recursive_share": 1.8e-07,
+   "one_hop_share": 1.8e-07
+  },
+  {
+   "iso3": "STP",
+   "name": "Sao Tome and Principe",
+   "recursive_share": 5e-08,
+   "one_hop_share": 5e-08
+  },
+  {
+   "iso3": "SUR",
+   "name": "Suriname",
+   "recursive_share": 1.4e-07,
+   "one_hop_share": 8e-08
+  },
+  {
+   "iso3": "SVK",
+   "name": "Slovakia",
+   "recursive_share": 0.004476,
+   "one_hop_share": 0.00355533
+  },
+  {
+   "iso3": "SVN",
+   "name": "Slovenia",
+   "recursive_share": 0.0008571,
+   "one_hop_share": 0.00064288
+  },
+  {
+   "iso3": "SWE",
+   "name": "Sweden",
+   "recursive_share": 0.0014306,
+   "one_hop_share": 0.00113088
+  },
+  {
+   "iso3": "SWZ",
+   "name": "Eswatini",
+   "recursive_share": 6.2e-07,
+   "one_hop_share": 2.7e-07
+  },
+  {
+   "iso3": "SXM",
+   "name": "Saint Maarten",
+   "recursive_share": 2.8e-07,
+   "one_hop_share": 2.7e-07
+  },
+  {
+   "iso3": "SYC",
+   "name": "Seychelles",
+   "recursive_share": 1.4e-07,
+   "one_hop_share": 1.1e-07
+  },
+  {
+   "iso3": "SYR",
+   "name": "Syria",
+   "recursive_share": 3.51e-06,
+   "one_hop_share": 9.2e-07
+  },
+  {
+   "iso3": "TCA",
+   "name": "Turks and Caicos Isds",
+   "recursive_share": 4e-08,
+   "one_hop_share": 3e-08
+  },
+  {
+   "iso3": "TCD",
+   "name": "Chad",
+   "recursive_share": 1e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "TGO",
+   "name": "Togo",
+   "recursive_share": 7e-07,
+   "one_hop_share": 6.4e-07
+  },
+  {
+   "iso3": "THA",
+   "name": "Thailand",
+   "recursive_share": 0.0048883,
+   "one_hop_share": 0.00477287
+  },
+  {
+   "iso3": "TJK",
+   "name": "Tajikistan",
+   "recursive_share": 3e-07,
+   "one_hop_share": 4e-08
+  },
+  {
+   "iso3": "TKL",
+   "name": "Tokelau",
+   "recursive_share": 3e-08,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "TKM",
+   "name": "Turkmenistan",
+   "recursive_share": 1.3e-07,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "TLS",
+   "name": "Timor-Leste",
+   "recursive_share": 4e-08,
+   "one_hop_share": 3e-08
+  },
+  {
+   "iso3": "TON",
+   "name": "Tonga",
+   "recursive_share": 3.7e-07,
+   "one_hop_share": 3.7e-07
+  },
+  {
+   "iso3": "TTO",
+   "name": "Trinidad and Tobago",
+   "recursive_share": 4.302e-05,
+   "one_hop_share": 4.397e-05
+  },
+  {
+   "iso3": "TUN",
+   "name": "Tunisia",
+   "recursive_share": 0.00024083,
+   "one_hop_share": 0.0001299
+  },
+  {
+   "iso3": "TUR",
+   "name": "T\u00c3\u00bcrkiye",
+   "recursive_share": 0.00336149,
+   "one_hop_share": 0.00291268
+  },
+  {
+   "iso3": "TUV",
+   "name": "Tuvalu",
+   "recursive_share": 1.5e-07,
+   "one_hop_share": 1.5e-07
+  },
+  {
+   "iso3": "TWN",
+   "name": "Taiwan (Comtrade: Other Asia, nes)",
+   "recursive_share": 0.00503059,
+   "one_hop_share": 0.00522771
+  },
+  {
+   "iso3": "TZA",
+   "name": "United Rep. of Tanzania",
+   "recursive_share": 5.322e-05,
+   "one_hop_share": 5.271e-05
+  },
+  {
+   "iso3": "UGA",
+   "name": "Uganda",
+   "recursive_share": 5.9e-07,
+   "one_hop_share": 5.3e-07
+  },
+  {
+   "iso3": "UKR",
+   "name": "Ukraine",
+   "recursive_share": 6.903e-05,
+   "one_hop_share": 4.94e-05
+  },
+  {
+   "iso3": "URY",
+   "name": "Uruguay",
+   "recursive_share": 5.074e-05,
+   "one_hop_share": 5.377e-05
+  },
+  {
+   "iso3": "USA",
+   "name": "USA",
+   "recursive_share": 0.59541176,
+   "one_hop_share": 0.0
+  },
+  {
+   "iso3": "UZB",
+   "name": "Uzbekistan",
+   "recursive_share": 2.64e-06,
+   "one_hop_share": 1.25e-06
+  },
+  {
+   "iso3": "VCT",
+   "name": "Saint Vincent and the Grenadines",
+   "recursive_share": 5e-08,
+   "one_hop_share": 5e-08
+  },
+  {
+   "iso3": "VEN",
+   "name": "Venezuela",
+   "recursive_share": 3.49e-06,
+   "one_hop_share": 2.95e-06
+  },
+  {
+   "iso3": "VGB",
+   "name": "Br. Virgin Isds",
+   "recursive_share": 1.1e-07,
+   "one_hop_share": 1e-07
+  },
+  {
+   "iso3": "VNM",
+   "name": "Viet Nam",
+   "recursive_share": 0.01294542,
+   "one_hop_share": 0.02427446
+  },
+  {
+   "iso3": "VUT",
+   "name": "Vanuatu",
+   "recursive_share": 4.83e-06,
+   "one_hop_share": 4.72e-06
+  },
+  {
+   "iso3": "WLF",
+   "name": "Wallis and Futuna Isds",
+   "recursive_share": 1e-08,
+   "one_hop_share": 1e-08
+  },
+  {
+   "iso3": "WSM",
+   "name": "Samoa",
+   "recursive_share": 1.18e-06,
+   "one_hop_share": 1.01e-06
+  },
+  {
+   "iso3": "YEM",
+   "name": "Yemen",
+   "recursive_share": 1.3e-06,
+   "one_hop_share": 1.29e-06
+  },
+  {
+   "iso3": "ZAF",
+   "name": "South Africa",
+   "recursive_share": 0.00151894,
+   "one_hop_share": 0.00140081
+  },
+  {
+   "iso3": "ZMB",
+   "name": "Zambia",
+   "recursive_share": 7e-08,
+   "one_hop_share": 4e-08
+  },
+  {
+   "iso3": "ZWE",
+   "name": "Zimbabwe",
+   "recursive_share": 3.6e-06,
+   "one_hop_share": 3.51e-06
+  }
+ ],
+ "items": [
+  {
+   "item_code": "200310",
+   "label": "Wine",
+   "branch": "ALCHOME",
+   "hs6": "220421",
+   "naics": "3121",
+   "dollars": 117.0,
+   "weight": 0.00524499,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.012998
+  },
+  {
+   "item_code": "200119",
+   "label": "Beer, ale, and other malt beverage",
+   "branch": "ALCHOME",
+   "hs6": "220300",
+   "naics": "3121",
+   "dollars": 90.0,
+   "weight": 0.00403461,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008456
+  },
+  {
+   "item_code": "200219",
+   "label": "Distilled spirits",
+   "branch": "ALCHOME",
+   "hs6": "220830",
+   "naics": "3121",
+   "dollars": 61.0,
+   "weight": 0.00273457,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00418
+  },
+  {
+   "item_code": "540000",
+   "label": "Prescription drugs",
+   "branch": "DRUGS",
+   "hs6": "300490",
+   "naics": "3254",
+   "dollars": 381.0,
+   "weight": 0.01707984,
+   "penetration": 0.594139,
+   "penetration_naics": "3254",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002342
+  },
+  {
+   "item_code": "550210",
+   "label": "Nonprescription drugs",
+   "branch": "DRUGS",
+   "hs6": "300490",
+   "naics": "3254",
+   "dollars": 143.0,
+   "weight": 0.00641054,
+   "penetration": 0.594139,
+   "penetration_naics": "3254",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002342
+  },
+  {
+   "item_code": "550219",
+   "label": "Vitamins and supplements",
+   "branch": "DRUGS",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 134.0,
+   "weight": 0.00600708,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "FRUITVEG",
+   "label": "Fruits and vegetables",
+   "branch": "FOODHOME",
+   "hs6": "081090",
+   "naics": "111",
+   "dollars": 953.0,
+   "weight": 0.04272202,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.000695
+  },
+  {
+   "item_code": "180710",
+   "label": "Miscellaneous prepared foods",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 336.0,
+   "weight": 0.01506254,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "POULTRY",
+   "label": "Poultry",
+   "branch": "FOODHOME",
+   "hs6": "020714",
+   "naics": "3116",
+   "dollars": 267.0,
+   "weight": 0.01196934,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001489
+  },
+  {
+   "item_code": "110410",
+   "label": "Other fresh fruits",
+   "branch": "FOODHOME",
+   "hs6": "081090",
+   "naics": "111",
+   "dollars": 240.0,
+   "weight": 0.01075895,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.000695
+  },
+  {
+   "item_code": "120410",
+   "label": "Other fresh vegetables",
+   "branch": "FOODHOME",
+   "hs6": "070890",
+   "naics": "111",
+   "dollars": 224.0,
+   "weight": 0.01004169,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.106395
+  },
+  {
+   "item_code": "180310",
+   "label": "Potato chips and other snacks",
+   "branch": "FOODHOME",
+   "hs6": "200410",
+   "naics": "3114",
+   "dollars": 214.0,
+   "weight": 0.0095934,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.006711
+  },
+  {
+   "item_code": "PROCFRVG",
+   "label": "Processed fruits and vegetables",
+   "branch": "FOODHOME",
+   "hs6": "200899",
+   "naics": "3114",
+   "dollars": 203.0,
+   "weight": 0.00910028,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001913
+  },
+  {
+   "item_code": "100210",
+   "label": "Cheese",
+   "branch": "FOODHOME",
+   "hs6": "040610",
+   "naics": "3115",
+   "dollars": 201.0,
+   "weight": 0.00901062,
+   "penetration": 0.036686,
+   "penetration_naics": "3115",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002965
+  },
+  {
+   "item_code": "180220",
+   "label": "Other frozen prepared foods",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 163.0,
+   "weight": 0.00730712,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "150110",
+   "label": "Candy and chewing gum",
+   "branch": "FOODHOME",
+   "hs6": "170490",
+   "naics": "3113",
+   "dollars": 162.0,
+   "weight": 0.00726229,
+   "penetration": 0.214521,
+   "penetration_naics": "3113",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002266
+  },
+  {
+   "item_code": "030110",
+   "label": "Ground beef",
+   "branch": "FOODHOME",
+   "hs6": "020230",
+   "naics": "3116",
+   "dollars": 153.0,
+   "weight": 0.00685883,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.000363
+  },
+  {
+   "item_code": "170210",
+   "label": "Other carbonated drinks",
+   "branch": "FOODHOME",
+   "hs6": "220210",
+   "naics": "3121",
+   "dollars": 152.0,
+   "weight": 0.006814,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004365
+  },
+  {
+   "item_code": "090110",
+   "label": "Fresh milk, all types",
+   "branch": "FOODHOME",
+   "hs6": "040110",
+   "naics": "3115",
+   "dollars": 141.0,
+   "weight": 0.00632089,
+   "penetration": 0.036686,
+   "penetration_naics": "3115",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.085973
+  },
+  {
+   "item_code": "070230",
+   "label": "Fresh fish and shellfish",
+   "branch": "FOODHOME",
+   "hs6": "030199",
+   "naics": "3117",
+   "dollars": 118.0,
+   "weight": 0.00528982,
+   "penetration": 0.241036,
+   "penetration_naics": "3117",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.021582
+  },
+  {
+   "item_code": "080110",
+   "label": "Eggs",
+   "branch": "FOODHOME",
+   "hs6": "040711",
+   "naics": "112",
+   "dollars": 105.0,
+   "weight": 0.00470704,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.007865
+  },
+  {
+   "item_code": "050319",
+   "label": "Lunchmeats",
+   "branch": "FOODHOME",
+   "hs6": "160100",
+   "naics": "3116",
+   "dollars": 104.0,
+   "weight": 0.00466221,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005705
+  },
+  {
+   "item_code": "010210",
+   "label": "Cereal, breakfast, and granola bars",
+   "branch": "FOODHOME",
+   "hs6": "190490",
+   "naics": "3112",
+   "dollars": 101.0,
+   "weight": 0.00452773,
+   "penetration": 0.146592,
+   "penetration_naics": "3112",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003254
+  },
+  {
+   "item_code": "040119",
+   "label": "Bacon, breakfast sausage, and related products",
+   "branch": "FOODHOME",
+   "hs6": "160100",
+   "naics": "3116",
+   "dollars": 101.0,
+   "weight": 0.00452773,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005705
+  },
+  {
+   "item_code": "180510",
+   "label": "Sauces and gravies",
+   "branch": "FOODHOME",
+   "hs6": "210390",
+   "naics": "3119",
+   "dollars": 98.0,
+   "weight": 0.00439324,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002189
+  },
+  {
+   "item_code": "170110",
+   "label": "Cola",
+   "branch": "FOODHOME",
+   "hs6": "220210",
+   "naics": "3121",
+   "dollars": 95.0,
+   "weight": 0.00425875,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004365
+  },
+  {
+   "item_code": "190904",
+   "label": "Food prepared by consumer unit on out of town trips",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 94.0,
+   "weight": 0.00421392,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "020510",
+   "label": "Cookies",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 89.0,
+   "weight": 0.00398978,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "020310",
+   "label": "Biscuits and rolls",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 88.0,
+   "weight": 0.00394495,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "100410",
+   "label": "Ice cream and related products",
+   "branch": "FOODHOME",
+   "hs6": "210500",
+   "naics": "3115",
+   "dollars": 87.0,
+   "weight": 0.00390012,
+   "penetration": 0.036686,
+   "penetration_naics": "3115",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003293
+  },
+  {
+   "item_code": "180410",
+   "label": "Salt, spices, and other seasonings",
+   "branch": "FOODHOME",
+   "hs6": "210390",
+   "naics": "3119",
+   "dollars": 75.0,
+   "weight": 0.00336217,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002189
+  },
+  {
+   "item_code": "180611",
+   "label": "Prepared salads",
+   "branch": "FOODHOME",
+   "hs6": "200490",
+   "naics": "3114",
+   "dollars": 75.0,
+   "weight": 0.00336217,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004192
+  },
+  {
+   "item_code": "140219",
+   "label": "Canned fruits and vegetables",
+   "branch": "FOODHOME",
+   "hs6": "200899",
+   "naics": "3114",
+   "dollars": 73.0,
+   "weight": 0.00327252,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001913
+  },
+  {
+   "item_code": "040410",
+   "label": "Other pork",
+   "branch": "FOODHOME",
+   "hs6": "020329",
+   "naics": "3116",
+   "dollars": 72.0,
+   "weight": 0.00322769,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.017595
+  },
+  {
+   "item_code": "180210",
+   "label": "Frozen meals",
+   "branch": "FOODHOME",
+   "hs6": "210420",
+   "naics": "3114",
+   "dollars": 67.0,
+   "weight": 0.00300354,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.021208
+  },
+  {
+   "item_code": "180320",
+   "label": "Nuts",
+   "branch": "FOODHOME",
+   "hs6": "080292",
+   "naics": "111",
+   "dollars": 67.0,
+   "weight": 0.00300354,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.045583
+  },
+  {
+   "item_code": "180110",
+   "label": "Canned and packaged soups",
+   "branch": "FOODHOME",
+   "hs6": "210410",
+   "naics": "3114",
+   "dollars": 65.0,
+   "weight": 0.00291388,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002835
+  },
+  {
+   "item_code": "020410",
+   "label": "Cakes and cupcakes",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 64.0,
+   "weight": 0.00286905,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "140349",
+   "label": "Dried fruits and vegetables",
+   "branch": "FOODHOME",
+   "hs6": "081290",
+   "naics": "111",
+   "dollars": 62.0,
+   "weight": 0.0027794,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.063793
+  },
+  {
+   "item_code": "010320",
+   "label": "Pasta, cornmeal, and other cereal products",
+   "branch": "FOODHOME",
+   "hs6": "190219",
+   "naics": "3118",
+   "dollars": 61.0,
+   "weight": 0.00273457,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002014
+  },
+  {
+   "item_code": "160211",
+   "label": "Fats and oils",
+   "branch": "FOODHOME",
+   "hs6": "151790",
+   "naics": "3112",
+   "dollars": 57.0,
+   "weight": 0.00255525,
+   "penetration": 0.146592,
+   "penetration_naics": "3112",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003891
+  },
+  {
+   "item_code": "030219",
+   "label": "Roasts",
+   "branch": "FOODHOME",
+   "hs6": "020321",
+   "naics": "3116",
+   "dollars": 56.0,
+   "weight": 0.00251042,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002717
+  },
+  {
+   "item_code": "060310",
+   "label": "Other poultry",
+   "branch": "FOODHOME",
+   "hs6": "010511",
+   "naics": "3116",
+   "dollars": 54.0,
+   "weight": 0.00242076,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.000176
+  },
+  {
+   "item_code": "020610",
+   "label": "Crackers",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 53.0,
+   "weight": 0.00237594,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "110110",
+   "label": "Apples",
+   "branch": "FOODHOME",
+   "hs6": "080810",
+   "naics": "111",
+   "dollars": 53.0,
+   "weight": 0.00237594,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001184
+  },
+  {
+   "item_code": "120110",
+   "label": "Potatoes",
+   "branch": "FOODHOME",
+   "hs6": "070190",
+   "naics": "111",
+   "dollars": 52.0,
+   "weight": 0.00233111,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 2.6e-05
+  },
+  {
+   "item_code": "170520",
+   "label": "Tea",
+   "branch": "FOODHOME",
+   "hs6": "090210",
+   "naics": "3119",
+   "dollars": 51.0,
+   "weight": 0.00228628,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001065
+  },
+  {
+   "item_code": "030810",
+   "label": "Other beef",
+   "branch": "FOODHOME",
+   "hs6": "020230",
+   "naics": "3116",
+   "dollars": 48.0,
+   "weight": 0.00215179,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.000363
+  },
+  {
+   "item_code": "120310",
+   "label": "Tomatoes",
+   "branch": "FOODHOME",
+   "hs6": "070200",
+   "naics": "111",
+   "dollars": 48.0,
+   "weight": 0.00215179,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001644
+  },
+  {
+   "item_code": "010310",
+   "label": "Rice",
+   "branch": "FOODHOME",
+   "hs6": "100630",
+   "naics": "3112",
+   "dollars": 47.0,
+   "weight": 0.00210696,
+   "penetration": 0.146592,
+   "penetration_naics": "3112",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.000552
+  },
+  {
+   "item_code": "020810",
+   "label": "Frozen and refrigerated bakery products",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 46.0,
+   "weight": 0.00206213,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "180520",
+   "label": "Baking needs and miscellaneous products",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 44.0,
+   "weight": 0.00197248,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "110210",
+   "label": "Bananas",
+   "branch": "FOODHOME",
+   "hs6": "081090",
+   "naics": "111",
+   "dollars": 43.0,
+   "weight": 0.00192765,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.000695
+  },
+  {
+   "item_code": "150310",
+   "label": "Jams, preserves, and other sweets",
+   "branch": "FOODHOME",
+   "hs6": "200799",
+   "naics": "3114",
+   "dollars": 43.0,
+   "weight": 0.00192765,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003363
+  },
+  {
+   "item_code": "160212",
+   "label": "Salad dressings",
+   "branch": "FOODHOME",
+   "hs6": "210330",
+   "naics": "3119",
+   "dollars": 41.0,
+   "weight": 0.00183799,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005448
+  },
+  {
+   "item_code": "180620",
+   "label": "Baby food",
+   "branch": "FOODHOME",
+   "hs6": "210420",
+   "naics": "3114",
+   "dollars": 40.0,
+   "weight": 0.00179316,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.021208
+  },
+  {
+   "item_code": "020710",
+   "label": "Sweetrolls, coffee cakes, and doughnuts",
+   "branch": "FOODHOME",
+   "hs6": "190540",
+   "naics": "3118",
+   "dollars": 38.0,
+   "weight": 0.0017035,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00227
+  },
+  {
+   "item_code": "040210",
+   "label": "Pork chops",
+   "branch": "FOODHOME",
+   "hs6": "020312",
+   "naics": "3116",
+   "dollars": 35.0,
+   "weight": 0.00156901,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 3.6e-05
+  },
+  {
+   "item_code": "120210",
+   "label": "Lettuce",
+   "branch": "FOODHOME",
+   "hs6": "070519",
+   "naics": "111",
+   "dollars": 31.0,
+   "weight": 0.0013897,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.000606
+  },
+  {
+   "item_code": "160320",
+   "label": "Peanut butter",
+   "branch": "FOODHOME",
+   "hs6": "200811",
+   "naics": "3114",
+   "dollars": 27.0,
+   "weight": 0.00121038,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.0027
+  },
+  {
+   "item_code": "050110",
+   "label": "Frankfurters",
+   "branch": "FOODHOME",
+   "hs6": "160100",
+   "naics": "3116",
+   "dollars": 25.0,
+   "weight": 0.00112072,
+   "penetration": 0.063899,
+   "penetration_naics": "3116",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005705
+  },
+  {
+   "item_code": "180420",
+   "label": "Olives, pickles, and relishes",
+   "branch": "FOODHOME",
+   "hs6": "200190",
+   "naics": "3114",
+   "dollars": 22.0,
+   "weight": 0.00098624,
+   "penetration": 0.162971,
+   "penetration_naics": "3114",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00343
+  },
+  {
+   "item_code": "020820",
+   "label": "Pies, tarts, and turnovers",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 21.0,
+   "weight": 0.00094141,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "170531",
+   "label": "Other noncarbonated beverages and ice",
+   "branch": "FOODHOME",
+   "hs6": "220210",
+   "naics": "3121",
+   "dollars": 21.0,
+   "weight": 0.00094141,
+   "penetration": 0.208386,
+   "penetration_naics": "3121",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004365
+  },
+  {
+   "item_code": "180612",
+   "label": "Prepared desserts",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 17.0,
+   "weight": 0.00076209,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "020620",
+   "label": "Bread and cracker products",
+   "branch": "FOODHOME",
+   "hs6": "190590",
+   "naics": "3118",
+   "dollars": 8.0,
+   "weight": 0.00035863,
+   "penetration": 0.10871,
+   "penetration_naics": "3118",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002141
+  },
+  {
+   "item_code": "130119",
+   "label": "Frozen noncarbonated juices and drinks",
+   "branch": "FOODHOME",
+   "hs6": "210120",
+   "naics": null,
+   "dollars": 3.0,
+   "weight": 0.00013449,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.002052
+  },
+  {
+   "item_code": "400310",
+   "label": "Women's footwear",
+   "branch": "FOOTWEAR",
+   "hs6": "640399",
+   "naics": "3162",
+   "dollars": 210.0,
+   "weight": 0.00941409,
+   "penetration": 0.977238,
+   "penetration_naics": "3162",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005879
+  },
+  {
+   "item_code": "400110",
+   "label": "Men's footwear",
+   "branch": "FOOTWEAR",
+   "hs6": "640391",
+   "naics": "3162",
+   "dollars": 154.0,
+   "weight": 0.00690366,
+   "penetration": 0.977238,
+   "penetration_naics": "3162",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.006885
+  },
+  {
+   "item_code": "400210",
+   "label": "Boys' footwear",
+   "branch": "FOOTWEAR",
+   "hs6": "640419",
+   "naics": "3162",
+   "dollars": 55.0,
+   "weight": 0.00246559,
+   "penetration": 0.977238,
+   "penetration_naics": "3162",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003822
+  },
+  {
+   "item_code": "400220",
+   "label": "Girls' footwear",
+   "branch": "FOOTWEAR",
+   "hs6": "640419",
+   "naics": "3162",
+   "dollars": 42.0,
+   "weight": 0.00188282,
+   "penetration": 0.977238,
+   "penetration_naics": "3162",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003822
+  },
+  {
+   "item_code": "GASFUEL",
+   "label": "Gasoline and other fuels",
+   "branch": "GASFUEL",
+   "hs6": "271012",
+   "naics": "32411",
+   "dollars": 2645.0,
+   "weight": 0.11857265,
+   "penetration": 0.108115,
+   "penetration_naics": "32411",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001184
+  },
+  {
+   "item_code": "320233",
+   "label": "Clocks and other household decorative items",
+   "branch": "HHFURNSH",
+   "hs6": "910529",
+   "naics": "3345",
+   "dollars": 214.0,
+   "weight": 0.0095934,
+   "penetration": 0.367583,
+   "penetration_naics": "3345",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007899
+  },
+  {
+   "item_code": "290210",
+   "label": "Sofas",
+   "branch": "HHFURNSH",
+   "hs6": "940161",
+   "naics": "3371",
+   "dollars": 195.0,
+   "weight": 0.00874165,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.009853
+  },
+  {
+   "item_code": "690111",
+   "label": "Computers and computer hardware for nonbusiness use",
+   "branch": "HHFURNSH",
+   "hs6": "847130",
+   "naics": "3341",
+   "dollars": 178.0,
+   "weight": 0.00797956,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002159
+  },
+  {
+   "item_code": "290120",
+   "label": "Other bedroom furniture",
+   "branch": "HHFURNSH",
+   "hs6": "940330",
+   "naics": "3371",
+   "dollars": 119.0,
+   "weight": 0.00533465,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003733
+  },
+  {
+   "item_code": "290110",
+   "label": "Mattresses and springs",
+   "branch": "HHFURNSH",
+   "hs6": "940421",
+   "naics": "3371",
+   "dollars": 114.0,
+   "weight": 0.0051105,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.010818
+  },
+  {
+   "item_code": "320232",
+   "label": "Telephones and accessories",
+   "branch": "HHFURNSH",
+   "hs6": "851713",
+   "naics": "3342",
+   "dollars": 113.0,
+   "weight": 0.00506567,
+   "penetration": 1.0,
+   "penetration_naics": "3342",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.053978
+  },
+  {
+   "item_code": "300112",
+   "label": "Refrigerators and freezers (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "841810",
+   "naics": "3352",
+   "dollars": 105.0,
+   "weight": 0.00470704,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016909
+  },
+  {
+   "item_code": "300217",
+   "label": "Clothes washers or dryers (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "845011",
+   "naics": "3352",
+   "dollars": 86.0,
+   "weight": 0.00385529,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008555
+  },
+  {
+   "item_code": "320903",
+   "label": "Indoor plants and fresh flowers",
+   "branch": "HHFURNSH",
+   "hs6": "060290",
+   "naics": "111",
+   "dollars": 83.0,
+   "weight": 0.00372081,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001507
+  },
+  {
+   "item_code": "320905",
+   "label": "Miscellaneous household equipment and parts",
+   "branch": "HHFURNSH",
+   "hs6": "847960",
+   "naics": "3339",
+   "dollars": 71.0,
+   "weight": 0.00318286,
+   "penetration": 0.445992,
+   "penetration_naics": "3339",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008518
+  },
+  {
+   "item_code": "280120",
+   "label": "Bedroom linens",
+   "branch": "HHFURNSH",
+   "hs6": "630221",
+   "naics": "3141",
+   "dollars": 60.0,
+   "weight": 0.00268974,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005404
+  },
+  {
+   "item_code": "300312",
+   "label": "Cooking stoves and ovens (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "851660",
+   "naics": "3352",
+   "dollars": 60.0,
+   "weight": 0.00268974,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.012923
+  },
+  {
+   "item_code": "290310",
+   "label": "Living room chairs",
+   "branch": "HHFURNSH",
+   "hs6": "940161",
+   "naics": "3371",
+   "dollars": 59.0,
+   "weight": 0.00264491,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.009853
+  },
+  {
+   "item_code": "320410",
+   "label": "Lawn and garden equipment",
+   "branch": "HHFURNSH",
+   "hs6": "843319",
+   "naics": "3331",
+   "dollars": 53.0,
+   "weight": 0.00237594,
+   "penetration": 0.3792,
+   "penetration_naics": "3331",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004328
+  },
+  {
+   "item_code": "290430",
+   "label": "Outdoor furniture",
+   "branch": "HHFURNSH",
+   "hs6": "940360",
+   "naics": "3371",
+   "dollars": 47.0,
+   "weight": 0.00210696,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007243
+  },
+  {
+   "item_code": "290440",
+   "label": "Wall units, cabinets, and other furniture",
+   "branch": "HHFURNSH",
+   "hs6": "940350",
+   "naics": "3371",
+   "dollars": 46.0,
+   "weight": 0.00206213,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.01268
+  },
+  {
+   "item_code": "320521",
+   "label": "Small electric kitchen appliances",
+   "branch": "HHFURNSH",
+   "hs6": "850940",
+   "naics": "3352",
+   "dollars": 44.0,
+   "weight": 0.00197248,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003503
+  },
+  {
+   "item_code": "290410",
+   "label": "Kitchen and dining room furniture",
+   "branch": "HHFURNSH",
+   "hs6": "940340",
+   "naics": "3371",
+   "dollars": 39.0,
+   "weight": 0.00174833,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.01229
+  },
+  {
+   "item_code": "320221",
+   "label": "Lamps, lighting fixtures, and ceiling fans",
+   "branch": "HHFURNSH",
+   "hs6": "940541",
+   "naics": "3351",
+   "dollars": 39.0,
+   "weight": 0.00174833,
+   "penetration": 0.502597,
+   "penetration_naics": "3351",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.006023
+  },
+  {
+   "item_code": "320420",
+   "label": "Power tools",
+   "branch": "HHFURNSH",
+   "hs6": "846719",
+   "naics": "3332",
+   "dollars": 35.0,
+   "weight": 0.00156901,
+   "penetration": 0.700356,
+   "penetration_naics": "3332",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011789
+  },
+  {
+   "item_code": "230118",
+   "label": "Dishwashers (built-in), garbage disposals, and range hoods (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "842211",
+   "naics": "3352",
+   "dollars": 33.0,
+   "weight": 0.00147936,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.018623
+  },
+  {
+   "item_code": "320370",
+   "label": "Nonelectric cookware",
+   "branch": "HHFURNSH",
+   "hs6": "732393",
+   "naics": "3329",
+   "dollars": 32.0,
+   "weight": 0.00143453,
+   "penetration": 0.412135,
+   "penetration_naics": "3329",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002128
+  },
+  {
+   "item_code": "430130",
+   "label": "Luggage",
+   "branch": "HHFURNSH",
+   "hs6": "420212",
+   "naics": "3169",
+   "dollars": 31.0,
+   "weight": 0.0013897,
+   "penetration": 0.98833,
+   "penetration_naics": "3169",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003274
+  },
+  {
+   "item_code": "320111",
+   "label": "Floor coverings, nonpermanent",
+   "branch": "HHFURNSH",
+   "hs6": "570500",
+   "naics": "3141",
+   "dollars": 30.0,
+   "weight": 0.00134487,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001865
+  },
+  {
+   "item_code": "320430",
+   "label": "Other hardware",
+   "branch": "HHFURNSH",
+   "hs6": "820559",
+   "naics": "3322",
+   "dollars": 30.0,
+   "weight": 0.00134487,
+   "penetration": 0.558959,
+   "penetration_naics": "3322",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003173
+  },
+  {
+   "item_code": "320345",
+   "label": "Dinnerware, glassware, and serving pieces",
+   "branch": "HHFURNSH",
+   "hs6": "691110",
+   "naics": "3272",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": 0.255795,
+   "penetration_naics": "3272",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001741
+  },
+  {
+   "item_code": "320380",
+   "label": "Tableware and nonelectric kitchenware",
+   "branch": "HHFURNSH",
+   "hs6": "392410",
+   "naics": "3261",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": 0.173063,
+   "penetration_naics": "3261",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003725
+  },
+  {
+   "item_code": "320130",
+   "label": "Infants' equipment",
+   "branch": "HHFURNSH",
+   "hs6": "871500",
+   "naics": "3399",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001213
+  },
+  {
+   "item_code": "690120",
+   "label": "Computer accessories",
+   "branch": "HHFURNSH",
+   "hs6": "847330",
+   "naics": "3341",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.020281
+  },
+  {
+   "item_code": "320511",
+   "label": "Electric floor cleaning equipment",
+   "branch": "HHFURNSH",
+   "hs6": "850980",
+   "naics": "3352",
+   "dollars": 27.0,
+   "weight": 0.00121038,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005349
+  },
+  {
+   "item_code": "280110",
+   "label": "Bathroom linens",
+   "branch": "HHFURNSH",
+   "hs6": "630260",
+   "naics": "3141",
+   "dollars": 25.0,
+   "weight": 0.00112072,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004675
+  },
+  {
+   "item_code": "320120",
+   "label": "Window coverings",
+   "branch": "HHFURNSH",
+   "hs6": "630419",
+   "naics": "3141",
+   "dollars": 25.0,
+   "weight": 0.00112072,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002889
+  },
+  {
+   "item_code": "320904",
+   "label": "Closet and storage items",
+   "branch": "HHFURNSH",
+   "hs6": "392310",
+   "naics": "3261",
+   "dollars": 25.0,
+   "weight": 0.00112072,
+   "penetration": 0.173063,
+   "penetration_naics": "3261",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007398
+  },
+  {
+   "item_code": "320150",
+   "label": "Outdoor equipment",
+   "branch": "HHFURNSH",
+   "hs6": "940360",
+   "naics": "3371",
+   "dollars": 23.0,
+   "weight": 0.00103107,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007243
+  },
+  {
+   "item_code": "320140",
+   "label": "Laundry and cleaning equipment",
+   "branch": "HHFURNSH",
+   "hs6": "845011",
+   "naics": "3352",
+   "dollars": 22.0,
+   "weight": 0.00098624,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008555
+  },
+  {
+   "item_code": "320902",
+   "label": "Hand tools",
+   "branch": "HHFURNSH",
+   "hs6": "820559",
+   "naics": "3322",
+   "dollars": 19.0,
+   "weight": 0.00085175,
+   "penetration": 0.558959,
+   "penetration_naics": "3322",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003173
+  },
+  {
+   "item_code": "290320",
+   "label": "Living room tables",
+   "branch": "HHFURNSH",
+   "hs6": "940360",
+   "naics": "3371",
+   "dollars": 18.0,
+   "weight": 0.00080692,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007243
+  },
+  {
+   "item_code": "300322",
+   "label": "Microwave ovens (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "851650",
+   "naics": "3352",
+   "dollars": 17.0,
+   "weight": 0.00076209,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011426
+  },
+  {
+   "item_code": "320901",
+   "label": "Office furniture for home use",
+   "branch": "HHFURNSH",
+   "hs6": "940330",
+   "naics": "3371",
+   "dollars": 15.0,
+   "weight": 0.00067243,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003733
+  },
+  {
+   "item_code": "300216",
+   "label": "Clothes washers or dryers (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "845011",
+   "naics": "3352",
+   "dollars": 13.0,
+   "weight": 0.00058278,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008555
+  },
+  {
+   "item_code": "300111",
+   "label": "Refrigerators and freezers (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "841810",
+   "naics": "3352",
+   "dollars": 12.0,
+   "weight": 0.00053795,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016909
+  },
+  {
+   "item_code": "320522",
+   "label": "Portable heating and cooling equipment",
+   "branch": "HHFURNSH",
+   "hs6": "841581",
+   "naics": "3334",
+   "dollars": 12.0,
+   "weight": 0.00053795,
+   "penetration": 0.32243,
+   "penetration_naics": "3334",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011057
+  },
+  {
+   "item_code": "690245",
+   "label": "Other household appliances (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "850980",
+   "naics": "3352",
+   "dollars": 12.0,
+   "weight": 0.00053795,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005349
+  },
+  {
+   "item_code": "290420",
+   "label": "Infants' furniture",
+   "branch": "HHFURNSH",
+   "hs6": "940350",
+   "naics": "3371",
+   "dollars": 11.0,
+   "weight": 0.00049312,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.01268
+  },
+  {
+   "item_code": "280210",
+   "label": "Curtains and draperies",
+   "branch": "HHFURNSH",
+   "hs6": "630312",
+   "naics": "3141",
+   "dollars": 10.0,
+   "weight": 0.00044829,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004491
+  },
+  {
+   "item_code": "300900",
+   "label": "Miscellaneous household appliances",
+   "branch": "HHFURNSH",
+   "hs6": "850980",
+   "naics": "3352",
+   "dollars": 10.0,
+   "weight": 0.00044829,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005349
+  },
+  {
+   "item_code": "320330",
+   "label": "Flatware",
+   "branch": "HHFURNSH",
+   "hs6": "821520",
+   "naics": "3322",
+   "dollars": 10.0,
+   "weight": 0.00044829,
+   "penetration": 0.558959,
+   "penetration_naics": "3322",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003666
+  },
+  {
+   "item_code": "280220",
+   "label": "Slipcovers and decorative pillows",
+   "branch": "HHFURNSH",
+   "hs6": "940490",
+   "naics": "3371",
+   "dollars": 6.0,
+   "weight": 0.00026897,
+   "penetration": 0.424935,
+   "penetration_naics": "3371",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003458
+  },
+  {
+   "item_code": "280140",
+   "label": "Kitchen, dining room, and other linens",
+   "branch": "HHFURNSH",
+   "hs6": "630260",
+   "naics": "3141",
+   "dollars": 6.0,
+   "weight": 0.00026897,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004675
+  },
+  {
+   "item_code": "300412",
+   "label": "Window air conditioners (owned home)",
+   "branch": "HHFURNSH",
+   "hs6": "841510",
+   "naics": "3334",
+   "dollars": 5.0,
+   "weight": 0.00022414,
+   "penetration": 0.32243,
+   "penetration_naics": "3334",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007018
+  },
+  {
+   "item_code": "320512",
+   "label": "Sewing machines",
+   "branch": "HHFURNSH",
+   "hs6": "845210",
+   "naics": null,
+   "dollars": 5.0,
+   "weight": 0.00022414,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.030404
+  },
+  {
+   "item_code": "300321",
+   "label": "Microwave ovens (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "851650",
+   "naics": "3352",
+   "dollars": 4.0,
+   "weight": 0.00017932,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011426
+  },
+  {
+   "item_code": "690117",
+   "label": "Portable memory",
+   "branch": "HHFURNSH",
+   "hs6": "847170",
+   "naics": "3341",
+   "dollars": 4.0,
+   "weight": 0.00017932,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.012072
+  },
+  {
+   "item_code": "300311",
+   "label": "Cooking stoves and ovens (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "851660",
+   "naics": "3352",
+   "dollars": 3.0,
+   "weight": 0.00013449,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.012923
+  },
+  {
+   "item_code": "300411",
+   "label": "Window air conditioners (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "841510",
+   "naics": "3334",
+   "dollars": 3.0,
+   "weight": 0.00013449,
+   "penetration": 0.32243,
+   "penetration_naics": "3334",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007018
+  },
+  {
+   "item_code": "690230",
+   "label": "Business equipment for home use",
+   "branch": "HHFURNSH",
+   "hs6": "847130",
+   "naics": "3341",
+   "dollars": 3.0,
+   "weight": 0.00013449,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002159
+  },
+  {
+   "item_code": "690244",
+   "label": "Other household appliances (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "850980",
+   "naics": "3352",
+   "dollars": 3.0,
+   "weight": 0.00013449,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.005349
+  },
+  {
+   "item_code": "230117",
+   "label": "Dishwashers (built-in), garbage disposals, and range hoods (renter)",
+   "branch": "HHFURNSH",
+   "hs6": "842211",
+   "naics": "3352",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.018623
+  },
+  {
+   "item_code": "330510",
+   "label": "Miscellaneous household products",
+   "branch": "HKPGSUPP",
+   "hs6": "340590",
+   "naics": "3256",
+   "dollars": 277.0,
+   "weight": 0.01241763,
+   "penetration": 0.229698,
+   "penetration_naics": "3256",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003971
+  },
+  {
+   "item_code": "330119",
+   "label": "Laundry and cleaning products",
+   "branch": "HKPGSUPP",
+   "hs6": "340250",
+   "naics": "3256",
+   "dollars": 209.0,
+   "weight": 0.00936926,
+   "penetration": 0.229698,
+   "penetration_naics": "3256",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007619
+  },
+  {
+   "item_code": "330310",
+   "label": "Cleansing and toilet tissue, paper towels, and napkins",
+   "branch": "HKPGSUPP",
+   "hs6": "481810",
+   "naics": "3222",
+   "dollars": 131.0,
+   "weight": 0.0058726,
+   "penetration": 0.091447,
+   "penetration_naics": "3222",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003535
+  },
+  {
+   "item_code": "330610",
+   "label": "Lawn and garden supplies",
+   "branch": "HKPGSUPP",
+   "hs6": "310100",
+   "naics": "3253",
+   "dollars": 129.0,
+   "weight": 0.00578294,
+   "penetration": 0.248552,
+   "penetration_naics": "3253",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.01015
+  },
+  {
+   "item_code": "330410",
+   "label": "Stationery, stationery supplies, and gift wrap",
+   "branch": "HKPGSUPP",
+   "hs6": "482020",
+   "naics": "3222",
+   "dollars": 86.0,
+   "weight": 0.00385529,
+   "penetration": 0.091447,
+   "penetration_naics": "3222",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.006821
+  },
+  {
+   "item_code": "410130",
+   "label": "Infant underwear",
+   "branch": "INFANT",
+   "hs6": "611120",
+   "naics": "3152",
+   "dollars": 51.0,
+   "weight": 0.00228628,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.034734
+  },
+  {
+   "item_code": "410119",
+   "label": "Infant's and toddler's outerwear, dresses, nightwear, and accessories",
+   "branch": "INFANT",
+   "hs6": "611190",
+   "naics": "3152",
+   "dollars": 27.0,
+   "weight": 0.00121038,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.009155
+  },
+  {
+   "item_code": "550110",
+   "label": "Eyeglasses and contact lenses",
+   "branch": "MEDSUPPL",
+   "hs6": "900490",
+   "naics": "3391",
+   "dollars": 110.0,
+   "weight": 0.00493119,
+   "penetration": 0.485081,
+   "penetration_naics": "3391",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.014037
+  },
+  {
+   "item_code": "550350",
+   "label": "Purchase/rental of supportive and convalescent medical equipment",
+   "branch": "MEDSUPPL",
+   "hs6": "940290",
+   "naics": "3391",
+   "dollars": 48.0,
+   "weight": 0.00215179,
+   "penetration": 0.485081,
+   "penetration_naics": "3391",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003541
+  },
+  {
+   "item_code": "550310",
+   "label": "Topicals and dressings",
+   "branch": "MEDSUPPL",
+   "hs6": "300510",
+   "naics": "3254",
+   "dollars": 40.0,
+   "weight": 0.00179316,
+   "penetration": 0.594139,
+   "penetration_naics": "3254",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001626
+  },
+  {
+   "item_code": "550340",
+   "label": "Hearing aids",
+   "branch": "MEDSUPPL",
+   "hs6": "902140",
+   "naics": "3391",
+   "dollars": 34.0,
+   "weight": 0.00152419,
+   "penetration": 0.485081,
+   "penetration_naics": "3391",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.086381
+  },
+  {
+   "item_code": "360420",
+   "label": "Men's shirts, sweaters, and vests",
+   "branch": "MENBOYS",
+   "hs6": "610510",
+   "naics": "3152",
+   "dollars": 100.0,
+   "weight": 0.0044829,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.0484
+  },
+  {
+   "item_code": "360513",
+   "label": "Men's pants and shorts",
+   "branch": "MENBOYS",
+   "hs6": "620342",
+   "naics": "3152",
+   "dollars": 90.0,
+   "weight": 0.00403461,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.102775
+  },
+  {
+   "item_code": "360330",
+   "label": "Men's accessories",
+   "branch": "MENBOYS",
+   "hs6": "621710",
+   "naics": "3152",
+   "dollars": 49.0,
+   "weight": 0.00219662,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002609
+  },
+  {
+   "item_code": "360210",
+   "label": "Men's coats and jackets",
+   "branch": "MENBOYS",
+   "hs6": "620332",
+   "naics": "3152",
+   "dollars": 46.0,
+   "weight": 0.00206213,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.028013
+  },
+  {
+   "item_code": "360110",
+   "label": "Men's suits",
+   "branch": "MENBOYS",
+   "hs6": "620311",
+   "naics": "3152",
+   "dollars": 33.0,
+   "weight": 0.00147936,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004573
+  },
+  {
+   "item_code": "370125",
+   "label": "Boys' shirts and sweaters",
+   "branch": "MENBOYS",
+   "hs6": "610910",
+   "naics": "3152",
+   "dollars": 21.0,
+   "weight": 0.00094141,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.155777
+  },
+  {
+   "item_code": "370110",
+   "label": "Boys' coats and jackets",
+   "branch": "MENBOYS",
+   "hs6": "620120",
+   "naics": "3152",
+   "dollars": 11.0,
+   "weight": 0.00049312,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001996
+  },
+  {
+   "item_code": "370220",
+   "label": "Boys' accessories",
+   "branch": "MENBOYS",
+   "hs6": "621710",
+   "naics": "3152",
+   "dollars": 8.0,
+   "weight": 0.00035863,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002609
+  },
+  {
+   "item_code": "370902",
+   "label": "Boys' costumes",
+   "branch": "MENBOYS",
+   "hs6": "950590",
+   "naics": null,
+   "dollars": 4.0,
+   "weight": 0.00017932,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001313
+  },
+  {
+   "item_code": "360120",
+   "label": "Men's sportcoats and tailored jackets",
+   "branch": "MENBOYS",
+   "hs6": "620312",
+   "naics": "3152",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.01884
+  },
+  {
+   "item_code": "360901",
+   "label": "Men's uniforms",
+   "branch": "MENBOYS",
+   "hs6": "621133",
+   "naics": "3152",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.015561
+  },
+  {
+   "item_code": "360902",
+   "label": "Men's costumes",
+   "branch": "MENBOYS",
+   "hs6": "611430",
+   "naics": "3152",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007107
+  },
+  {
+   "item_code": "370903",
+   "label": "Boys' uniforms",
+   "branch": "MENBOYS",
+   "hs6": "621133",
+   "naics": "3152",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.015561
+  },
+  {
+   "item_code": "430120",
+   "label": "Jewelry",
+   "branch": "OTHAPPRL",
+   "hs6": "711319",
+   "naics": "3399",
+   "dollars": 90.0,
+   "weight": 0.00403461,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.019265
+  },
+  {
+   "item_code": "420115",
+   "label": "Material and supplies for sewing, needlework, and quilting (includes household items)",
+   "branch": "OTHAPPRL",
+   "hs6": "540710",
+   "naics": "3132",
+   "dollars": 30.0,
+   "weight": 0.00134487,
+   "penetration": 0.450083,
+   "penetration_naics": "3132",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002375
+  },
+  {
+   "item_code": "430110",
+   "label": "Watches",
+   "branch": "OTHAPPRL",
+   "hs6": "910211",
+   "naics": "3345",
+   "dollars": 26.0,
+   "weight": 0.00116555,
+   "penetration": 0.367583,
+   "penetration_naics": "3345",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.068114
+  },
+  {
+   "item_code": "440900",
+   "label": "Clothing storage",
+   "branch": "OTHAPPRL",
+   "hs6": "630790",
+   "naics": "3141",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.571668,
+   "penetration_naics": "3141",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001971
+  },
+  {
+   "item_code": "640310",
+   "label": "Cosmetics, perfume, and bath preparations",
+   "branch": "PERSPROD",
+   "hs6": "330300",
+   "naics": "3256",
+   "dollars": 257.0,
+   "weight": 0.01152105,
+   "penetration": 0.229698,
+   "penetration_naics": "3256",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.031792
+  },
+  {
+   "item_code": "640119",
+   "label": "Products for the hair",
+   "branch": "PERSPROD",
+   "hs6": "330510",
+   "naics": "3256",
+   "dollars": 101.0,
+   "weight": 0.00452773,
+   "penetration": 0.229698,
+   "penetration_naics": "3256",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00618
+  },
+  {
+   "item_code": "640219",
+   "label": "Nonelectric dental and shaving products",
+   "branch": "PERSPROD",
+   "hs6": "821210",
+   "naics": "3322",
+   "dollars": 61.0,
+   "weight": 0.00273457,
+   "penetration": 0.558959,
+   "penetration_naics": "3322",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.021657
+  },
+  {
+   "item_code": "640410",
+   "label": "Deodorants, feminine hygiene, and miscellaneous personal care",
+   "branch": "PERSPROD",
+   "hs6": "330720",
+   "naics": "3256",
+   "dollars": 58.0,
+   "weight": 0.00260008,
+   "penetration": 0.229698,
+   "penetration_naics": "3256",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.010817
+  },
+  {
+   "item_code": "640420",
+   "label": "Electric personal care appliances",
+   "branch": "PERSPROD",
+   "hs6": "851631",
+   "naics": "3352",
+   "dollars": 14.0,
+   "weight": 0.00062761,
+   "penetration": 0.639434,
+   "penetration_naics": "3352",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.015929
+  },
+  {
+   "item_code": "640130",
+   "label": "Wigs and hairpieces",
+   "branch": "PERSPROD",
+   "hs6": "670411",
+   "naics": "3399",
+   "dollars": 7.0,
+   "weight": 0.0003138,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.030467
+  },
+  {
+   "item_code": "610310",
+   "label": "Pet food",
+   "branch": "PETSPLAY",
+   "hs6": "230910",
+   "naics": "3111",
+   "dollars": 296.0,
+   "weight": 0.01326938,
+   "penetration": 0.033634,
+   "penetration_naics": "3111",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002361
+  },
+  {
+   "item_code": "610320",
+   "label": "Pet purchase, supplies, and medicine",
+   "branch": "PETSPLAY",
+   "hs6": "420100",
+   "naics": "3169",
+   "dollars": 176.0,
+   "weight": 0.0078899,
+   "penetration": 0.98833,
+   "penetration_naics": "3169",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003314
+  },
+  {
+   "item_code": "610110",
+   "label": "Toys, games, arts and crafts, and tricycles",
+   "branch": "PETSPLAY",
+   "hs6": "950300",
+   "naics": "3399",
+   "dollars": 172.0,
+   "weight": 0.00771058,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002272
+  },
+  {
+   "item_code": "610120",
+   "label": "Playground equipment",
+   "branch": "PETSPLAY",
+   "hs6": "950691",
+   "naics": "3399",
+   "dollars": 11.0,
+   "weight": 0.00049312,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002919
+  },
+  {
+   "item_code": "610140",
+   "label": "Stamp and coin collecting",
+   "branch": "PETSPLAY",
+   "hs6": "970400",
+   "naics": "3399",
+   "dollars": 5.0,
+   "weight": 0.00022414,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007555
+  },
+  {
+   "item_code": "590210",
+   "label": "Magazines",
+   "branch": "READING",
+   "hs6": "490290",
+   "naics": "5111",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.005047
+  },
+  {
+   "item_code": "690118",
+   "label": "Digital book readers",
+   "branch": "READING",
+   "hs6": "847130",
+   "naics": "3341",
+   "dollars": 27.0,
+   "weight": 0.00121038,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002159
+  },
+  {
+   "item_code": "590110",
+   "label": "Newspapers",
+   "branch": "READING",
+   "hs6": "490210",
+   "naics": "5111",
+   "dollars": 24.0,
+   "weight": 0.0010759,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.021881
+  },
+  {
+   "item_code": "590220",
+   "label": "Books through book clubs",
+   "branch": "READING",
+   "hs6": "490199",
+   "naics": "5111",
+   "dollars": 2.0,
+   "weight": 8.966e-05,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001701
+  },
+  {
+   "item_code": "630110",
+   "label": "Cigarettes",
+   "branch": "TOBACCO",
+   "hs6": "240220",
+   "naics": "3122",
+   "dollars": 243.0,
+   "weight": 0.01089344,
+   "penetration": 0.030774,
+   "penetration_naics": "3122",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.109821
+  },
+  {
+   "item_code": "630210",
+   "label": "Other tobacco products",
+   "branch": "TOBACCO",
+   "hs6": "240399",
+   "naics": "3122",
+   "dollars": 94.0,
+   "weight": 0.00421392,
+   "penetration": 0.030774,
+   "penetration_naics": "3122",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016187
+  },
+  {
+   "item_code": "630900",
+   "label": "Marijuana",
+   "branch": "TOBACCO",
+   "hs6": "121190",
+   "naics": "111",
+   "dollars": 11.0,
+   "weight": 0.00049312,
+   "penetration": null,
+   "penetration_naics": null,
+   "penetration_grade": null,
+   "unresolved": 0.001086
+  },
+  {
+   "item_code": "630220",
+   "label": "Smoking accessories",
+   "branch": "TOBACCO",
+   "hs6": "961380",
+   "naics": "3399",
+   "dollars": 4.0,
+   "weight": 0.00017932,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.001833
+  },
+  {
+   "item_code": "310140",
+   "label": "Televisions",
+   "branch": "TVAUDIO",
+   "hs6": "852872",
+   "naics": "3343",
+   "dollars": 88.0,
+   "weight": 0.00394495,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016652
+  },
+  {
+   "item_code": "610130",
+   "label": "Musical instruments and accessories",
+   "branch": "TVAUDIO",
+   "hs6": "920790",
+   "naics": "3399",
+   "dollars": 33.0,
+   "weight": 0.00147936,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.012638
+  },
+  {
+   "item_code": "310332",
+   "label": "Sound equipment accessories",
+   "branch": "TVAUDIO",
+   "hs6": "851830",
+   "naics": "3343",
+   "dollars": 31.0,
+   "weight": 0.0013897,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016806
+  },
+  {
+   "item_code": "310232",
+   "label": "Video game hardware and accessories",
+   "branch": "TVAUDIO",
+   "hs6": "847150",
+   "naics": "3341",
+   "dollars": 28.0,
+   "weight": 0.00125521,
+   "penetration": 1.0,
+   "penetration_naics": "3341",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.015204
+  },
+  {
+   "item_code": "310335",
+   "label": "Miscellaneous video equipment",
+   "branch": "TVAUDIO",
+   "hs6": "852872",
+   "naics": "3343",
+   "dollars": 20.0,
+   "weight": 0.00089658,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016652
+  },
+  {
+   "item_code": "310231",
+   "label": "Video game software",
+   "branch": "TVAUDIO",
+   "hs6": "950450",
+   "naics": "3399",
+   "dollars": 16.0,
+   "weight": 0.00071726,
+   "penetration": 0.862538,
+   "penetration_naics": "3399",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00154
+  },
+  {
+   "item_code": "310316",
+   "label": "Stereos, radios, speakers, and sound components including those in vehicles",
+   "branch": "TVAUDIO",
+   "hs6": "851822",
+   "naics": "3343",
+   "dollars": 14.0,
+   "weight": 0.00062761,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.008172
+  },
+  {
+   "item_code": "310331",
+   "label": "Miscellaneous sound equipment",
+   "branch": "TVAUDIO",
+   "hs6": "851830",
+   "naics": "3343",
+   "dollars": 7.0,
+   "weight": 0.0003138,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.016806
+  },
+  {
+   "item_code": "310340",
+   "label": "CDs, records, and audio tapes",
+   "branch": "TVAUDIO",
+   "hs6": "852349",
+   "naics": "3346",
+   "dollars": 5.0,
+   "weight": 0.00022414,
+   "penetration": 1.0,
+   "penetration_naics": "3346",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011716
+  },
+  {
+   "item_code": "310210",
+   "label": "VCR's and video disc players",
+   "branch": "TVAUDIO",
+   "hs6": "852190",
+   "naics": "3343",
+   "dollars": 2.0,
+   "weight": 8.966e-05,
+   "penetration": 1.0,
+   "penetration_naics": "3343",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007307
+  },
+  {
+   "item_code": "310220",
+   "label": "Video cassettes, tapes, and discs",
+   "branch": "TVAUDIO",
+   "hs6": "852349",
+   "naics": "3346",
+   "dollars": 2.0,
+   "weight": 8.966e-05,
+   "penetration": 1.0,
+   "penetration_naics": "3346",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.011716
+  },
+  {
+   "item_code": "460901",
+   "label": "Used trucks",
+   "branch": "VEHPURCH",
+   "hs6": "870324",
+   "naics": "3361",
+   "dollars": 2108.0,
+   "weight": 0.09449948,
+   "penetration": 0.389602,
+   "penetration_naics": "3361",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.020372
+  },
+  {
+   "item_code": "450210",
+   "label": "New trucks",
+   "branch": "VEHPURCH",
+   "hs6": "870324",
+   "naics": "3361",
+   "dollars": 1800.0,
+   "weight": 0.08069216,
+   "penetration": 0.389602,
+   "penetration_naics": "3361",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.020372
+  },
+  {
+   "item_code": "460110",
+   "label": "Used cars",
+   "branch": "VEHPURCH",
+   "hs6": "870323",
+   "naics": "3361",
+   "dollars": 710.0,
+   "weight": 0.03182857,
+   "penetration": 0.389602,
+   "penetration_naics": "3361",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.017601
+  },
+  {
+   "item_code": "450110",
+   "label": "New cars",
+   "branch": "VEHPURCH",
+   "hs6": "870323",
+   "naics": "3361",
+   "dollars": 670.0,
+   "weight": 0.03003541,
+   "penetration": 0.389602,
+   "penetration_naics": "3361",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.017601
+  },
+  {
+   "item_code": "450220",
+   "label": "New motorcycles",
+   "branch": "VEHPURCH",
+   "hs6": "871120",
+   "naics": "3369",
+   "dollars": 29.0,
+   "weight": 0.00130004,
+   "penetration": 0.37473,
+   "penetration_naics": "3369",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.017849
+  },
+  {
+   "item_code": "460902",
+   "label": "Used motorcycles",
+   "branch": "VEHPURCH",
+   "hs6": "871120",
+   "naics": "3369",
+   "dollars": 20.0,
+   "weight": 0.00089658,
+   "penetration": 0.37473,
+   "penetration_naics": "3369",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.017849
+  },
+  {
+   "item_code": "380319",
+   "label": "Women's tops",
+   "branch": "WMNSGRLS",
+   "hs6": "610432",
+   "naics": "3152",
+   "dollars": 173.0,
+   "weight": 0.00775541,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.004146
+  },
+  {
+   "item_code": "380339",
+   "label": "Women's skirts, pants, and shorts",
+   "branch": "WMNSGRLS",
+   "hs6": "620462",
+   "naics": "3152",
+   "dollars": 119.0,
+   "weight": 0.00533465,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.06927
+  },
+  {
+   "item_code": "380901",
+   "label": "Women's accessories",
+   "branch": "WMNSGRLS",
+   "hs6": "621710",
+   "naics": "3152",
+   "dollars": 97.0,
+   "weight": 0.00434841,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002609
+  },
+  {
+   "item_code": "380210",
+   "label": "Women's dresses",
+   "branch": "WMNSGRLS",
+   "hs6": "620442",
+   "naics": "3152",
+   "dollars": 92.0,
+   "weight": 0.00412427,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003989
+  },
+  {
+   "item_code": "380110",
+   "label": "Women's coats and jackets",
+   "branch": "WMNSGRLS",
+   "hs6": "611430",
+   "naics": "3152",
+   "dollars": 49.0,
+   "weight": 0.00219662,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007107
+  },
+  {
+   "item_code": "390210",
+   "label": "Girls' shirts, blouses, sweaters, and vests",
+   "branch": "WMNSGRLS",
+   "hs6": "620520",
+   "naics": "3152",
+   "dollars": 33.0,
+   "weight": 0.00147936,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.090467
+  },
+  {
+   "item_code": "390223",
+   "label": "Girls' skirts, pants, and shorts",
+   "branch": "WMNSGRLS",
+   "hs6": "620462",
+   "naics": "3152",
+   "dollars": 21.0,
+   "weight": 0.00094141,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.06927
+  },
+  {
+   "item_code": "380430",
+   "label": "Women's hosiery",
+   "branch": "WMNSGRLS",
+   "hs6": "611599",
+   "naics": "3152",
+   "dollars": 20.0,
+   "weight": 0.00089658,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002976
+  },
+  {
+   "item_code": "390322",
+   "label": "Girls' accessories",
+   "branch": "WMNSGRLS",
+   "hs6": "621710",
+   "naics": "3152",
+   "dollars": 13.0,
+   "weight": 0.00058278,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002609
+  },
+  {
+   "item_code": "390120",
+   "label": "Girls' dresses and suits",
+   "branch": "WMNSGRLS",
+   "hs6": "620442",
+   "naics": "3152",
+   "dollars": 12.0,
+   "weight": 0.00053795,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.003989
+  },
+  {
+   "item_code": "390110",
+   "label": "Girls' coats and jackets",
+   "branch": "WMNSGRLS",
+   "hs6": "611430",
+   "naics": "3152",
+   "dollars": 7.0,
+   "weight": 0.0003138,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.007107
+  },
+  {
+   "item_code": "390901",
+   "label": "Girls' uniforms",
+   "branch": "WMNSGRLS",
+   "hs6": "620990",
+   "naics": "3152",
+   "dollars": 5.0,
+   "weight": 0.00022414,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.058632
+  },
+  {
+   "item_code": "390902",
+   "label": "Girls' costumes",
+   "branch": "WMNSGRLS",
+   "hs6": "621410",
+   "naics": "3152",
+   "dollars": 2.0,
+   "weight": 8.966e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.044965
+  },
+  {
+   "item_code": "380510",
+   "label": "Women's suits",
+   "branch": "WMNSGRLS",
+   "hs6": "620412",
+   "naics": "3152",
+   "dollars": 1.0,
+   "weight": 4.483e-05,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.033667
+  },
+  {
+   "item_code": "FOODHOME_RESIDUAL",
+   "label": "Suppressed food-at-home detail",
+   "branch": "FOODHOME",
+   "hs6": "210690",
+   "naics": "3119",
+   "dollars": 30.0,
+   "weight": 0.00134487,
+   "penetration": 0.113098,
+   "penetration_naics": "3119",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.002209
+  },
+  {
+   "item_code": "MENBOYS_RESIDUAL",
+   "label": "Suppressed men's and boys' apparel detail",
+   "branch": "MENBOYS",
+   "hs6": "620342",
+   "naics": "3152",
+   "dollars": 101.0,
+   "weight": 0.00452773,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.102775
+  },
+  {
+   "item_code": "WMNSGRLS_RESIDUAL",
+   "label": "Suppressed women's and girls' apparel detail",
+   "branch": "WMNSGRLS",
+   "hs6": "620429",
+   "naics": "3152",
+   "dollars": 100.0,
+   "weight": 0.0044829,
+   "penetration": 0.977348,
+   "penetration_naics": "3152",
+   "penetration_grade": "DERIVED",
+   "unresolved": 0.00426
+  }
+ ]
+}
