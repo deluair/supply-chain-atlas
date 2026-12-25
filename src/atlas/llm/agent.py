@@ -40,14 +40,14 @@ DENY = [
     r"\bdiskutil\b",
     r"curl[^|]*\|\s*(ba)?sh",
     r"wget[^|]*\|\s*(ba)?sh",
-    r"\bgit\s+push\b",
+    r"\bgit\b[^\n]*\bpush\b",
     r"\bssh\b",
     r"\bscp\b",
     r"\brsync\b",
 ]
 
 #: Recursive delete is allowed only well inside the repository.
-_RECURSIVE_DELETE = re.compile(r"\brm\b[^\n]*\s-[a-zA-Z]*[rR]")
+_RECURSIVE_DELETE = re.compile(r"\brm\b[^\n]*(?:\s-[a-zA-Z]*[rR]|\s--recursive\b)")
 
 TOOLS = [
     {
@@ -198,7 +198,7 @@ def _dispatch(name: str, args: dict) -> tuple[str, bool]:
             p = _safe_path(args["path"])
             if not p.exists():
                 return f"no such file: {args['path']}", False
-            return p.read_text()[:20000], True
+            return p.read_text(encoding="utf-8")[:20000], True
         if name == "write_file":
             p = _safe_path(args["path"])
             if "—" in args["content"]:
@@ -207,7 +207,7 @@ def _dispatch(name: str, args: dict) -> tuple[str, bool]:
                     False,
                 )
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(args["content"])
+            p.write_text(args["content"], encoding="utf-8")
             return f"wrote {args['path']} ({len(args['content'])} bytes)", True
         return f"unknown tool {name}", False
     except Exception as e:  # surfaced back to the model so it can recover

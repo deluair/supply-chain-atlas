@@ -157,17 +157,25 @@ def concentration_metrics(
                 f"origins + unresolved must sum to 1.0 (got {total:.6f}); "
                 "pass exclude_iso3 to evaluate a foreign sub-portfolio"
             )
-        shares = {k: v for k, v in cleaned.items() if v > 0.0}
-        u = u_raw
+        # Rescale by `total` (an exact identity when total == 1.0) so sub-tol
+        # rounding drift in saved JSON exports never inverts
+        # HHI_lower <= HHI_conditional <= HHI_upper.
+        shares = {k: v / total for k, v in cleaned.items() if v > 0.0}
+        u = u_raw / total
 
     vals = sorted(shares.values(), reverse=True)
     resolved = sum(vals)
     s_max = vals[0] if vals else 0.0
 
     # Exact sharp HHI bounds by convexity over {p >= s, sum(p) = 1}.
+    # Writing HHI_upper as (s_max + u)^2 + sum_{i>=2} s_i^2 avoids 1-ULP
+    # floating-point loss when n_origins == 1 (where s_max + u == 1.0 exactly).
     hhi_lower = min(1.0, sum(v * v for v in vals))
-    hhi_upper = min(1.0, hhi_lower + 2.0 * u * s_max + u * u)
+    hhi_upper = min(1.0, (s_max + u) ** 2 + sum(v * v for v in vals[1:]))
     hhi_cond = min(1.0, sum((v / resolved) ** 2 for v in vals)) if resolved > 0.0 else 0.0
+    if resolved > 0.0:
+        hhi_upper = max(hhi_upper, hhi_cond)
+        hhi_cond = max(hhi_lower, hhi_cond)
 
     neff_lower = (1.0 / hhi_upper) if hhi_upper > 0.0 else 0.0
     neff_upper = (1.0 / hhi_lower) if hhi_lower > 0.0 else float("inf")
@@ -235,10 +243,14 @@ def chokepoint_exposure(root: TraceNode, target_iso3: str) -> float:
     target = target_iso3.strip().upper()
 
     def walk(node: TraceNode) -> float:
-        if node.kind == "origin" and node.iso3.upper() == target:
+        if node.kind == "origin" and node.iso3.strip().upper() == target:
             return node.weight
         if node.kind == "tail":
-            return node.tail_weights.get(target, 0.0)
+            return sum(
+                v
+                for k, v in node.tail_weights.items()
+                if k.strip().upper() == target
+            )
         if node.kind == "unresolved":
             return 0.0
         return sum(walk(child) for child in node.children)
@@ -248,13 +260,19 @@ def chokepoint_exposure(root: TraceNode, target_iso3: str) -> float:
 
 def chokepoint_ranking(result: TraceResult, top: int = 15) -> list[ChokepointRow]:
     """Rank countries by chokepoint transit exposure descending."""
-    candidates: set[str] = {k.upper() for k in result.origins}
+    if top < 0:
+        raise ValueError(f"top must be >= 0, got {top}")
+    origins_norm: dict[str, float] = {}
+    for k, v in result.origins.items():
+        key = k.strip().upper()
+        origins_norm[key] = origins_norm.get(key, 0.0) + v
+    candidates: set[str] = set(origins_norm)
 
     def collect(node: TraceNode) -> None:
         if node.kind == "origin":
-            candidates.add(node.iso3.upper())
+            candidates.add(node.iso3.strip().upper())
         elif node.kind == "tail":
-            candidates.update(k.upper() for k in node.tail_weights)
+            candidates.update(k.strip().upper() for k in node.tail_weights)
         for child in node.children:
             collect(child)
 
@@ -263,7 +281,7 @@ def chokepoint_ranking(result: TraceResult, top: int = 15) -> list[ChokepointRow
 
     rows: list[ChokepointRow] = []
     for iso in candidates:
-        va = result.origins.get(iso, 0.0)
+        va = origins_norm.get(iso, 0.0)
         cp = chokepoint_exposure(result.root, iso)
         if cp <= 0.0 and va <= 0.0:
             continue
@@ -292,10 +310,14 @@ class EntrepotSummary:
     total_entrepot_overstatement: float
 
     def top_hidden_upstream(self, n: int = 10) -> list[tuple[str, float]]:
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
         pos = [(iso, g) for iso, g in self.gaps.items() if g > 0.0]
         return sorted(pos, key=lambda kv: (-kv[1], kv[0]))[:n]
 
     def top_entrepot_overstated(self, n: int = 10) -> list[tuple[str, float]]:
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
         neg = [(iso, g) for iso, g in self.gaps.items() if g < 0.0]
         return sorted(neg, key=lambda kv: (kv[1], kv[0]))[:n]
 
@@ -312,8 +334,22 @@ def entrepot_comparison(
     foreign trading partners cleanly.
     """
     exclude = market.strip().upper() if market else None
-    rec = {k.strip().upper(): float(v) for k, v in recursive.items()}
-    hop = {k.strip().upper(): float(v) for k, v in one_hop.items()}
+    rec: dict[str, float] = {}
+    for k, v in recursive.items():
+        wf = float(v)
+        if not (math.isfinite(wf) and wf >= -1e-9):
+            raise ValueError(f"invalid recursive share for {k!r}: {v!r}")
+        key = k.strip().upper()
+        rec[key] = rec.get(key, 0.0) + max(0.0, wf)
+
+    hop: dict[str, float] = {}
+    for k, v in one_hop.items():
+        wf = float(v)
+        if not (math.isfinite(wf) and wf >= -1e-9):
+            raise ValueError(f"invalid one_hop share for {k!r}: {v!r}")
+        key = k.strip().upper()
+        hop[key] = hop.get(key, 0.0) + max(0.0, wf)
+
     countries = sorted((set(rec) | set(hop)) - ({exclude} if exclude else set()))
 
     gaps = {iso: rec.get(iso, 0.0) - hop.get(iso, 0.0) for iso in countries}
@@ -347,8 +383,13 @@ class LeontiefResult:
         return sum(self.origins.values())
 
     def check_conservation(self, tol: float = 1e-9) -> None:
+        if not math.isfinite(self.unresolved) or self.unresolved < -tol:
+            raise AssertionError(f"invalid Leontief unresolved weight: {self.unresolved!r}")
+        for iso, w in self.origins.items():
+            if not math.isfinite(w) or w < -tol:
+                raise AssertionError(f"invalid Leontief origin weight for {iso}: {w!r}")
         total = self.resolved + self.unresolved
-        if abs(total - 1.0) > tol:
+        if not math.isfinite(total) or abs(total - 1.0) > tol:
             raise AssertionError(
                 f"Leontief equilibrium not conserved: resolved {self.resolved:.12f} + "
                 f"unresolved {self.unresolved:.12f} = {total:.12f}"
@@ -413,8 +454,15 @@ def leontief_equilibrium(
     against `ProvenanceTracer`. Raises ValueError if the reachable state space
     exceeds `max_states` or if (I - A) is singular.
     """
+    if max_states < 1:
+        raise ValueError(f"max_states must be >= 1, got {max_states}")
+    hs6_clean = (hs6 or "").strip()
+    if not (hs6_clean.isdigit() and len(hs6_clean) == 6):
+        raise ValueError(f"hs6 must be 6 digits, got {hs6!r}")
     abs_model = absorption or TivaAbsorption()
-    market_iso = market.strip().upper()
+    market_iso = (market or "").strip().upper()
+    if not market_iso:
+        raise ValueError("market must be a non-empty ISO3 code")
     terminal_goods = {
         c.hs6
         for r in recipes_by_hs6.values()
@@ -422,7 +470,7 @@ def leontief_equilibrium(
         if c.terminal
     }
 
-    start_state = (hs6.strip(), market_iso)
+    start_state = (hs6_clean, market_iso)
     state_index: dict[tuple[str, str], int] = {start_state: 0}
     states: list[tuple[str, str]] = [start_state]
     queue: deque[tuple[str, str]] = deque([start_state])
@@ -458,7 +506,9 @@ def leontief_equilibrium(
         for s in shares:
             if s.share <= 0.0:
                 continue
-            supplier = s.partner_iso3.strip().upper()
+            supplier = (s.partner_iso3 or "").strip().upper()
+            if not supplier:
+                raise ValueError(f"blank partner_iso3 for {buyer}/{g}")
             all_countries.add(supplier)
 
             if g in terminal_goods:
@@ -467,6 +517,11 @@ def leontief_equilibrium(
                 dom_share = recipe.assembly_value_share
             else:
                 dom_share = abs_model.split(supplier, g).domestic_share
+
+            if not (math.isfinite(dom_share) and 0.0 <= dom_share <= 1.0):
+                raise ValueError(
+                    f"invalid domestic_share {dom_share!r} for {supplier}/{g}"
+                )
 
             for_share = 1.0 - dom_share
             if dom_share > 0.0:
@@ -524,12 +579,17 @@ def leontief_equilibrium(
     origins: dict[str, float] = {}
     for c_idx, iso in enumerate(countries):
         val = sol_cols[c_idx][0]
+        if not math.isfinite(val) or val < -1e-9:
+            raise ValueError(f"non-physical Leontief origin share for {iso}: {val!r}")
         if val > 1e-15:
             origins[iso] = val
-    unresolved_eq = max(0.0, sol_cols[-1][0])
+    raw_u = sol_cols[-1][0]
+    if not math.isfinite(raw_u) or raw_u < -1e-9:
+        raise ValueError(f"non-physical Leontief unresolved share: {raw_u!r}")
+    unresolved_eq = max(0.0, raw_u)
 
     res = LeontiefResult(
-        hs6=hs6.strip(),
+        hs6=hs6_clean,
         market=market_iso,
         year=year,
         origins=origins,

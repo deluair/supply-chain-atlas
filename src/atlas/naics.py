@@ -31,7 +31,7 @@ REFERENCE = Path(__file__).resolve().parents[2] / "data" / "reference"
 @cache
 def _concordance() -> dict[str, str]:
     out: dict[str, str] = {}
-    with open(REFERENCE / "hs_naics.csv", newline="") as f:
+    with open(REFERENCE / "hs_naics.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             prefix = row["hs_prefix"].strip()
             if prefix:
@@ -47,7 +47,8 @@ def naics_for_hs6(hs6: str) -> str | None:
     table = _concordance()
     code = (hs6 or "").strip()
     for length in (6, 4, 2):
-        hit = table.get(code[:length])
-        if hit:
-            return hit
+        if len(code) >= length:
+            hit = table.get(code[:length])
+            if hit:
+                return hit
     return None

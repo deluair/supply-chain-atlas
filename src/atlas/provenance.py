@@ -78,20 +78,26 @@ class TraceResult:
         return sum(self.origins.values())
 
     def top(self, n: int = 15) -> list[tuple[str, float]]:
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
         return sorted(self.origins.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
 
     def check_conservation(self, tol: float = 1e-6) -> None:
+        if not math.isfinite(self.unresolved):
+            raise AssertionError(f"non-finite unresolved weight: {self.unresolved!r}")
+        if self.unresolved < -tol:
+            raise AssertionError(f"negative unresolved weight: {self.unresolved:.9f}")
+        for iso, w in self.origins.items():
+            if not math.isfinite(w):
+                raise AssertionError(f"non-finite origin weight for {iso}: {w!r}")
+            if w < -tol:
+                raise AssertionError(f"negative origin weight for {iso}: {w:.9f}")
         total = self.resolved + self.unresolved
-        if abs(total - 1.0) > tol:
+        if not math.isfinite(total) or abs(total - 1.0) > tol:
             raise AssertionError(
                 f"value not conserved: resolved {self.resolved:.9f} + "
                 f"unresolved {self.unresolved:.9f} = {total:.9f}"
             )
-        if self.unresolved < -tol:
-            raise AssertionError(f"negative unresolved weight: {self.unresolved:.9f}")
-        for iso, w in self.origins.items():
-            if w < -tol:
-                raise AssertionError(f"negative origin weight for {iso}: {w:.9f}")
 
     def check_tree_conservation(self, tol: float = 1e-6) -> None:
         """Verify double-entry conservation at every node in the trace tree.
@@ -106,13 +112,26 @@ class TraceResult:
 
         def walk(node: TraceNode) -> None:
             nonlocal tree_resolved, tree_unresolved
+            if not math.isfinite(node.weight) or node.weight < -tol:
+                raise AssertionError(
+                    f"invalid tree node weight ({node.kind} {node.hs6}/{node.iso3}): "
+                    f"{node.weight!r}"
+                )
+            if not math.isfinite(node.domestic_weight) or node.domestic_weight < -tol:
+                raise AssertionError(
+                    f"invalid tree node domestic_weight ({node.kind} {node.hs6}/{node.iso3}): "
+                    f"{node.domestic_weight!r}"
+                )
             if node.kind == "unresolved":
                 if node.children:
                     raise AssertionError("unresolved leaf node must not have children")
                 tree_unresolved += node.weight
                 return
             child_sum = sum(c.weight for c in node.children)
-            if abs((node.domestic_weight + child_sum) - node.weight) > tol:
+            if (
+                not math.isfinite(child_sum)
+                or abs((node.domestic_weight + child_sum) - node.weight) > tol
+            ):
                 raise AssertionError(
                     f"tree node ({node.kind} {node.hs6}/{node.iso3}) weight "
                     f"{node.weight:.9f} != domestic {node.domestic_weight:.9f} + "
@@ -123,11 +142,11 @@ class TraceResult:
                 walk(child)
 
         walk(self.root)
-        if abs(tree_resolved - self.resolved) > tol:
+        if not math.isfinite(tree_resolved) or abs(tree_resolved - self.resolved) > tol:
             raise AssertionError(
                 f"tree resolved {tree_resolved:.9f} != result.resolved {self.resolved:.9f}"
             )
-        if abs(tree_unresolved - self.unresolved) > tol:
+        if not math.isfinite(tree_unresolved) or abs(tree_unresolved - self.unresolved) > tol:
             raise AssertionError(
                 f"tree unresolved {tree_unresolved:.9f} != "
                 f"result.unresolved {self.unresolved:.9f}"
@@ -171,18 +190,23 @@ class ProvenanceTracer:
         }
 
     def trace(self, recipe: Recipe, market: str = "USA") -> TraceResult:
-        market_iso = market.strip().upper()
+        market_iso = (market or "").strip().upper()
+        if not market_iso:
+            raise ValueError("market must be a non-empty ISO3 code")
         self._origins: dict[str, float] = {}
         self._unresolved = 0.0
         self._warnings: list[str] = list(recipe.consistency_warnings())
         self._calls = 0
 
-        # Ensure a standalone curated recipe passed directly to trace() is
-        # honored even if the caller did not also register it in recipes_by_hs6.
-        if recipe.components and recipe.hs6 not in self.recipes:
+        # Ensure a standalone or customized curated recipe passed directly to
+        # trace() is honored even if recipes_by_hs6 omits or holds another copy.
+        if recipe.components and self.recipes.get(recipe.hs6) is not recipe:
             self._active_recipes = {**self.recipes, recipe.hs6: recipe}
-            self._active_terminal_goods = self.terminal_goods | {
-                c.hs6 for c in recipe.components if c.terminal
+            self._active_terminal_goods = {
+                c.hs6
+                for r in self._active_recipes.values()
+                for c in r.components
+                if c.terminal
             }
         else:
             self._active_recipes = self.recipes
@@ -256,36 +280,45 @@ class ProvenanceTracer:
             return
 
         covered = 0.0
+        merged_shares: dict[str, float] = {}
         for s in shares:
             if not (math.isfinite(s.share) and s.share >= 0.0):
                 raise ValueError(
                     f"invalid import share {s.share!r} for {buyer}/{hs6} "
                     f"partner {s.partner_iso3}"
                 )
+            partner = (s.partner_iso3 or "").strip().upper()
+            if not partner:
+                raise ValueError(f"blank partner_iso3 for {buyer}/{hs6}")
             covered += s.share
+            if s.share > 0.0:
+                merged_shares[partner] = merged_shares.get(partner, 0.0) + s.share
         if covered > 1.0 + 1e-6:
             raise ValueError(
                 f"import shares for {buyer}/{hs6} sum to {covered:.6f} > 1.0"
             )
 
-        head = shares[: self.max_partners]
-        tail = shares[self.max_partners :]
+        # Sort descending by share so max_partners always expands the largest
+        # suppliers even if a custom TradeSharesProvider returns unsorted rows.
+        ordered = sorted(merged_shares.items(), key=lambda kv: -kv[1])
+        head = ordered[: self.max_partners]
+        tail = ordered[self.max_partners :]
 
-        for s in head:
-            w = weight * s.share
+        for partner, share_val in head:
+            w = weight * share_val
             if w <= 0.0:
                 continue
             if w < self.min_weight:
-                self._credit(s.partner_iso3, w)
+                self._credit(partner, w)
                 parent.children.append(
                     TraceNode(
                         hs6=hs6,
-                        iso3=s.partner_iso3,
+                        iso3=partner,
                         weight=w,
                         kind="origin",
                         grade=Grade.MEASURED,
                         basis=(
-                            f"{s.share:.1%} of {buyer} imports, Comtrade {self.year} "
+                            f"{share_val:.1%} of {buyer} imports, Comtrade {self.year} "
                             "| below min_weight cutoff, attributed without recursion"
                         ),
                         domestic_weight=w,
@@ -294,25 +327,25 @@ class ProvenanceTracer:
                 continue
             node = TraceNode(
                 hs6=hs6,
-                iso3=s.partner_iso3,
+                iso3=partner,
                 weight=w,
                 kind="origin",
                 grade=Grade.MEASURED,
-                basis=f"{s.share:.1%} of {buyer} imports, Comtrade {self.year}",
+                basis=f"{share_val:.1%} of {buyer} imports, Comtrade {self.year}",
             )
             parent.children.append(node)
-            self._absorb_and_recurse(hs6, s.partner_iso3, w, depth, path, node)
+            self._absorb_and_recurse(hs6, partner, w, depth, path, node)
 
         if tail:
             tail_weights: dict[str, float] = {}
             tw = 0.0
-            for s in tail:
-                w = weight * s.share
+            for partner, share_val in tail:
+                w = weight * share_val
                 if w <= 0.0:
                     continue
                 tw += w
-                tail_weights[s.partner_iso3] = tail_weights.get(s.partner_iso3, 0.0) + w
-                self._credit(s.partner_iso3, w)
+                tail_weights[partner] = tail_weights.get(partner, 0.0) + w
+                self._credit(partner, w)
             if tw > 0.0:
                 parent.children.append(
                     TraceNode(
@@ -393,6 +426,11 @@ class ProvenanceTracer:
             domestic_share = split.domestic_share
             basis = split.basis
             split_grade = split.grade
+
+        if not (math.isfinite(domestic_share) and 0.0 <= domestic_share <= 1.0):
+            raise ValueError(
+                f"invalid domestic_share {domestic_share!r} for {supplier}/{hs6}"
+            )
 
         domestic = weight * domestic_share
         foreign = weight - domestic

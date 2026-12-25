@@ -90,6 +90,8 @@ class Basket(BaseModel):
 
 def load_basket(path: Path) -> Basket:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"expected a YAML mapping in {path}, got {type(data).__name__}")
     return Basket(**data)
 
 
@@ -173,24 +175,30 @@ class BasketResult:
         return max(0.0, self.domestic_total - self.domestic_supply)
 
     def check_conservation(self, tol: float = 1e-6) -> None:
+        if not math.isfinite(self.unresolved) or self.unresolved < -tol:
+            raise AssertionError(f"invalid unresolved weight: {self.unresolved!r}")
+        if not math.isfinite(self.domestic_supply) or self.domestic_supply < -tol:
+            raise AssertionError(f"invalid domestic_supply: {self.domestic_supply!r}")
+        if not math.isfinite(self.foreign_share_of_goods) or self.foreign_share_of_goods < -tol:
+            raise AssertionError(
+                f"invalid foreign_share_of_goods: {self.foreign_share_of_goods!r}"
+            )
+        for iso, w in self.origins.items():
+            if not math.isfinite(w) or w < -tol:
+                raise AssertionError(f"invalid origin weight for {iso}: {w!r}")
         total = self.resolved + self.unresolved
-        if abs(total - 1.0) > tol:
+        if not math.isfinite(total) or abs(total - 1.0) > tol:
             raise AssertionError(
                 f"value not conserved: resolved {self.resolved:.9f} + "
                 f"unresolved {self.unresolved:.9f} = {total:.9f}"
             )
-        if self.unresolved < -tol:
-            raise AssertionError(f"negative unresolved weight: {self.unresolved:.9f}")
-        for iso, w in self.origins.items():
-            if w < -tol:
-                raise AssertionError(f"negative origin weight for {iso}: {w:.9f}")
         four_way = (
             self.domestic_supply
             + self.returned_domestic_value_added
             + self.foreign_share_of_goods
             + self.unresolved
         )
-        if abs(four_way - 1.0) > tol:
+        if not math.isfinite(four_way) or abs(four_way - 1.0) > tol:
             raise AssertionError(
                 f"four-way value decomposition not conserved: {four_way:.9f}"
             )
@@ -279,7 +287,8 @@ def aggregate(
             continue
         per_item[code] = result
         for iso3, share in result.origins.items():
-            origins[iso3] = origins.get(iso3, 0.0) + traced_weight * share
+            key = iso3.strip().upper()
+            origins[key] = origins.get(key, 0.0) + traced_weight * share
         unresolved += traced_weight * result.unresolved
 
     goods_share_of_total = weighted_spend / total_exp
@@ -346,8 +355,23 @@ def one_hop(
             shares = provider.import_shares(basket.market, hs6, year)
         except Exception:
             continue
+        covered = 0.0
+        validated: list[tuple[str, float]] = []
         for share in shares:
-            shipped_from[share.partner_iso3] = (
-                shipped_from.get(share.partner_iso3, 0.0) + weight * share.share
+            if not (math.isfinite(share.share) and share.share >= 0.0):
+                raise ValueError(
+                    f"invalid import share {share.share!r} for {basket.market}/{hs6}"
+                )
+            partner = (share.partner_iso3 or "").strip().upper()
+            if not partner:
+                raise ValueError(f"blank partner_iso3 for {basket.market}/{hs6}")
+            covered += share.share
+            if share.share > 0.0:
+                validated.append((partner, share.share))
+        if covered > 1.0 + 1e-6:
+            raise ValueError(
+                f"import shares for {basket.market}/{hs6} sum to {covered:.6f} > 1.0"
             )
+        for partner, sh in validated:
+            shipped_from[partner] = shipped_from.get(partner, 0.0) + weight * sh
     return shipped_from

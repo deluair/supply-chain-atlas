@@ -13,6 +13,7 @@ design choice serves that comparison.
 from __future__ import annotations
 
 import html
+import math
 from collections.abc import Iterable
 
 from .basket import BasketResult
@@ -281,7 +282,8 @@ def _concentration_section(result: BasketResult) -> str:
         return ""
     neff_hi = (
         f"{prof.effective_suppliers_upper:.2f}"
-        if prof.effective_suppliers_upper < 1e6
+        if math.isfinite(prof.effective_suppliers_upper)
+        and prof.effective_suppliers_upper < 1e6
         else "unbounded"
     )
     tier_label = prof.tier.replace("_", " ")
@@ -358,7 +360,7 @@ def _per_category(result: BasketResult, item_labels: dict[str, str] | None) -> s
     for code, resolved, unresolved, _ in shown:
         name = labels.get(code, code)
         total = resolved + unresolved
-        res_w = (resolved / total * 100.0) if total > 0 else 0.0
+        res_w = max(0.0, min(100.0, (resolved / total * 100.0))) if total > 0 else 0.0
         parts.append(
             '<div class="catrow">'
             f'<div class="clabel" title="{_esc(name)}">{_esc(name)}</div>'

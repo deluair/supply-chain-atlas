@@ -55,10 +55,14 @@ def _render(node: TraceNode, tree: Tree, min_weight: float) -> None:
         _render(child, branch, min_weight)
 
 
+def _fmt_neff_upper(val: float) -> str:
+    return f"{val:.2f}" if math.isfinite(val) else "unbounded"
+
+
 def country_name_safe(iso3: str) -> str:
     from .reference import iso3_to_m49
 
-    m = iso3_to_m49().get(iso3)
+    m = iso3_to_m49().get(iso3.strip().upper())
     return country_name(m) if m else iso3
 
 
@@ -106,6 +110,20 @@ def trace(
     ] = None,
 ) -> None:
     """Trace a product's value back to origin countries."""
+    market_iso = market.strip().upper()
+    if not (len(market_iso) == 3 and market_iso.isalpha() and market_iso.isascii()):
+        console.print(f"[red]market must be a 3-letter ISO3 code, got {market!r}[/]")
+        raise typer.Exit(1)
+    if depth < 0:
+        console.print(f"[red]depth must be >= 0, got {depth}[/]")
+        raise typer.Exit(1)
+    if top < 1:
+        console.print(f"[red]top must be >= 1, got {top}[/]")
+        raise typer.Exit(1)
+    if not (math.isfinite(min_display) and min_display >= 0.0):
+        console.print(f"[red]min_display must be finite and >= 0, got {min_display}[/]")
+        raise typer.Exit(1)
+
     rs = load_all(RECIPE_DIR)
     if slug not in rs:
         console.print(f"[red]unknown recipe {slug!r}[/]. Try: {', '.join(sorted(rs))}")
@@ -115,7 +133,7 @@ def trace(
         ComtradeProvider(), index_by_hs6(rs), year=year, max_depth=depth
     )
     with console.status(f"tracing {slug} (Comtrade lookups are cached on disk)…"):
-        res = tracer.trace(rs[slug], market=market.upper())
+        res = tracer.trace(rs[slug], market=market_iso)
     res.check_conservation()
     prof = concentration_metrics(res.origins, res.unresolved)
     chokepoints = chokepoint_ranking(res, top=5)
@@ -132,7 +150,8 @@ def trace(
     console.print(
         f"[dim]HHI (10k): [{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] "
         f"({prof.tier.replace('_', ' ')})  |  "
-        f"N_eff: [{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]  |  "
+        f"N_eff: [{prof.effective_suppliers_lower:.2f}, "
+        f"{_fmt_neff_upper(prof.effective_suppliers_upper)}]  |  "
         f"CR3: [{prof.cr3_lower:.1%}, {prof.cr3_upper:.1%}][/]"
     )
     if chokepoints:
@@ -150,6 +169,7 @@ def trace(
         console.print(f"[yellow]warning:[/] {w}")
 
     if json_out:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
         json_out.write_text(
             json.dumps(
                 {
@@ -250,28 +270,40 @@ def risk(
     ] = True,
 ) -> None:
     """Offline supply-chain concentration and entrepot diagnostics for saved JSON outputs."""
-    if not path.exists():
+    if not path.is_file():
         console.print(f"[red]file not found: {path}[/]")
         raise typer.Exit(1)
 
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        console.print(f"[red]could not parse JSON in {path}: {exc}[/]")
+        raise typer.Exit(1) from exc
+
+    if not isinstance(payload, dict):
+        console.print(f"[red]expected a JSON object in {path}, got {type(payload).__name__}[/]")
+        raise typer.Exit(1)
 
     if "countries" in payload and "headline" in payload:
         # TradeWeave household basket export format.
-        meta = payload.get("meta", {})
-        market = str(meta.get("market", "USA")).upper()
-        rec = {c["iso3"]: float(c["recursive_share"]) for c in payload["countries"]}
-        hop = {c["iso3"]: float(c["one_hop_share"]) for c in payload["countries"]}
-        h = payload["headline"]
-        u = float(h["unresolved"])
-        dom_total = rec.get(market, 0.0)
-        dom_supply = float(h["domestic_supply"])
-        rdv = max(0.0, dom_total - dom_supply)
+        try:
+            meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+            market = str(meta.get("market", "USA")).strip().upper()
+            rec = {c["iso3"]: float(c["recursive_share"]) for c in payload["countries"]}
+            hop = {c["iso3"]: float(c["one_hop_share"]) for c in payload["countries"]}
+            h = payload["headline"]
+            u = float(h["unresolved"])
+            dom_total = rec.get(market, 0.0)
+            dom_supply = float(h["domestic_supply"])
+            rdv = max(0.0, dom_total - dom_supply)
 
-        prof = concentration_metrics(
-            rec, u, exclude_iso3=market if exclude_market else None
-        )
-        entrepot = entrepot_comparison(rec, hop, market=market)
+            prof = concentration_metrics(
+                rec, u, exclude_iso3=market if exclude_market else None
+            )
+            entrepot = entrepot_comparison(rec, hop, market=market)
+        except (KeyError, TypeError, ValueError) as exc:
+            console.print(f"[red]invalid basket JSON in {path}: {exc}[/]")
+            raise typer.Exit(1) from exc
 
         t = Table(
             title=(
@@ -295,7 +327,8 @@ def risk(
         )
         t.add_row(
             f"{scope} effective suppliers (1/HHI)",
-            f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+            f"[{prof.effective_suppliers_lower:.2f}, "
+            f"{_fmt_neff_upper(prof.effective_suppliers_upper)}]",
         )
         t.add_row(f"{scope} CR1", f"[{prof.cr1_lower:.1%}, {prof.cr1_upper:.1%}]")
         t.add_row(f"{scope} CR3", f"[{prof.cr3_lower:.1%}, {prof.cr3_upper:.1%}]")
@@ -309,7 +342,14 @@ def risk(
         return
 
     if "origins" in payload and "unresolved" in payload:
-        prof = concentration_metrics(payload["origins"], float(payload["unresolved"]))
+        try:
+            origins = payload["origins"]
+            if not isinstance(origins, dict):
+                raise TypeError("origins must be an object mapping ISO3 codes to shares")
+            prof = concentration_metrics(origins, float(payload["unresolved"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            console.print(f"[red]invalid trace JSON in {path}: {exc}[/]")
+            raise typer.Exit(1) from exc
         t = Table(
             title=(
                 f"Product supply-chain risk: {payload.get('product', path.name)} "
@@ -330,7 +370,8 @@ def risk(
         )
         t.add_row(
             "Effective suppliers (1/HHI)",
-            f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+            f"[{prof.effective_suppliers_lower:.2f}, "
+            f"{_fmt_neff_upper(prof.effective_suppliers_upper)}]",
         )
         t.add_row("Shannon effective suppliers", f"{prof.effective_suppliers_shannon:.2f}")
         t.add_row("CR1", f"[{prof.cr1_lower:.1%}, {prof.cr1_upper:.1%}]")
@@ -441,6 +482,13 @@ def basket(
     ] = True,
 ) -> None:
     """Average American household dependency on foreign value added."""
+    if depth < 0:
+        console.print(f"[red]depth must be >= 0, got {depth}[/]")
+        raise typer.Exit(1)
+    if partners < 1:
+        console.print(f"[red]partners must be >= 1, got {partners}[/]")
+        raise typer.Exit(1)
+
     from .basket import aggregate, load_basket, one_hop
     from .penetration import PenetrationTable
     from .report import render_html
@@ -495,7 +543,9 @@ def basket(
     t.add_column("name", style="dim")
     t.add_column("recursive", justify="right")
     t.add_column("one-hop", justify="right")
-    for i, (iso, w) in enumerate(sorted(result.origins.items(), key=lambda kv: -kv[1])[:15], 1):
+    for i, (iso, w) in enumerate(
+        sorted(result.origins.items(), key=lambda kv: (-kv[1], kv[0]))[:15], 1
+    ):
         hop = shipped_from.get(iso)
         hop_s = f"{hop:.2%}" if hop is not None else "-"
         t.add_row(
@@ -542,7 +592,8 @@ def basket(
     head.add_row(
         "[dim]foreign HHI (10k scale) / N_eff[/]",
         f"[{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] / "
-        f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+        f"[{prof.effective_suppliers_lower:.2f}, "
+        f"{_fmt_neff_upper(prof.effective_suppliers_upper)}]",
     )
     console.print(head)
     console.print(
@@ -566,6 +617,7 @@ def basket(
 
     if html:
         labels = {i.item_code: i.label for i in bk.items}
+        html.parent.mkdir(parents=True, exist_ok=True)
         html.write_text(
             render_html(result, shipped_from, item_labels=labels),
             encoding="utf-8",

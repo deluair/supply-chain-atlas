@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import tempfile
 import time
 from pathlib import Path
 
@@ -34,9 +35,24 @@ WORLD_M49 = 0
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+            fh.write(text)
+        tmp_path.replace(path)
+    except BaseException:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+        raise
 
 
 class ComtradeProvider:
@@ -81,17 +97,20 @@ class ComtradeProvider:
     def import_shares(
         self, reporter_iso3: str, hs6: str, year: int
     ) -> list[ImportShare]:
-        reporter_m49 = iso3_to_m49().get(reporter_iso3.upper())
-        if reporter_m49 is None:
+        reporter_clean = (reporter_iso3 or "").strip().upper()
+        hs6_clean = (hs6 or "").strip()
+        reporter_m49 = iso3_to_m49().get(reporter_clean)
+        if reporter_m49 is None or not hs6_clean:
             return []
 
         try:
-            payload = self._fetch(reporter_m49, hs6, year)
+            payload = self._fetch(reporter_m49, hs6_clean, year)
         except httpx.HTTPError:
             return []
 
         iso = m49_to_iso3()
-        by_partner: dict[int, float] = {}
+        by_iso: dict[str, float] = {}
+        canonical_m49: dict[str, int] = {}
         denominator = 0.0
 
         for r in payload.get("data") or []:
@@ -99,7 +118,7 @@ class ComtradeProvider:
             raw_val = r.get("primaryValue")
             if raw_pc is None or raw_val is None:
                 continue
-            if str(r.get("cmdCode", "")).strip() != hs6:
+            if str(r.get("cmdCode", "")).strip() != hs6_clean:
                 continue
             try:
                 pc, val = int(raw_pc), float(raw_val)
@@ -114,19 +133,23 @@ class ComtradeProvider:
             # returned shares therefore sum to less than one, and the caller
             # books the gap as unresolved.
             denominator += val
-            if pc in iso:
-                by_partner[pc] = by_partner.get(pc, 0.0) + val
+            partner_iso = iso.get(pc)
+            if partner_iso is not None:
+                by_iso[partner_iso] = by_iso.get(partner_iso, 0.0) + val
+                prev = canonical_m49.get(partner_iso)
+                if prev is None or pc < prev:
+                    canonical_m49[partner_iso] = pc
 
         if denominator <= 0.0:
             return []
 
-        rows = sorted(by_partner.items(), key=lambda t: (-t[1], t[0]))
+        rows = sorted(by_iso.items(), key=lambda t: (-t[1], canonical_m49[t[0]]))
         return [
             ImportShare(
-                partner_m49=pc,
-                partner_iso3=iso[pc],
+                partner_m49=canonical_m49[partner_iso],
+                partner_iso3=partner_iso,
                 value_usd=val,
                 share=val / denominator,
             )
-            for pc, val in rows
+            for partner_iso, val in rows
         ]

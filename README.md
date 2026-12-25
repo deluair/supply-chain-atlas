@@ -260,6 +260,31 @@ China, Italy, and Germany are understated by customs because their inputs enter
 US households embedded in third-country exports; Mexico, Canada, and Vietnam
 are overstated because final assembly shipped from them embodies foreign value.
 
+## Live trade and value-chain benchmarks (checked 2026-12-25)
+
+The model's bundled snapshots anchor to **2023 UN Comtrade** and **2024 BLS CE**
+vintages for exact reproducibility. To situate the reference chains
+(`cotton-tshirt`, `smartphone`) and maritime chokepoint diagnostics against
+current trade conditions, the primary-source benchmarks below were verified on
+**2026-12-25**:
+
+| Benchmark | Latest primary figure | Vintage / Checked | Primary source |
+|---|---:|---|---|
+| Global merchandise trade signal (WTO Goods Trade Barometer) | **103.2** (Container shipping `104.0`, Electronic components `103.3`, Raw materials `102.2`) | Q4 2026 (`2026-12-11`) / `2026-12-25` | [WTO Dec 11 Release](https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm) |
+| Global merchandise volume forecast & AI electronics surge | **+3.9%** (2026), **+4.1%** (2027); AI-enabling goods **+67% YoY** (H1 2026) | Oct 2026 GTOS (`2026-10-08`) / `2026-12-25` | [WTO Oct 8 Release](https://www.wto.org/english/news_e/news26_e/stat_08oct26_510_e.htm) |
+| Chittagong Port Authority (CPA) container & cargo throughput | **3,531,118 TEUs** (`+7.13%` YoY); **138.07M MT** cargo; **4,336** vessels | FY 2025-26 final (`2026-07-13`) / `2026-12-25` | [CPA Annual Statistics](https://cpa.gov.bd/pages/static-pages/6922dc23933eb65569e0e979) |
+| BEPZA export processing zones (9 zones) | **$8,405.91M** exports (`+2.22%` YoY, `17.51%` of national exports, `49%` non-RMG); **558,691** workers | FY 2025-26 AR (`2026-11-26`) / `2026-12-25` | [BEPZA Annual Report 2025-26](https://bepza.gov.bd/public/storage/upload/annual_report/261126035421-5331Annual%20Report%202025-26.pdf) |
+| Bangladesh RMG exports & upstream cotton/yarn linkages | FY26 exports **$48,001.91M** (RMG `HS 61-62` **$38,701.15M**, `80.62%`; US `$9,048.05M`); Jul-Nov FY27 **$21,092.14M** (`+5.31%`); FY26 raw cotton imports **$3,062.3M**, yarn **$3,310.1M** | FY26 / Nov 2026 (`2026-12-23`) / `2026-12-25` | [Bangladesh Bank MEI Dec 2026](https://www.bb.org.bd/pub/monthly/selectedecooind/mon_selectedecooind_dec2026_tqhesu.pdf) |
+| Upstream input commodity prices (World Bank Pink Sheet) | Cotton (Cotlook A) **$1.99/kg** (`+19.88%` YoY); Brent **$95.30/bbl** (`+49.84%`); Copper **$13,109/mt** (`+21.24%`) | Nov 2026 (`2026-12-02`) / `2026-12-25` | [World Bank Commodity Markets](https://www.worldbank.org/en/research/commodity-markets) |
+| US Section 301 apparel tariffs & US-cotton TRQ linkage | `10%` Section 301 duty (`HTS 9903.05.26`, eff. `2026-07-24`) with 3-year US-cotton TRQ mechanism; Dec 3 proposal up to `18%-20%` net | Jul & Dec 2026 / `2026-12-25` | [91 FR 47318](https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies) / [91 FR 78704](https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301) |
+
+The cotton-apparel policy linkage underscores why recursive value-added
+accounting matters in practice: Bangladesh's FY 2025-26 apparel exports
+(`$38.70B`, routed primarily through Chittagong Port's `3.531M TEU` chokepoint
+and BEPZA's `$8.41B` industrial zones) rely on multi-billion-dollar imports of
+raw cotton (`$3.06B`) and yarn (`$3.31B`), making returned US domestic value
+added (`10.7%` in `cotton-tshirt`) central to rules-of-origin and TRQ design.
+
 ## Model risk governance (Federal Reserve SR 26-2 alignment)
 
 Following the interagency principles in Federal Reserve **SR 26-2** (*Revised
@@ -369,22 +394,38 @@ check, and zero-hosted-CI check):
 bash scripts/verify.sh
 ```
 
-The test suite contains **128 tests**:
+The test suite contains **136 tests**:
 
-- **113 offline tests** (`uv run pytest -m "not network" -q`): double-entry
-  value and tree conservation, cycle-guard unresolved accounting, exact sharp
-  HHI bounds verified over randomized simplex completions, Hill-number
+- **121 offline tests** (`uv run pytest -m "not network" -q`): double-entry
+  value and tree conservation (including IEEE-754 `NaN`/`Inf` rejection),
+  cycle-guard unresolved accounting, exact sharp HHI bounds verified over
+  randomized simplex completions and rounded JSON exports, Hill-number
   monotonicity, chokepoint vs. value-added invariants, exact Gaussian-elimination
   Leontief equilibrium `(I - A) X = B` convergence, OECD TiVA 76-economy
   filtering and ISIC Rev. 4 `C19`/`C26`/`C10T12` overrides, UTF-8 country-name
-  hygiene and regional-aggregate exclusion, Census/BLS suppression resilience,
-  NAICS/penetration hierarchy and zero-waste lookup tests, Koopman-Wang-Wei
-  four-way basket accounting, standalone HTML report checks, LLM normalization
-  and agent guardrails, CLI commands (`list`, `validate`, `risk`), and
-  committed export/trace consistency.
+  hygiene, historical M49 consolidation, and regional-aggregate exclusion,
+  Census/BLS suppression resilience, NAICS/penetration hierarchy and zero-waste
+  lookup tests, Koopman-Wang-Wei four-way basket accounting, standalone HTML
+  report checks, LLM normalization, `.env` UTF-8 BOM handling, and agent
+  guardrails, CLI commands (`list`, `validate`, `risk`, `trace`) including
+  malformed-input error handling, and committed export/trace consistency.
 - **15 network/cache tests** (`uv run pytest -m network -q`): live probes
   against BLS CE 2024, Census AIES/trade 2023 (`CENSUS_API_KEY` when cold), and
   UN Comtrade 2023 across all 211 goods codes.
+
+## Citation
+
+If you use Supply Chain Atlas, its recursive value-added bounds, or the US
+household basket dataset in research or policy work, cite it as:
+
+```bibtex
+@software{hossen2026supplychainatlas,
+  author  = {Hossen, Md Deluair},
+  title   = {Supply Chain Atlas: Recursive Value-Added Provenance and Concentration Diagnostics},
+  year    = {2026},
+  url     = {https://github.com/deluair/supply-chain-atlas}
+}
+```
 
 ## References
 

@@ -9,6 +9,7 @@ runtime dependencies or shell-profile scraping.
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -56,12 +57,13 @@ def _parse_value(raw: str) -> str:
 def _read_dotenv(path: Path, name: str) -> str | None:
     if not path.is_file():
         return None
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
+    found: str | None = None
+    # Use utf-8-sig so Windows UTF-8 BOM files still match the first key.
+    for raw_line in path.read_text(encoding="utf-8-sig").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("export ") and len(line) > 7:
-            line = line[7:].lstrip()
+        line = re.sub(r"^export\s+", "", line)
         if "=" not in line:
             continue
         key, raw_val = line.split("=", 1)
@@ -69,8 +71,8 @@ def _read_dotenv(path: Path, name: str) -> str | None:
             continue
         val = _parse_value(raw_val)
         if val and val not in _PLACEHOLDERS:
-            return val
-    return None
+            found = val
+    return found
 
 
 def get_env(name: str, *, env_paths: Iterable[Path] | None = None) -> str | None:

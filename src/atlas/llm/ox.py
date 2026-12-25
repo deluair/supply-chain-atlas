@@ -155,30 +155,39 @@ def _extract_json(text: str) -> dict:
     rather than trusting the contract.
     """
     text = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.DOTALL)
-    if fence:
-        text = fence.group(1).strip()
-    try:
-        parsed = json.loads(text)
-        if isinstance(parsed, dict):
-            return parsed
-    except json.JSONDecodeError:
-        pass
-
     decoder = json.JSONDecoder()
-    idx = 0
-    while True:
-        start = text.find("{", idx)
-        if start == -1:
-            break
+
+    def _decode_first_dict(src: str) -> dict | None:
         try:
-            obj, _ = decoder.raw_decode(text, start)
+            parsed = json.loads(src)
+            if isinstance(parsed, dict):
+                return parsed
         except json.JSONDecodeError:
+            pass
+        idx = 0
+        while True:
+            start = src.find("{", idx)
+            if start == -1:
+                return None
+            try:
+                obj, _ = decoder.raw_decode(src, start)
+            except json.JSONDecodeError:
+                idx = start + 1
+                continue
+            if isinstance(obj, dict):
+                return obj
             idx = start + 1
-            continue
-        if isinstance(obj, dict):
-            return obj
-        idx = start + 1
+
+    # Check every fenced block first so a non-JSON preamble fence does not hide
+    # a subsequent ```json ... ``` block.
+    for match in re.finditer(r"```(?:json)?\s*(.+?)```", text, re.DOTALL):
+        hit = _decode_first_dict(match.group(1).strip())
+        if hit is not None:
+            return hit
+
+    hit = _decode_first_dict(text)
+    if hit is not None:
+        return hit
 
     if "{" not in text:
         raise ValueError(f"no JSON object in reply: {text[:200]!r}")
@@ -204,16 +213,23 @@ _ALIASES = {
 
 def _parse_share(raw_share: object) -> float:
     """Parse a decimal or percentage share into [0, 1] scale."""
+    if isinstance(raw_share, bool):
+        raise ValueError(f"boolean share is not numeric: {raw_share!r}")
+    was_percent = False
     if isinstance(raw_share, str):
         s = raw_share.strip()
         if s.endswith("%"):
+            was_percent = True
             val = float(s.rstrip("%").strip()) / 100.0
         else:
             val = float(s)
     else:
         val = float(raw_share)
-    # A model asked for shares sometimes answers in percent (e.g. 30 or "30").
-    if val > 1.0:
+    # A model asked for shares sometimes answers in bare percent (e.g. 30 or
+    # "30"). Only rescale when an explicit "%" sign was not already applied, so
+    # an invalid "150%" surfaces as 1.5 and is caught by audit() rather than
+    # silently becoming 1.5%.
+    if not was_percent and val > 1.0:
         val = val / 100.0
     return val
 
@@ -240,8 +256,11 @@ def _normalise(obj: dict) -> dict:
 
     if "name" not in obj:
         obj["name"] = obj.get("slug", "unnamed product")
-    if "slug" not in obj:
-        obj["slug"] = re.sub(r"[^a-z0-9]+", "-", obj["name"].lower()).strip("-")
+    if "slug" not in obj or not str(obj["slug"]).strip():
+        obj["slug"] = (
+            re.sub(r"[^a-z0-9]+", "-", str(obj["name"]).lower()).strip("-")
+            or "unnamed-product"
+        )
     if "assembly_value_share" in obj and obj["assembly_value_share"] is not None:
         obj["assembly_value_share"] = _parse_share(obj["assembly_value_share"])
     else:
@@ -263,12 +282,15 @@ def audit(proposal: dict) -> list[str]:
     notes: list[str] = []
     labels, bec = hs6_labels(), bec_end_use()
     components = proposal.get("components") or []
+    if not components:
+        notes.append("proposal contains no components")
 
     comp_sum = 0.0
     for c in components:
         share = c.get("value_share")
         if (
-            not isinstance(share, int | float)
+            isinstance(share, bool)
+            or not isinstance(share, int | float)
             or not math.isfinite(share)
             or share <= 0.0
             or share > 1.0
@@ -282,7 +304,8 @@ def audit(proposal: dict) -> list[str]:
 
     assembly = proposal.get("assembly_value_share", 0.0)
     if (
-        not isinstance(assembly, int | float)
+        isinstance(assembly, bool)
+        or not isinstance(assembly, int | float)
         or not math.isfinite(assembly)
         or assembly < 0.0
         or assembly >= 1.0
@@ -354,6 +377,7 @@ def propose_recipe(
             ),
         ],
     }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(
         yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True),
         encoding="utf-8",

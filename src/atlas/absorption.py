@@ -167,8 +167,9 @@ class TivaAbsorption:
         self.use_activity_median = use_activity_median
 
     def split(self, iso3: str, hs6: str) -> Split:
-        iso = iso3.upper()
-        activity = tiva_activity_for_hs6(hs6)
+        iso = (iso3 or "").strip().upper()
+        code = (hs6 or "").strip()
+        activity = tiva_activity_for_hs6(code)
         if activity:
             fva = _fva_table().get((iso, activity))
             if fva is not None:
@@ -195,7 +196,7 @@ class TivaAbsorption:
             foreign_share=self.default_foreign,
             domestic_share=1.0 - self.default_foreign,
             grade=Grade.ESTIMATED,
-            basis=f"default (TiVA has no {iso}/{hs6[:2]})",
+            basis=f"default (TiVA has no {iso}/{code[:2]})",
         )
 
 

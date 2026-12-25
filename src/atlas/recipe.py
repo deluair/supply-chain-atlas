@@ -112,6 +112,8 @@ class Recipe(BaseModel):
 
 def load_recipe(path: Path) -> Recipe:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"expected a YAML mapping in {path}, got {type(data).__name__}")
     return Recipe(**data)
 
 
@@ -126,6 +128,8 @@ def load_all(directory: Path) -> dict[str, Recipe]:
         if p.name.startswith("_"):
             continue
         r = load_recipe(p)
+        if r.slug in out:
+            raise ValueError(f"duplicate recipe slug {r.slug!r} in {p}")
         out[r.slug] = r
     return out
 
