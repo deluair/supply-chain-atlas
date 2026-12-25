@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import time
 from pathlib import Path
 
@@ -28,6 +29,12 @@ CACHE_DIR = Path(__file__).resolve().parents[3] / "data" / "cache" / "bls"
 MAX_SERIES_PER_REQUEST = 25
 
 ANNUAL_PERIOD = "A01"
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
 
 
 class BlsCeProvider:
@@ -54,7 +61,7 @@ class BlsCeProvider:
     def _fetch_chunk(self, series_ids: list[str], year: int) -> dict:
         path = self._cache_path(series_ids, year)
         if path.exists():
-            return json.loads(path.read_text())
+            return json.loads(path.read_text(encoding="utf-8"))
 
         # Be polite to a free public endpoint.
         gap = time.monotonic() - self._last_call
@@ -74,14 +81,15 @@ class BlsCeProvider:
         # REQUEST_NOT_PROCESSED (daily rate limit); caching that would poison
         # future offline runs.
         if payload.get("status") == "REQUEST_SUCCEEDED":
-            path.write_text(json.dumps(payload))
+            _atomic_write_text(path, json.dumps(payload))
         return payload
 
     def annual_means(self, item_codes: list[str], year: int) -> dict[str, float]:
         """Mean dollars per consumer unit for each item code found for the year.
 
-        Item codes with no series on the API are omitted, not zeroed. An HTTP
-        or API level failure raises rather than inventing a value.
+        Item codes with no series on the API, or suppressed datapoints such as
+        "-", are omitted rather than zeroed. An HTTP or API level failure
+        raises rather than inventing a value.
         """
         # Deduplicate before chunking so one code never lands in two requests.
         codes = list(dict.fromkeys(item_codes))
@@ -89,7 +97,7 @@ class BlsCeProvider:
 
         out: dict[str, float] = {}
         for i in range(0, len(codes), MAX_SERIES_PER_REQUEST):
-            chunk_codes = codes[i:i + MAX_SERIES_PER_REQUEST]
+            chunk_codes = codes[i : i + MAX_SERIES_PER_REQUEST]
             chunk_ids = [self._series_id(c) for c in chunk_codes]
             payload = self._fetch_chunk(chunk_ids, year)
             if payload.get("status") != "REQUEST_SUCCEEDED":
@@ -107,11 +115,17 @@ class BlsCeProvider:
                     if str(point.get("year")) != str(year):
                         continue
                     value = point.get("value")
-                    if value in (None, ""):
+                    if value in (None, "", "-"):
+                        continue
+                    try:
+                        parsed = float(value)
+                    except (TypeError, ValueError):
+                        continue
+                    if not math.isfinite(parsed):
                         continue
                     # A series can legitimately appear in the response with
                     # an empty data list and a note in the top level message
-                    # array. Only a real annual datapoint counts.
-                    out[code] = float(value)
+                    # array. Only a real finite annual datapoint counts.
+                    out[code] = parsed
                     break
         return out

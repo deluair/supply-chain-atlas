@@ -23,6 +23,7 @@ the report, exactly as `unresolved` weight does in a trace.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from atlas.evidence import Grade
@@ -52,22 +53,27 @@ class PenetrationTable:
 
     def for_naics(self, naics: str) -> Penetration | None:
         """Penetration for one NAICS code, or None when unmeasurable."""
-        if naics in self._cache:
-            return self._cache[naics]
+        code = _digits_only(naics)
+        if code in self._cache:
+            return self._cache[code]
 
-        result = self._resolve(naics)
-        self._cache[naics] = result
+        result = self._resolve(code)
+        self._cache[code] = result
         return result
 
-    def _resolve(self, naics: str) -> Penetration | None:
+    def _resolve(self, code: str) -> Penetration | None:
         """First level from 6 digits down to 3 where BOTH numbers exist."""
-        code = _digits_only(naics)
-        level = len(code)
+        level = min(len(code), 6)
         while level >= 3:
             candidate = code[:level]
             shipments = self._shipments.get(candidate)
+            # Check shipments BEFORE hitting the trade API so AIES-uncovered
+            # sectors (agriculture, mining) trigger zero wasted trade requests.
+            if not shipments or not math.isfinite(shipments) or shipments <= 0.0:
+                level -= 1
+                continue
             imports, exports = self._provider.trade(candidate, self._year)
-            if shipments and shipments > 0.0 and (imports > 0.0 or exports > 0.0):
+            if imports > 0.0 or exports > 0.0:
                 return self._compute(candidate, shipments, imports, exports)
             level -= 1
         return None
@@ -75,6 +81,16 @@ class PenetrationTable:
     def _compute(
         self, naics: str, shipments: float, imports: float, exports: float
     ) -> Penetration:
+        if (
+            not (math.isfinite(shipments) and math.isfinite(imports) and math.isfinite(exports))
+            or shipments <= 0.0
+            or imports < 0.0
+            or exports < 0.0
+        ):
+            raise ValueError(
+                f"invalid penetration inputs for NAICS {naics}: "
+                f"shipments={shipments}, imports={imports}, exports={exports}"
+            )
         apparent = shipments + imports - exports
         if imports <= 0.0:
             raw = 0.0
@@ -98,4 +114,4 @@ class PenetrationTable:
 
 def _digits_only(naics: str) -> str:
     """Digits only, so surrounding punctuation or space still resolves."""
-    return "".join(ch for ch in naics if ch.isdigit())
+    return "".join(ch for ch in (naics or "") if ch.isdigit())

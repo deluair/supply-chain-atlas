@@ -11,6 +11,7 @@ Do not mix them.
 from __future__ import annotations
 
 import json
+import math
 import time
 from pathlib import Path
 
@@ -32,6 +33,12 @@ CACHE_DIR = Path(__file__).resolve().parents[3] / "data" / "cache" / "comtrade"
 WORLD_M49 = 0
 
 
+def _atomic_write_text(path: Path, text: str) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
 class ComtradeProvider:
     """Partner-resolved import shares, cached on disk."""
 
@@ -47,7 +54,7 @@ class ComtradeProvider:
     def _fetch(self, reporter_m49: int, hs6: str, year: int) -> dict:
         path = self._cache_path(reporter_m49, hs6, year)
         if path.exists():
-            return json.loads(path.read_text())
+            return json.loads(path.read_text(encoding="utf-8"))
 
         # Be polite to a free public endpoint.
         gap = time.monotonic() - self._last_call
@@ -68,7 +75,7 @@ class ComtradeProvider:
         self._last_call = time.monotonic()
         r.raise_for_status()
         payload = r.json()
-        path.write_text(json.dumps(payload))
+        _atomic_write_text(path, json.dumps(payload))
         return payload
 
     def import_shares(
@@ -92,13 +99,13 @@ class ComtradeProvider:
             raw_val = r.get("primaryValue")
             if raw_pc is None or raw_val is None:
                 continue
-            if str(r.get("cmdCode", "")) != hs6:
+            if str(r.get("cmdCode", "")).strip() != hs6:
                 continue
             try:
                 pc, val = int(raw_pc), float(raw_val)
             except (TypeError, ValueError):
                 continue
-            if pc == WORLD_M49 or val <= 0:
+            if pc == WORLD_M49 or not math.isfinite(val) or val <= 0.0:
                 continue
             # The denominator counts every genuine partner row, including ones
             # we cannot resolve to a country. Normalising over resolved rows
@@ -110,10 +117,10 @@ class ComtradeProvider:
             if pc in iso:
                 by_partner[pc] = by_partner.get(pc, 0.0) + val
 
-        if denominator <= 0:
+        if denominator <= 0.0:
             return []
 
-        rows = sorted(by_partner.items(), key=lambda t: -t[1])
+        rows = sorted(by_partner.items(), key=lambda t: (-t[1], t[0]))
         return [
             ImportShare(
                 partner_m49=pc,

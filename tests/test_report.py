@@ -95,3 +95,16 @@ def test_per_category_sorts_worst_first_escapes_html_and_caps_rows():
     assert "5 row(s) omitted below the cap." in html
     assert "&lt;29&gt; &amp; co" in html
     assert "<script>" not in html
+
+
+def test_report_renders_rdv_decomposition_and_foreign_concentration():
+    # origins["USA"] = 0.55 vs domestic_supply = 0.50 -> RDV = 0.05 (5.0%).
+    res = _result(domestic_supply=0.50, unmeasured_weight=0.091)
+    html = render_html(res, {"CHN": 0.22, "MEX": 0.18})
+    assert "Exact goods-spending decomposition:" in html
+    assert "5.0% returned domestic value added" in html
+    assert "Foreign supply concentration" in html
+    assert "Foreign HHI (10,000-point scale)" in html
+    assert "DOJ/FTC 2023 concentration tier:" in html
+    assert "—" not in html
+

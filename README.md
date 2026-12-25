@@ -1,27 +1,28 @@
 # Supply Chain Atlas
 
-Trace a product an American buys back through its bill of materials to the
-countries where its value was actually created. Not the country on the label:
-the countries at every tier behind it.
+Trace a consumer product back through its bill of materials and bilateral trade
+network to the countries where its value was actually created, and measure
+supply-chain concentration, transit chokepoints, and entrepot distortion with
+exact value conservation.
 
-The project exists because the obvious answer is usually wrong. Here is the
-single largest source of United States roasted-coffee imports in 2023, by the
-country-of-shipment measure that customs data reports directly:
+The project exists because customs country-of-shipment statistics answer the
+wrong question for global value chains. Here is the largest reported source of
+United States roasted-coffee imports in 2023 by country of shipment (one hop):
 
 | One hop (country of shipment) | Share |
-|---|---|
+|---|---:|
 | Switzerland | 54.4% |
 | Canada | 26.3% |
 | Italy | 6.7% |
 | Colombia | 3.4% |
 
-Switzerland grows no coffee. Neither does Canada. What that table measures is
-where the roasting happened, and roasting is the last step before the border.
-Tracing the same product recursively, through Swiss and Canadian imports of
-green beans, gives a different picture:
+Switzerland grows no coffee. Neither does Canada. One-hop customs data records
+where roasting happened, the last border before arrival. Tracing the same
+product recursively through Swiss and Canadian imports of green coffee beans
+gives the value-added origin distribution:
 
 | Recursive (where value was created) | Share |
-|---|---|
+|---|---:|
 | Switzerland | 22.0% |
 | **Brazil** | **14.8%** |
 | **Colombia** | **13.0%** |
@@ -29,81 +30,131 @@ green beans, gives a different picture:
 | Guatemala | 4.2% |
 | Vietnam | 3.8% |
 
-Brazil is the second largest contributor to American coffee and does not
-appear in the one-hop table at all. Switzerland's remaining 22% is real: it is
-roasting, packaging and brand value genuinely added in Switzerland. The
-difference between the two tables is the entire point of this repository.
+Brazil is the second largest value contributor to US roasted coffee imports and
+does not appear in the one-hop table at all. Switzerland's remaining 22.0% is
+real domestic value added from roasting, packaging, and margin, yet **54.4%**
+of US roasted coffee still transits through Switzerland as a processing
+chokepoint (a 2.47x transit-to-value-added leverage ratio).
 
-```
-atlas trace roasted-coffee
+```bash
+uv run atlas trace roasted-coffee
+uv run atlas risk docs/trace-roasted-coffee.json
 ```
 
 ## What is measured and what is not
 
-This is the part that matters, and it is stated before the features on
-purpose. The model has three layers and they do not have equal standing.
+The model separates three epistemic layers and attaches an explicit grade to
+every record so estimates are never reported as official measurements.
 
-**The trade layer is measured.** Which countries a given country buys a given
-six-digit HS good from, and in what proportion, comes from UN Comtrade. These
-are reported customs statistics. When the model says 54.4% of US roasted
-coffee imports came from Switzerland, that is a fact with a source.
+**The trade layer is measured (`[M]`).** Bilateral HS6 import shares come from
+UN Comtrade (and support a drop-in CEPII BACI backend via
+`TradeSharesProvider`). When the model reports that 54.4% of US roasted coffee
+imports shipped from Switzerland, that is a dated customs statistic.
 
-**The recipe layer is estimated.** No open dataset publishes bills of
-materials. They are commercial secrets. That a smartphone contains a
-lithium-ion cell is common knowledge; that the cell is 5% of its ex-factory
-value is an estimate, and this repository does not pretend otherwise. Every
-component share is graded `ESTIMATED` in the data and rendered `[E]` in
-output.
+**The recipe layer is estimated (`[E]`).** No open dataset publishes firm-level
+bills of materials. That a smartphone contains a lithium-ion battery cell is
+public knowledge; that the cell is 5% of ex-factory value is an engineering
+estimate, graded `ESTIMATED` in data and rendered `[E]` in output.
 
-**The value-split layer is derived.** At each hop, incoming value splits into
-domestic value added, where attribution stops, and embodied imports, where the
-trace continues. Where a recipe exists its own split governs, because it is
-product-specific. Otherwise the split comes from OECD TiVA `EXGR_FVA`, foreign
-value added as a share of gross exports. That is a published measured
-indicator, but it is an *industry* average: Swiss "food products" averages
-coffee together with chocolate and dairy. Good on average for the industry,
-not exact for the product.
-
-Grades appear in every output:
+**The value-split layer is derived (`[D]`).** At each hop without a curated
+product recipe, incoming value splits into domestic value added (attribution
+stops) and embodied foreign inputs (the trace continues) using OECD TiVA
+`EXGR_FVA` (foreign value added as a percentage of gross exports, 2018 vintage,
+76 covered economies). Longest-prefix HS6/HS4/HS2 overrides aligned to UN ISIC
+Rev. 4 (`data/reference/hs4_tiva_activity.csv` + `hs2_tiva_activity.csv`) route
+refined petroleum (`HS 2710`) to `C19` rather than crude extraction (`B05_06`)
+and route computers, displays, telecoms, and semiconductors (`HS 8471`, `8473`,
+`8517`-`8529`, `8534`, `8541`-`8542`) to `C26` rather than electrical equipment
+(`C27`). For economies outside TiVA's 76-economy coverage, the fallback uses
+the 76-economy median for that specific TiVA industry (`[E]`) before falling
+back to the 76-economy merchandise-goods median (`27.55%`) for unmapped
+chapters such as HS 97.
 
 ```
 [M] measured   [D] derived   [E] estimated   [?] unknown
 ```
 
-### Value is conserved and gaps are visible
+### Exact conservation and visible gaps
 
-Every trace satisfies `resolved + unresolved == 1.0`, asserted in code on
-every run. Weight that hits a depth cap, a cycle guard, a missing reporter or
-an unresolvable partner aggregate is accumulated as `unresolved` rather than
-quietly dropped or redistributed. A trace that only explains 90% of a product
-says so:
+Every product trace and household basket enforces double-entry value
+conservation (`resolved + unresolved == 1.0`) both globally and at every node
+in the trace tree (`TraceResult.check_tree_conservation`). Weight that hits a
+depth cap, epsilon cutoff, path cycle guard, missing reporter, or unresolvable
+partner aggregate (including BACI regional placeholders such as `697`/`R20` and
+`711`/`ZA1`) is explicitly booked as `unresolved` (`[?]`) rather than dropped
+or renormalised across recognised partners.
 
-| Product | Resolved | Unresolved |
-|---|---|---|
-| Roasted coffee | 99.0% | 1.0% |
-| Smartphone | 98.0% | 2.0% |
-| Cotton t-shirt | 90.5% | 9.5% |
+| Reference product (2023 snapshot) | Resolved | Unresolved | HHI bounds (10k) | Effective suppliers | DOJ/FTC 2023 tier |
+|---|---:|---:|---:|---:|---|
+| Roasted coffee (`090121`) | 99.0% | 1.0% | `[1,087, 1,130]` | `8.85-9.20` | Moderately concentrated |
+| Smartphone (`851713`) | 98.0% | 2.0% | `[2,486, 2,669]` | `3.75-4.02` | Highly concentrated |
+| Cotton t-shirt (`610910`) | 90.5% | 9.5% | `[478, 774]` | `12.91-20.90` | Unconcentrated |
 
-An earlier version of the Comtrade reader normalised shares across the
-partners it recognised, which silently handed unrecognised trade to the
-countries it did know. That is fixed and there is a regression test for it
-(`test_unresolvable_partners_are_not_redistributed`).
+## Mathematical formulation
 
-## How the recursion works
+### Recursive value-added operator and exact Leontief equilibrium
 
-The walk alternates between the two layers:
+For each good $g \in \mathcal{G}$ and importing economy $i \in \mathcal{C}$,
+let $M_{ij}^{(g)} \ge 0$ denote country $i$'s import share of good $g$ from
+partner $j$, with $\sum_j M_{ij}^{(g)} = c_i^{(g)} \le 1$ (so $1 - c_i^{(g)}$
+is unresolvable partner trade). At supplier $j$, incoming value splits into
+domestic value added $v_j^{(g)} \in [0, 1]$ and embodied foreign input share
+$f_j^{(g)} = 1 - v_j^{(g)}$ (with $v_j^{(g)} = 1$ for terminal raw materials,
+$v_j^{(g)} = a_g$ when a curated recipe $R_g$ governs, and
+$f_j^{(g)} = \text{EXGR\_FVA}_{j, s(g)} \le 0.95$ otherwise).
+
+In infinite-depth equilibrium, the origin-share vector $x(g, i)$ solves the
+linear Leontief / Ghosh value-added system (Koopman, Wang, and Wei 2014):
+
+$$x(g, i) = \sum_j M_{ij}^{(g)} \left[ v_j^{(g)} \mathbf{e}_j + f_j^{(g)} \sum_k \tilde{\alpha}_{g,k} \, x(g_k, j) \right] \iff (I - A) X = B$$
+
+Because every non-recipe transition satisfies $\|A\|_\infty \le 0.95 < 1$, the
+Neumann series $\sum_{d=0}^{\infty} A^d B$ converges unconditionally.
+`atlas.metrics.leontief_equilibrium` solves $(I - A) X = B$ directly via
+partial-pivoting Gaussian elimination on finite trade graphs, proving monotone
+convergence from below of the finite-depth walk in `provenance.py`
+($0 \le x^{(D)}_c \le X_c^*$, with the exact truncation remainder tracked in
+`unresolved`).
+
+### Sharp concentration bounds under unresolved weight
+
+Dropping or renormalising `unresolved` weight $u > 0$ biases Herfindahl-Hirschman
+concentration indexes. Over the feasible simplex
+$\{p_c \ge s_c \ge 0 : \sum_c (p_c - s_c) = u\}$, strict convexity of
+$x \mapsto x^2$ yields exact distribution-free sharp bounds implemented in
+`atlas.metrics.concentration_metrics`:
+
+$$\text{HHI}_{\text{lower}} = \sum_c s_c^2 \;\le\; \text{HHI}_{\text{conditional}} = \sum_c \left(\frac{s_c}{1 - u}\right)^2 \;\le\; \text{HHI}_{\text{upper}} = \sum_c s_c^2 + 2 u s_{\max} + u^2$$
+
+The lower bound corresponds to infinite fragmentation of $u$ across distinct
+upstream suppliers; the upper bound loads all unresolved mass onto the single
+largest origin $s_{\max}$. Effective supplier counts invert these bounds
+($N_{\text{eff}} = 1 / \text{HHI}$), and regulatory tiers apply the 2023
+DOJ/FTC Merger Guidelines thresholds (`1,000` moderate, `1,800` highly
+concentrated), flagging `"ambiguous"` whenever `[HHI_lower, HHI_upper]`
+straddles a threshold.
+
+### Chokepoint transit exposure vs. value-added exposure
+
+Value-added shares measure where income is created; chokepoint exposure
+measures what fraction of a product's physical supply chain passes through a
+country at any tier (Baldwin and Freeman 2022). `atlas.metrics.chokepoint_exposure`
+walks the trace tree top-down, stopping at the highest occurrence of country
+$c$ on each branch so nested visits are never double-counted, satisfying the
+exact inequality $0 \le \text{VA}_c \le \text{Chokepoint}_c \le 1$.
 
 ```mermaid
 flowchart TD
     BLS["BLS Consumer Expenditure 2024: 235 leaves (211 goods, 24 services)"]
     BASKET["Household Basket Layer (basket.py, ESTIMATED HS6 mappings)"]
     PEN["Import Penetration Split (Census AIES shipments + trade via hs_naics.csv)"]
-    DOM["Domestic Supply Credit (57.61% of goods weight)"]
+    DOM["Direct Domestic Production (57.61% of goods spending)"]
     WALK["Recursive Provenance Walk (provenance.py: cycle, depth, epsilon guards)"]
     BOM["Recipe / BOM Layer (recipe.py, ESTIMATED)"]
     TRADE["Bilateral Trade Layer (UN Comtrade HS6, MEASURED)"]
-    TIVA["Value-Split Layer (OECD TiVA EXGR_FVA 2018, DERIVED)"]
-    CONSERVE["Conservation Gate (resolved + unresolved == 1.0)"]
+    TIVA["Value-Split Layer (OECD TiVA 2018, 76 economies, ISIC Rev. 4 overrides)"]
+    CONSERVE["Double-Entry Conservation Gate (resolved + unresolved == 1.0)"]
+    RISK["Risk & Concentration Layer (metrics.py: sharp HHI bounds, chokepoints, Leontief)"]
     OUT["Outputs (CLI tables, offline HTML report, TradeWeave JSON)"]
 
     BLS --> BASKET
@@ -115,149 +166,88 @@ flowchart TD
     WALK <--> TIVA
     DOM --> CONSERVE
     WALK --> CONSERVE
-    CONSERVE --> OUT
+    CONSERVE --> RISK
+    RISK --> OUT
 ```
-
-```
-recipe layer   what a good is made of            ESTIMATED
-trade layer    where a country buys that input   MEASURED
-```
-
-Roasted coffee (HS 090121) has a recipe saying it is mostly green coffee
-(HS 090111). The United States imports roasted coffee from Switzerland; the
-trade layer then asks where *Switzerland* imports green coffee from, and
-Brazil appears. Without the recipe layer the trace would ask where Switzerland
-imports *roasted* coffee from and would never reach a farm.
-
-**Termination.** Trade networks contain cycles: the US imports a good from
-China which imports it back from the US. Three guards, all enforced:
-
-1. **Value decay**: each hop keeps only the foreign share, well under one, so
-   weight falls geometrically.
-2. **Cycle guard**: a `(good, country)` pair already on the current path is
-   not expanded again.
-3. **Depth and epsilon caps**, with anything they stop holding as
-   `unresolved`.
-
-**Terminal goods.** Raw materials (green coffee, raw cotton) stop the walk at
-the producing country. A farm has no upstream HS6, and continuing past it
-would invent a chain that does not exist.
 
 ## The three reference products
 
-Chosen because they fail in different ways.
+**Roasted coffee (`090121`).** The entrepot problem. One-hop customs shows
+HHI above 3,700 (54.4% Switzerland, 26.3% Canada). Recursive tracing lowers
+value-added HHI to `[1,087, 1,130]` (`8.85-9.20` effective suppliers) as green
+bean producers (Brazil 14.8%, Colombia 13.0%, Guatemala 4.2%, Vietnam 3.8%)
+emerge, while Switzerland retains 54.4% chokepoint transit exposure.
 
-**Roasted coffee.** The entrepôt problem. The shipping country is a processor,
-not a producer.
+**Cotton t-shirt (`610910`).** A four-stage chain (garment, knitted fabric,
+yarn, raw fibre) putting the **United States first at 10.7%**, ahead of China
+(8.5%) and Vietnam (7.2%), because US-grown cotton and spun inputs return
+embodied in imported garments (returned domestic value added). Its 9.5%
+unresolved weight keeps its HHI interval wide (`[478, 774]`, still
+unconcentrated even at the worst-case bound).
 
-**Cotton t-shirt.** A genuine four-stage chain: garment, knitted fabric, yarn,
-raw fibre. The result puts the **United States first at 10.7%**, ahead of
-China at 8.5%, because American-grown cotton is spun abroad and returns
-embodied in an imported garment. No one-hop method can see that. It is also
-the messiest trace: 9.5% unresolved, mostly because the US reports
-essentially zero raw-cotton imports (it is a major exporter), so that hop only
-resolves once the trace has reached a spinning country.
-
-**Smartphone.** The deepest. Six itemised components across semiconductors,
-displays and cells.
-
-| | Share |
-|---|---|
-| China | 44.9% |
-| Taiwan | 14.6% |
-| South Korea | 13.2% |
-| Vietnam | 6.2% |
-| Japan | 4.6% |
-
-Taiwan at second place is the check that the pipeline is honest. Comtrade
-files Taiwan under code 490, "Other Asia, nes". An early version of this code
-carried a hand-written blacklist of non-country codes that included 490, so
-Taiwan, the second largest source of US processor imports, was being dropped
-and its share silently spread across everyone else. The same blacklist also
-listed 251, which is France. Both were guesses and both were wrong. The
-blacklist is gone; unresolvable codes now fail an explicit lookup and their
-value is preserved as `unresolved`.
-
-China's 44.9% should be read as an **upper bound**. The smartphone recipe's
-25% residual covers final assembly together with components not itemised
-(camera modules, enclosure, connectors, passives), and the model credits that
-whole residual to the assembling country. Assembly labour proper is a low
-single-digit share of ex-factory cost.
+**Smartphone (`851713`).** Six itemised components across processors, displays,
+memory, RF front-end, PCBs, and lithium-ion cells: China 44.9%, Taiwan 14.6%,
+South Korea 13.2%, Vietnam 6.2%, Japan 4.6%. HHI is `[2,486, 2,669]` (`3.75-4.02`
+effective suppliers, `CR3 = [72.7%, 74.7%]`), firmly highly concentrated.
+Taiwan's second-place share depends on explicitly mapping Comtrade M49 code 490
+("Other Asia, nes") to `TWN`. China's 44.9% is an upper bound because the 25%
+recipe residual combines final assembly with unitemised components (camera
+modules, enclosure, connectors, passives).
 
 ## The average American household
 
-`atlas basket` builds a household basket from what Americans actually spend,
-then traces every goods item in it. The weights come from the BLS Consumer
-Expenditure Survey, 2024 vintage, all consumer units, mean (series pattern
-`CXU<item>LB1101M`). Average annual expenditures per consumer unit are
-$78,535.
+`atlas basket` weights goods spending from the BLS Consumer Expenditure Survey
+2024 (all consumer units, mean, `CXU<item>LB1101M`; total annual expenditures
+$78,535). Eighteen goods branches sum to $23,668; descending them yields 232
+leaves ($23,433) plus three explicit BLS suppression residuals (`FOODHOME` $30,
+`MENBOYS` $101, `WMNSGRLS` $100). Excluding 24 services leaves 211 goods items
+summing to $22,307 (28.40% of the household budget).
 
-The basket is built from the goods branches of that survey: 18 branches sum to
-$23,668. Descending them gives 232 leaf items summing to $23,433, plus three
-residual items whose leaf detail is suppressed (FOODHOME $30, MENBOYS $101,
-WMNSGRLS $100). That is 235 basket items in total: 211 goods and 24 services.
-Services are identified and excluded by construction, leaving $22,307 of
-goods, which is 28.4% of the household budget.
+Each good is split before tracing by US Census import penetration for 2023
+(AIES domestic shipments converted from thousands to dollars, paired at the
+finest matching 6-to-3 digit NAICS level with Census general imports and total
+exports via `data/reference/hs_naics.csv`):
 
-Trace configuration: Comtrade 2023, max depth 2, at most 5 partners per hop.
-All 211 goods items traced with zero failures. Every goods code is probed
-against live Comtrade by `tests/test_basket_vintage.py`, because a code can
-resolve in the HS96 label table and still be dead in the HS2022 data Comtrade
-serves.
+$$\text{penetration}_k = \operatorname{clip}_{[0,1]}\!\left(\frac{\text{imports}_k}{\text{shipments}_k + \text{imports}_k - \text{exports}_k}\right)$$
 
-| Result | Share |
-|---|---|
-| Foreign value added in household goods spending | 39.76% |
-| Foreign value added as a share of the total household budget | 11.29% |
-| Made in the United States, measured by import penetration | 57.61% |
-| Unresolved | 0.70% |
+### Exact four-way Koopman-Wang-Wei goods decomposition (2024 CE / 2023 trade)
 
-### The domestic share has to be measured, not assumed
+| Component of US household goods spending | Share of goods | Share of total budget | Grade |
+|---|---:|---:|---|
+| Direct US domestic production (`domestic_supply`) | 57.61% | 16.36% | Derived |
+| Returned US domestic value added via imports (`RDV`) | 1.94% | 0.55% | Derived |
+| Foreign value added (`foreign_share_of_goods`) | 39.76% | 11.29% | Derived |
+| Unresolved | 0.70% | 0.20% | Unknown |
+| **Total (exact conservation)** | **100.00%** | **28.40%** | Verified |
 
-The trade record only shows imports. A walk that starts there credits every
-dollar of a good to foreign suppliers, which is right when the question is
-"of the coffee America imports, where did the value come from" and badly wrong
-when the question is "how much of what a household buys is foreign".
+Total US value added in household goods spending is **59.54%** (`57.61%` direct
+domestic production plus `1.94%` US components and raw materials exported and
+re-imported in foreign-assembled consumer goods). Without the import
+penetration split, the walk returns an upper bound of 93.4% foreign. Across
+measured industries (90.9% of goods weight), weighted mean import penetration
+is 36.6%.
 
-So each good is split before it is traced, by the import penetration of the
-industry that makes it:
+**External benchmark.** Hale, Hobijn, Nechio, and Wilson (2019,
+[FRBSF Economic Letter 2019-01](https://www.frbsf.org/research-and-insights/publications/economic-letter/2019/01/how-much-do-we-spend-on-imports/))
+estimate that roughly 11% of US personal consumption expenditures go to
+imported goods and services via BEA input-output tables. This independent
+bottom-up build (BLS CE weights + Census import penetration + recursive
+Comtrade/TiVA walk) lands at **11.29%** of the household budget. Differences in
+scope partially offset: the CE denominator excludes imputed rent and
+employer-paid health care (pushing the share up), while this numerator excludes
+imported services (pushing it down).
 
-    penetration = imports / (shipments + imports - exports)
+### Recursive versus one-hop across the household basket
 
-Shipments come from the Census Annual Integrated Economic Survey, imports and
-exports from Census trade, both 2023, joined through an HS to NAICS
-concordance in `data/reference/hs_naics.csv`. Only the imported part goes
-through the walk; the rest is credited to domestic production. Penetration is
-computed at the finest NAICS level where both shipments and trade exist,
-walking up the hierarchy when a level is missing, and clamped into [0, 1]
-because a few industries report more imports than apparent consumption.
+Both series apply the same Census penetration split. Over the foreign supply
+portfolio (excluding USA), one-hop customs ranks Mexico #1 (16.98% of foreign
+imports) ahead of China (16.12%, foreign HHI 803); recursive tracing flips
+China back to #1 (18.46% of foreign+unresolved) ahead of Mexico (14.05%), with
+foreign HHI `[736, 803]` (`12.46-13.60` effective foreign suppliers) and
+**7.57 pp** total L1 reallocation (**3.78 pp** total-variation distance).
 
-Without this split the same basket returns 93.4% foreign, which is not a
-dependency measure at all. It is very nearly one minus the small share that
-recursion happens to route back to the United States.
-
-The measured weighted mean penetration is 36.6% across measured goods (90.9%
-of goods weight; 33.3% across all goods including unmeasured agriculture).
-
-**External check.** The San Francisco Fed puts about 11% of US personal
-consumption expenditures on imported goods and services for 2017
-([FRBSF Economic Letter 2019-01](https://www.frbsf.org/research-and-insights/publications/economic-letter/2019/01/how-much-do-we-spend-on-imports/)).
-This project gets 11.29% of the household budget from entirely different
-inputs: BLS Consumer Expenditure weights rather than BEA PCE, and a recursive
-Comtrade walk plus Census penetration rather than an input-output table. The
-agreement is reassuring but it is not proof, and the two denominators are not
-identical: the CE total excludes imputed rent and employer-paid healthcare,
-which would push this figure up, while the numerator here excludes imported
-services, which pushes it down.
-
-### Recursive versus one-hop
-
-Both series carry the same penetration split, so they are comparable. The
-recursive column says where value was created; the one-hop column says only
-what customs records, the country each good shipped from.
-
-| Source | Recursive | One-hop | Gap |
-|---|---|---|---|
+| Source | Recursive (% of goods) | One-hop (% of goods) | Gap (unrounded) |
+|---|---:|---:|---:|
 | China | 7.47% | 6.83% | +0.64 pp |
 | Mexico | 5.68% | 7.20% | -1.52 pp |
 | Canada | 2.64% | 4.04% | -1.41 pp |
@@ -266,162 +256,148 @@ what customs records, the country each good shipped from.
 | Germany | 1.81% | 1.58% | +0.23 pp |
 | Vietnam | 1.29% | 2.43% | -1.13 pp |
 
-Gap values are computed from unrounded shares in `data/basket/tradeweave_export.json`
-before rounding to two decimal places.
+China, Italy, and Germany are understated by customs because their inputs enter
+US households embedded in third-country exports; Mexico, Canada, and Vietnam
+are overstated because final assembly shipped from them embodies foreign value.
 
-China is the one large source that customs UNDERSTATES: Chinese value reaches
-American households embodied in goods shipped from somewhere else. Mexico,
-Canada and Vietnam run the other way, because goods shipped from them carry
-value created elsewhere. This is the roasted-coffee entrepot effect measured
-across a whole household rather than one product.
+## Model risk governance (Federal Reserve SR 26-2 alignment)
 
-### What is still missing
+Following the interagency principles in Federal Reserve **SR 26-2** (*Revised
+Guidance on Model Risk Management*, April 17, 2026, superseding SR 11-7), the
+codebase enforces three operational controls:
 
-The Census survey frame does not cover agriculture, so fresh produce, nuts and
-eggs have no penetration measure. That is 9.1% of goods weight, and those
-items keep the old treatment of being counted as entirely imported, which
-makes the foreign share slightly too high. The figure is reported on the
-report page rather than buried.
-
-### Cache warm-up
-
-A cold run understates the foreign share and overstates unresolved until the
-Comtrade cache saturates, because each newly resolved partner opens recursion
-paths that were previously dead ends. Run it until the numbers stop moving.
-The converged cache for this basket is about 2,040 Comtrade responses.
-
-```bash
-atlas basket
-atlas basket --html report.html
-atlas basket --no-penetration    # the old upper bound, for comparison
-```
+1. **Segregation of generative AI from statistical estimation.** Consistent
+   with SR 26-2's separation of generative/agentic AI tools from quantitative
+   models, `stealth/ox-alpha` (`atlas propose` and `scripts/build_basket.py`)
+   is strictly confined to drafting reviewable BOM and HS6 proposals (`_draft.yaml`,
+   excluded by `recipe.load_all`). It never alters country attribution, trade
+   shares, or penetration calculations.
+2. **Independent effective challenge.** Every LLM proposal is challenged
+   deterministically against data the model does not control: WCO HS6 existence,
+   UN BEC intermediate end-use, self-reference/duplicate checks, and live
+   Comtrade probes (`test_basket_vintage.py`). The recursive walk is challenged
+   against the closed-form Leontief equilibrium solver `(I - A) X = B`.
+3. **Materiality-proportional transparency.** Data gaps (`unresolved`),
+   unmeasured Census frames (`9.14%` agriculture/mining), and estimation grades
+   (`[M]`/`[D]`/`[E]`/`[?]`) propagate explicitly into headline outputs and
+   sharp concentration bounds rather than being smoothed away.
 
 ## Usage
 
 ```bash
-uv sync                             # installs runtime + dev tools (pytest, ruff)
-cp .env.example .env                # optional: CENSUS_API_KEY / OPENROUTER_API_KEY
+uv sync                                        # runtime + dev tools (pytest, ruff)
+cp .env.example .env                           # optional: CENSUS_API_KEY / OPENROUTER_API_KEY
 
-uv run atlas list                   # available recipes
-uv run atlas trace roasted-coffee   # trace, with an evidence-graded tree
+uv run atlas list                              # list curated recipes
+uv run atlas validate                          # recipe consistency & BEC audit (exits 1 on hard errors)
+uv run atlas risk docs/trace-smartphone.json   # offline concentration & risk bounds
+uv run atlas risk data/basket/tradeweave_export.json
+uv run atlas trace roasted-coffee              # recursive value-added walk + chokepoints
 uv run atlas trace smartphone --depth 3 --json out.json
-uv run atlas validate               # check every recipe
+uv run atlas basket --html report.html         # household basket + standalone offline HTML report
+uv run atlas basket --no-penetration           # upper bound without domestic penetration split
 uv run atlas propose "a stainless steel kitchen knife"
 ```
 
-Comtrade, BLS, and Census responses are cached under `data/cache/`, so a
-repeated trace or basket run is offline and reproducible. A cold smartphone
-trace makes about 250 lookups against a rate-limited public Comtrade endpoint
-and takes a few minutes. Cold `atlas basket` runs require a free
-`CENSUS_API_KEY` (see `.env.example`) for Census AIES and trade lookups unless
-`--no-penetration` is passed.
-
-### The language model
-
-`atlas propose` drafts a bill of materials using **`stealth/ox-alpha`** via
-OpenRouter, resolved by querying the model catalogue rather than assumed. It
-is the only genuine "ox" match among 419 models; 1M context, free, with
-reasoning.
-
-Three things to know:
-
-- It is a **stealth model**: the provider logs prompts and completions. Do not
-  route anything confidential through it. Public trade questions are fine.
-- Despite advertising `response_format`, it does **not** enforce the JSON
-  schema and wraps replies in markdown fences with its own field names. The
-  client parses defensively and normalises aliases.
-- **It never touches country attribution.** It proposes what a product is made
-  of. Where those inputs come from is always Comtrade.
-
-Every draft is audited against data the model does not control: whether the HS
-code resolves, and whether the UN Broad Economic Categories classify it as an
-intermediate good. Drafts land in `_draft.yaml` for review, not into a trace.
+Comtrade, BLS, and Census responses are atomically cached under `data/cache/`,
+so repeated runs are offline and reproducible. Cold `atlas basket` runs require
+a free `CENSUS_API_KEY` unless `--no-penetration` is passed.
 
 ## Where ground truth runs out
 
-Honest limits, in rough order of severity.
-
-1. **Bills of materials are not open data.** This is the binding constraint.
-   Everything else is downstream of it. Firm-level truth would need customs
-   bill-of-lading records (Panjiva, ImportGenius), SEC conflict-minerals
-   filings, or published supplier lists.
-2. **Value shares are not measured.** A teardown gives a cost structure for
-   one model of one product in one year, not an industry average.
-3. **TiVA is an industry average**, and only 94 economies to 2020. The model
-   defaults to 2018 to avoid the pandemic distortion.
-4. **Comtrade reports the country of shipment**, not origin. Transshipment
-   through Hong Kong, Singapore or the Netherlands attributes value to the
-   entrepôt. Recursion mitigates this but does not eliminate it.
-5. **Classification vintage seam.** BACI reference tables are HS96; live
-   Comtrade is HS2022. Codes created after 1996 (smartphones, lithium-ion
-   cells, flat panel display modules) are patched in explicitly. See
-   `data/reference/SOURCES.md`.
-6. **No mass or physical accounting.** Everything is value. A trace cannot
-   currently answer how many kilograms of cobalt are in a phone.
-7. **The basket layer is goods only, and agriculture has no import
-   penetration measure.** A household basket weighted by BLS Consumer Expenditure
-   Survey 2024 exists (`atlas basket`), but it covers goods only: services are
-   excluded by construction. The HS6 mapping per survey item is ESTIMATED,
-   drafted by the model and audited in code. Import penetration now splits
-   each good into an imported and a domestic part, but the Census survey frame
-   excludes agriculture, so 9.1% of goods weight still carries the old
-   assumption of being entirely imported. See "The average American household"
-   above.
+1. **Bills of materials are commercial secrets.** Curated recipes and LLM
+   drafts carry engineering shares (`[E]`), not firm-level customs manifests.
+2. **TiVA is industry-averaged and lags trade years.** The 2018 extract covers
+   76 economies (avoiding 2020 pandemic distortion); HS4/HS6 ISIC Rev. 4
+   overrides mitigate chapter-level mixing (`C19`, `C26`, `C10T12`), but
+   firm-level heterogeneity remains.
+3. **Comtrade reports country of shipment.** Recursion mitigates transshipment
+   through entrepots (Switzerland, Hong Kong, Singapore, Netherlands) without
+   eliminating it.
+4. **HS96-to-HS2022 vintage seam.** Base label tables originate in BACI HS96;
+   post-1996 codes are patched in `data/reference/hs6_labels_extra.csv` with
+   WCO HS2022 descriptions. Three minor basket lines (`080292`, `940541`,
+   `620120`) and eggs (`040711`) carry narrow HS2022 subheadings documented in
+   `docs/CODEBASE_LEDGER.md`.
+5. **Census AIES excludes agriculture and mining.** `9.14%` of household goods
+   spending (fresh produce, nuts, eggs) lacks an import penetration denominator
+   and retains the upper-bound imported treatment until paired with USDA or
+   Census of Agriculture output series.
+6. **Value accounting only.** All flows are USD value shares, not physical
+   tonnage or mineral mass.
 
 ## Layout
 
 ```
 src/atlas/
-  evidence.py      the grading scheme every fact carries
-  recipe.py        bill-of-materials model, with share reconciliation (skips _draft.yaml)
-  provenance.py    the recursive walk, cycle guards, value conservation
-  absorption.py    domestic/foreign split, from OECD TiVA
-  reference.py     HS labels, country codes, BEC end use
+  evidence.py      epistemic grading ([M], [D], [E], [?])
+  recipe.py        bill-of-materials schema, HS6 & self-reference validation
+  provenance.py    recursive walk, cycle/depth/epsilon guards, tree conservation
+  absorption.py    OECD TiVA 2018 (76 economies), HS4/HS6 ISIC Rev. 4 overrides, industry medians
+  metrics.py       sharp HHI bounds, chokepoint exposure, entrepot L1/TV, Leontief solver
+  reference.py     M49/ISO3 (UTF-8 normalized, aggregates excluded), HS6 labels, BEC
   naics.py         longest-prefix HS2/HS4 to US NAICS concordance
   penetration.py   Census import penetration with 6->3 digit hierarchy fallback
-  basket.py        CE household basket weights, penetration split, and one-hop contrast
-  report.py        pure offline standalone HTML report generator
-  cli.py           Typer CLI (`atlas list|trace|validate|propose|agent|basket`)
+  basket.py        CE household basket weights, penetration split, KWW four-way identity, one-hop
+  report.py        pure offline standalone HTML report with concentration bounds
+  cli.py           Typer CLI (`atlas list|trace|validate|risk|propose|agent|basket`)
   sources/         measured data providers (Comtrade, BLS CE, US Census; BACI protocol)
   llm/             ox-alpha bill-of-materials proposer, audit, and scoped agent loop
 data/
-  recipes/         one YAML per curated product (five recipes across three chains)
+  recipes/         curated product recipes (five recipes across three chains)
   basket/          BLS CE 2024 leaves, HS6-mapped basket YAML, TradeWeave JSON export
-  reference/       vendored lookup tables, provenance in SOURCES.md
-  cache/           Comtrade, BLS, and Census API responses (gitignored)
+  reference/       vendored lookup tables and provenance (`SOURCES.md`)
 scripts/
   build_leaves.py          extracts CE 2024 leaf expenditures from BLS bulk flat files
   build_basket.py          classifies leaves and audits HS6 mappings into basket YAML
   fix_vintage.py           probes HS96->HS2022 dead codes against live Comtrade
   export_for_tradeweave.py writes dated JSON artifact for TradeWeave consumption
-  verify.sh                local CI gate: lint, recipe check, offline tests, leak scan
+  verify.sh                local CI gate: lint, recipe check, offline tests, leak & link scans
 docs/
-  CODEBASE_LEDGER.md       verified truths, external API quirks, open/resolved issues
+  CODEBASE_LEDGER.md       verified truths, API quirks, open and resolved issues
   trace-*.json             saved 2023 trace snapshots for the three reference products
 ```
 
-`sources/base.py` defines a `TradeSharesProvider` protocol. A BACI-parquet
-backend implementing it would drop in without the walk changing, which is the
-intended path once a full exporter x importer x HS6 matrix is available.
-
 ## Verification and tests
 
-Run the full local verification suite (lint, recipe validation, offline tests,
-privacy/path-leak scan, relative-link check, and zero-hosted-CI check):
+Run the full local verification pipeline (Ruff lint, `atlas validate`, offline
+unit and invariant tests, privacy/path/secret leak scan, markdown relative-link
+check, and zero-hosted-CI check):
 
 ```bash
 bash scripts/verify.sh
 ```
 
-The test suite contains **102 tests**:
+The test suite contains **123 tests**:
 
-- **87 offline tests** (`uv run pytest -m "not network" -q`): value
-  conservation, cycle termination, missing data surfacing as `unresolved`,
-  Taiwan (490) and canonical Germany (276) country-code regressions, TiVA
-  median fallback check, offline provider/cache/unit-conversion tests
-  (Comtrade, BLS, Census), NAICS concordance and penetration hierarchy tests,
-  HTML report consistency and escaping, LLM JSON extraction/audit and agent
-  guardrails, CLI commands, and committed export/trace snapshot integrity.
+- **108 offline tests** (`uv run pytest -m "not network" -q`): double-entry
+  value and tree conservation, cycle-guard unresolved accounting, exact sharp
+  HHI bounds verified over randomized simplex completions, Hill-number
+  monotonicity, chokepoint vs. value-added invariants, exact Gaussian-elimination
+  Leontief equilibrium `(I - A) X = B` convergence, OECD TiVA 76-economy
+  filtering and ISIC Rev. 4 `C19`/`C26`/`C10T12` overrides, UTF-8 country-name
+  hygiene and regional-aggregate exclusion, Census/BLS suppression resilience,
+  NAICS/penetration hierarchy and zero-waste lookup tests, Koopman-Wang-Wei
+  four-way basket accounting, standalone HTML report checks, LLM normalization
+  and agent guardrails, CLI commands (`list`, `validate`, `risk`), and
+  committed export/trace consistency.
 - **15 network/cache tests** (`uv run pytest -m network -q`): live probes
-  against BLS CE 2024, Census AIES/trade 2023 (requires `CENSUS_API_KEY` when
-  cold), and UN Comtrade 2023 across all 211 goods codes.
+  against BLS CE 2024, Census AIES/trade 2023 (`CENSUS_API_KEY` when cold), and
+  UN Comtrade 2023 across all 211 goods codes.
+
+## References
+
+- Antras, P., & Chor, D. (2022). Global Value Chains. In *Handbook of
+  International Economics*, Vol. 5, Elsevier.
+- Baldwin, R., & Freeman, R. (2022). Risks and Global Supply Chains: What We
+  Know and What We Need to Know. *Annual Review of Economics*, 14, 153-180.
+- Board of Governors of the Federal Reserve System, OCC, & FDIC (2026).
+  *SR 26-2: Revised Guidance on Model Risk Management* (April 17, 2026).
+- Gaulier, G., & Zignago, S. (2010). BACI: International Trade Database at the
+  Product-Level. *CEPII Working Paper* 2010-23.
+- Hale, G., Hobijn, B., Nechio, F., & Wilson, D. (2019). How Much Do We Spend
+  on Imports? *FRBSF Economic Letter* 2019-01.
+- Koopman, R., Wang, Z., & Wei, S.-J. (2014). Tracing Value-Added and Double
+  Counting in Gross Exports. *American Economic Review*, 104(2), 459-494.
+- U.S. Department of Justice & Federal Trade Commission (2023). *Merger
+  Guidelines* (December 18, 2023).

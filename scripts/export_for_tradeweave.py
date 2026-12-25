@@ -102,6 +102,9 @@ def main() -> None:
             "foreign_share_of_goods": round(result.foreign_share_of_goods, 8),
             "foreign_share_of_budget": round(result.foreign_share_of_budget, 8),
             "domestic_supply": round(result.domestic_supply, 8),
+            "returned_domestic_value_added": round(
+                result.returned_domestic_value_added, 8
+            ),
             "unresolved": round(result.unresolved, 8),
             "unmeasured_weight": round(result.unmeasured_weight, 8),
             "goods_share_of_total": round(result.goods_share_of_total, 8),

@@ -16,6 +16,7 @@ visible.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -69,9 +70,26 @@ class Basket(BaseModel):
     items: list[BasketItem] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
 
+    @field_validator("market")
+    @classmethod
+    def _normalize_market(cls, v: str) -> str:
+        code = v.strip().upper()
+        if not (len(code) == 3 and code.isalpha()):
+            raise ValueError(f"market must be a 3-letter ISO3 code, got {v!r}")
+        return code
+
+    @model_validator(mode="after")
+    def _unique_item_codes(self) -> Basket:
+        seen: set[str] = set()
+        for item in self.items:
+            if item.item_code in seen:
+                raise ValueError(f"duplicate item_code in basket: {item.item_code!r}")
+            seen.add(item.item_code)
+        return self
+
 
 def load_basket(path: Path) -> Basket:
-    data = yaml.safe_load(path.read_text())
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return Basket(**data)
 
 
@@ -82,20 +100,24 @@ def weights(basket: Basket, means: dict[str, float]) -> dict[str, float]:
     with no observed mean expenditure is dropped rather than zeroed, so its
     absence does not distort the shares of the items that remain.
 
-    Raises ValueError if the goods total across those items is zero.
+    Raises ValueError if any observed goods expenditure is negative/non-finite
+    or if the goods total across those items is non-positive.
     """
-    goods_total = sum(
-        means[i.item_code]
-        for i in basket.items
-        if i.is_goods and i.item_code in means
-    )
-    if goods_total == 0:
+    observed: list[tuple[str, float]] = []
+    for item in basket.items:
+        if not item.is_goods or item.item_code not in means:
+            continue
+        val = float(means[item.item_code])
+        if not math.isfinite(val) or val < 0.0:
+            raise ValueError(
+                f"invalid mean expenditure for {item.item_code!r}: {val!r}"
+            )
+        observed.append((item.item_code, val))
+
+    goods_total = sum(v for _, v in observed)
+    if goods_total <= 0.0:
         raise ValueError("goods total is zero; cannot compute basket weights")
-    return {
-        i.item_code: means[i.item_code] / goods_total
-        for i in basket.items
-        if i.is_goods and i.item_code in means
-    }
+    return {code: val / goods_total for code, val in observed}
 
 
 @dataclass
@@ -105,6 +127,10 @@ class BasketResult:
     `origins` and `unresolved` are shares of total GOODS value, so they sum
     to one. The budget-level figures scale that by how much of household
     spending the goods actually represent.
+
+    Exact Koopman-Wang-Wei (2014) four-way goods-spending identity:
+        domestic_supply + returned_domestic_value_added
+        + foreign_share_of_goods + unresolved == 1.0
     """
 
     year: int
@@ -127,12 +153,46 @@ class BasketResult:
     agriculture, which the Census AIES frame does not cover. That weight keeps
     the upper-bound treatment, so it is stated rather than buried."""
 
+    @property
+    def resolved(self) -> float:
+        return sum(self.origins.values())
+
+    @property
+    def domestic_total(self) -> float:
+        """Total market value added: direct domestic production plus RDV."""
+        return self.origins.get(self.market, 0.0)
+
+    @property
+    def returned_domestic_value_added(self) -> float:
+        """Domestic value exported as intermediates and re-imported in goods (RDV).
+
+        In Koopman, Wang and Wei (2014) accounting, this is domestic value
+        added returned home embedded in foreign imports:
+            RDV = origins[market] - domestic_supply
+        """
+        return max(0.0, self.domestic_total - self.domestic_supply)
+
     def check_conservation(self, tol: float = 1e-6) -> None:
-        total = sum(self.origins.values()) + self.unresolved
+        total = self.resolved + self.unresolved
         if abs(total - 1.0) > tol:
             raise AssertionError(
-                f"value not conserved: resolved {sum(self.origins.values()):.9f} + "
+                f"value not conserved: resolved {self.resolved:.9f} + "
                 f"unresolved {self.unresolved:.9f} = {total:.9f}"
+            )
+        if self.unresolved < -tol:
+            raise AssertionError(f"negative unresolved weight: {self.unresolved:.9f}")
+        for iso, w in self.origins.items():
+            if w < -tol:
+                raise AssertionError(f"negative origin weight for {iso}: {w:.9f}")
+        four_way = (
+            self.domestic_supply
+            + self.returned_domestic_value_added
+            + self.foreign_share_of_goods
+            + self.unresolved
+        )
+        if abs(four_way - 1.0) > tol:
+            raise AssertionError(
+                f"four-way value decomposition not conserved: {four_way:.9f}"
             )
 
 
@@ -162,6 +222,12 @@ def aggregate(
     entirely traced, and its weight is reported in `unmeasured_weight` so the
     residual upper bound stays visible.
     """
+    if "TOTALEXP" not in means:
+        raise ValueError("means must include 'TOTALEXP' to compute budget shares")
+    total_exp = float(means["TOTALEXP"])
+    if not (math.isfinite(total_exp) and total_exp > 0.0):
+        raise ValueError(f"TOTALEXP must be finite and positive, got {total_exp!r}")
+
     w = weights(basket, means)
     items_by_code = {i.item_code: i for i in basket.items}
 
@@ -200,8 +266,12 @@ def aggregate(
         if item.hs6 in recipes_by_hs6:
             recipe = recipes_by_hs6[item.hs6]
         else:
-            recipe = Recipe(slug=item.item_code, name=item.label,
-                             hs6=item.hs6, components=[])
+            recipe = Recipe(
+                slug=item.item_code,
+                name=item.label,
+                hs6=item.hs6,
+                components=[],
+            )
         try:
             result = tracer.trace(recipe, market=basket.market)
         except Exception:
@@ -212,7 +282,7 @@ def aggregate(
             origins[iso3] = origins.get(iso3, 0.0) + traced_weight * share
         unresolved += traced_weight * result.unresolved
 
-    goods_share_of_total = weighted_spend / means["TOTALEXP"]
+    goods_share_of_total = weighted_spend / total_exp
     foreign_share_of_goods = sum(
         v for k, v in origins.items() if k != basket.market
     )

@@ -19,6 +19,13 @@ from pydantic import BaseModel, Field, field_validator
 from .evidence import Grade
 
 
+def _validate_hs6(v: str) -> str:
+    v = v.strip()
+    if not (v.isdigit() and len(v) == 6):
+        raise ValueError(f"hs6 must be 6 digits, got {v!r}")
+    return v
+
+
 class Component(BaseModel):
     """One input to a product: an HS6 good and its share of parent value."""
 
@@ -41,10 +48,7 @@ class Component(BaseModel):
     @field_validator("hs6")
     @classmethod
     def _hs6_shape(cls, v: str) -> str:
-        v = v.strip()
-        if not (v.isdigit() and len(v) == 6):
-            raise ValueError(f"hs6 must be 6 digits, got {v!r}")
-        return v
+        return _validate_hs6(v)
 
 
 class Recipe(BaseModel):
@@ -62,13 +66,32 @@ class Recipe(BaseModel):
     components: list[Component] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
 
+    @field_validator("hs6")
+    @classmethod
+    def _hs6_shape(cls, v: str) -> str:
+        return _validate_hs6(v)
+
     @property
     def component_share_total(self) -> float:
         return sum(c.value_share for c in self.components)
 
     def consistency_warnings(self) -> list[str]:
-        """Shares must reconcile. Silence here is part of the quality gate."""
+        """Shares must reconcile. Silence here is part of the quality gate.
+
+        A bare recipe (`components=[]`, `assembly_value_share=0.0`) is the
+        standard representation of a good without a curated bill of materials
+        (for example, basket items traced via OECD TiVA), so it carries no
+        share-sum warning.
+        """
         out: list[str] = []
+        if not self.components:
+            if self.assembly_value_share > 0.0:
+                out.append(
+                    f"{self.slug}: assembly_value_share={self.assembly_value_share:.3f} "
+                    "is ignored when components is empty (TiVA split applies instead)"
+                )
+            return out
+
         total = self.component_share_total + self.assembly_value_share
         if abs(total - 1.0) > 0.02:
             out.append(
@@ -77,6 +100,10 @@ class Recipe(BaseModel):
             )
         seen: set[str] = set()
         for c in self.components:
+            if c.hs6 == self.hs6:
+                out.append(
+                    f"{self.slug}: component {c.hs6} matches the finished product hs6"
+                )
             if c.hs6 in seen:
                 out.append(f"{self.slug}: duplicate component hs6 {c.hs6}")
             seen.add(c.hs6)
@@ -84,7 +111,7 @@ class Recipe(BaseModel):
 
 
 def load_recipe(path: Path) -> Recipe:
-    data = yaml.safe_load(path.read_text())
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return Recipe(**data)
 
 

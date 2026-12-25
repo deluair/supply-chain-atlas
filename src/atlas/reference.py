@@ -20,24 +20,39 @@ REF_DIR = Path(__file__).resolve().parents[2] / "data" / "reference"
 #: US processor imports.
 PARTNER_OVERRIDES: dict[int, str] = {490: "TWN"}
 
+#: Non-country regional/customs-union aggregates present in the BACI country
+#: table with placeholder codes (R20 = Europe EFTA nes, ZA1 = Southern African
+#: Customs Union ...1999). Excluding them from m49_to_iso3() ensures Comtrade
+#: partner rows for these aggregates remain unattributed (`unresolved`) rather
+#: than appearing as synthetic country codes in `origins`.
+EXCLUDED_AGGREGATE_M49: frozenset[int] = frozenset({697, 711})
+
 #: Display names for codes whose reference-table name is a Comtrade artefact.
 NAME_OVERRIDES: dict[int, str] = {490: "Taiwan (Comtrade: Other Asia, nes)"}
+
+
+def _is_valid_iso3(code: str) -> bool:
+    return len(code) == 3 and code.isalpha() and code.isascii() and code.isupper()
 
 
 @cache
 def m49_to_iso3() -> dict[int, str]:
     out: dict[int, str] = {}
-    with open(REF_DIR / "countries_m49.csv") as f:
+    with open(REF_DIR / "countries_m49.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            if row["iso3"]:
-                out[int(row["m49"])] = row["iso3"]
+            m49 = int(row["m49"])
+            iso = row["iso3"].strip().upper()
+            if m49 in EXCLUDED_AGGREGATE_M49:
+                continue
+            if _is_valid_iso3(iso):
+                out[m49] = iso
     out.update(PARTNER_OVERRIDES)
     return out
 
 
 @cache
 def m49_to_name() -> dict[int, str]:
-    with open(REF_DIR / "countries_m49.csv") as f:
+    with open(REF_DIR / "countries_m49.csv", encoding="utf-8") as f:
         out = {int(r["m49"]): r["name"] for r in csv.DictReader(f)}
     out.update(NAME_OVERRIDES)
     return out
@@ -67,9 +82,9 @@ def hs6_labels() -> dict[str, str]:
     hs6_labels_extra.csv. See data/reference/SOURCES.md.
     """
     out: dict[str, str] = {}
-    with open(REF_DIR / "hs6_labels.csv") as f:
+    with open(REF_DIR / "hs6_labels.csv", encoding="utf-8") as f:
         out.update({r["hs6"]: r["name"] for r in csv.DictReader(f) if r["name"]})
-    with open(REF_DIR / "hs6_labels_extra.csv") as f:
+    with open(REF_DIR / "hs6_labels_extra.csv", encoding="utf-8") as f:
         out.update({r["hs6"]: r["name"] for r in csv.DictReader(f)})
     return out
 
@@ -81,7 +96,7 @@ def bec_end_use() -> dict[str, str]:
     Used to sanity-check language-model bill-of-materials proposals: a claimed
     component of another good ought to classify as intermediate (or mixed).
     """
-    with open(REF_DIR / "hs_bec.csv") as f:
+    with open(REF_DIR / "hs_bec.csv", encoding="utf-8") as f:
         return {r["hs6"]: r["end_use"] for r in csv.DictReader(f)}
 
 

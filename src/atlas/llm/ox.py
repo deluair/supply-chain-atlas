@@ -21,6 +21,7 @@ straight into a trace.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -36,8 +37,14 @@ DEFAULT_MODEL = "stealth/ox-alpha"
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["slug", "name", "hs6", "assembly_note", "assembly_value_share",
-                 "components"],
+    "required": [
+        "slug",
+        "name",
+        "hs6",
+        "assembly_note",
+        "assembly_value_share",
+        "components",
+    ],
     "properties": {
         "slug": {"type": "string"},
         "name": {"type": "string"},
@@ -152,28 +159,63 @@ def _extract_json(text: str) -> dict:
     if fence:
         text = fence.group(1).strip()
     try:
-        return json.loads(text)
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            return parsed
     except json.JSONDecodeError:
         pass
-    start = text.find("{")
-    if start == -1:
+
+    decoder = json.JSONDecoder()
+    idx = 0
+    while True:
+        start = text.find("{", idx)
+        if start == -1:
+            break
+        try:
+            obj, _ = decoder.raw_decode(text, start)
+        except json.JSONDecodeError:
+            idx = start + 1
+            continue
+        if isinstance(obj, dict):
+            return obj
+        idx = start + 1
+
+    if "{" not in text:
         raise ValueError(f"no JSON object in reply: {text[:200]!r}")
-    try:
-        obj, _ = json.JSONDecoder().raw_decode(text, start)
-    except json.JSONDecodeError as exc:
-        raise ValueError("unterminated or malformed JSON object in reply") from exc
-    if not isinstance(obj, dict):
-        raise ValueError(f"expected JSON object, got {type(obj).__name__}")
-    return obj
+    raise ValueError("unterminated or malformed JSON object in reply")
 
 
 #: The model does not reliably use our field names, so accept its synonyms.
 _ALIASES = {
-    "hs_code": "hs6", "hsCode": "hs6", "hs": "hs6", "code": "hs6",
-    "component": "name", "component_name": "name", "product": "name",
-    "share": "value_share", "value_share_pct": "value_share",
-    "rationale": "reasoning", "basis": "reasoning", "note": "reasoning",
+    "hs_code": "hs6",
+    "hsCode": "hs6",
+    "hs": "hs6",
+    "code": "hs6",
+    "component": "name",
+    "component_name": "name",
+    "product": "name",
+    "share": "value_share",
+    "value_share_pct": "value_share",
+    "rationale": "reasoning",
+    "basis": "reasoning",
+    "note": "reasoning",
 }
+
+
+def _parse_share(raw_share: object) -> float:
+    """Parse a decimal or percentage share into [0, 1] scale."""
+    if isinstance(raw_share, str):
+        s = raw_share.strip()
+        if s.endswith("%"):
+            val = float(s.rstrip("%").strip()) / 100.0
+        else:
+            val = float(s)
+    else:
+        val = float(raw_share)
+    # A model asked for shares sometimes answers in percent (e.g. 30 or "30").
+    if val > 1.0:
+        val = val / 100.0
+    return val
 
 
 def _normalise(obj: dict) -> dict:
@@ -186,28 +228,24 @@ def _normalise(obj: dict) -> dict:
         return out
 
     obj = fix(obj)
-    obj["components"] = [fix(c) for c in obj.get("components", [])]
+    obj["components"] = [
+        fix(c) for c in obj.get("components", []) if isinstance(c, dict)
+    ]
 
     for c in obj["components"]:
         c.setdefault("reasoning", "no rationale given by the model")
         c.setdefault("terminal", False)
-        raw_share = c.get("value_share")
-        if isinstance(raw_share, str):
-            s = raw_share.strip()
-            if s.endswith("%"):
-                c["value_share"] = float(s.rstrip("%").strip()) / 100.0
-            else:
-                c["value_share"] = float(s)
-        # A model asked for shares sometimes answers in percent (e.g. 30 or "30").
-        if c.get("value_share", 0) > 1.0:
-            c["value_share"] = c["value_share"] / 100.0
+        if "value_share" in c and c["value_share"] is not None:
+            c["value_share"] = _parse_share(c["value_share"])
 
     if "name" not in obj:
         obj["name"] = obj.get("slug", "unnamed product")
     if "slug" not in obj:
         obj["slug"] = re.sub(r"[^a-z0-9]+", "-", obj["name"].lower()).strip("-")
-    if "assembly_value_share" not in obj:
-        listed = sum(c.get("value_share", 0) for c in obj["components"])
+    if "assembly_value_share" in obj and obj["assembly_value_share"] is not None:
+        obj["assembly_value_share"] = _parse_share(obj["assembly_value_share"])
+    else:
+        listed = sum(c.get("value_share", 0.0) for c in obj["components"])
         obj["assembly_value_share"] = max(0.0, round(1.0 - listed, 4))
     obj.setdefault("hs6", "")
     obj.setdefault("assembly_note", "")
@@ -221,7 +259,7 @@ def _key_from_zshrc() -> str | None:
         return None
     m = re.search(
         r'^\s*export\s+OPENROUTER_API_KEY=["\']?([^"\'\s]+)',
-        rc.read_text(),
+        rc.read_text(encoding="utf-8"),
         re.MULTILINE,
     )
     return m.group(1) if m else None
@@ -239,27 +277,57 @@ def audit(proposal: dict) -> list[str]:
     labels, bec = hs6_labels(), bec_end_use()
     components = proposal.get("components") or []
 
-    total = sum(c["value_share"] for c in components)
-    total += proposal.get("assembly_value_share", 0.0)
+    comp_sum = 0.0
+    for c in components:
+        share = c.get("value_share")
+        if (
+            not isinstance(share, int | float)
+            or not math.isfinite(share)
+            or share <= 0.0
+            or share > 1.0
+        ):
+            notes.append(
+                f"{c.get('hs6', '?')} ({c.get('name', 'unnamed')}): "
+                f"invalid value_share {share!r}, expected (0, 1]"
+            )
+            continue
+        comp_sum += float(share)
+
+    assembly = proposal.get("assembly_value_share", 0.0)
+    if (
+        not isinstance(assembly, int | float)
+        or not math.isfinite(assembly)
+        or assembly < 0.0
+        or assembly >= 1.0
+    ):
+        notes.append(f"invalid assembly_value_share {assembly!r}, expected [0, 1)")
+        assembly = 0.0
+
+    total = comp_sum + float(assembly)
     if abs(total - 1.0) > 0.02:
         notes.append(f"shares sum to {total:.3f}, not 1.000")
 
     product_hs6 = str(proposal.get("hs6") or "").strip()
+    seen: set[str] = set()
     for c in components:
         code = str(c.get("hs6") or "").strip()
+        name = c.get("name", "unnamed")
         if not (code.isdigit() and len(code) == 6):
             notes.append(f"{code}: not a 6-digit code")
             continue
+        if code in seen:
+            notes.append(f"{code} ({name}): duplicate component HS6")
+        seen.add(code)
         if code == product_hs6:
             notes.append(
-                f"{code} ({c['name']}): same HS6 as the finished product, "
+                f"{code} ({name}): same HS6 as the finished product, "
                 "a component cannot be the product itself"
             )
         if code not in labels:
-            notes.append(f"{code} ({c['name']}): not in our HS96 or patch tables, verify it exists")
+            notes.append(f"{code} ({name}): not in our HS96 or patch tables, verify it exists")
         eu = bec.get(code)
         if eu in ("consumption", "capital"):
-            notes.append(f"{code} ({c['name']}): BEC classes this as {eu}, not intermediate")
+            notes.append(f"{code} ({name}): BEC classes this as {eu}, not intermediate")
     return notes
 
 
@@ -297,5 +365,8 @@ def propose_recipe(
             ),
         ],
     }
-    out_path.write_text(yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True))
+    out_path.write_text(
+        yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
     return recipe, notes

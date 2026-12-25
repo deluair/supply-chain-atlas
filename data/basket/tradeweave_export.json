@@ -172,7 +172,7 @@
   },
   {
    "iso3": "BLM",
-   "name": "Saint Barth\u00c3\u00a9lemy",
+   "name": "Saint Barth\u00e9lemy",
    "recursive_share": 4e-08,
    "one_hop_share": 0.0
   },
@@ -268,7 +268,7 @@
   },
   {
    "iso3": "CIV",
-   "name": "C\u00c3\u00b4te d'Ivoire",
+   "name": "C\u00f4te d'Ivoire",
    "recursive_share": 1.86e-06,
    "one_hop_share": 1.54e-06
   },
@@ -328,7 +328,7 @@
   },
   {
    "iso3": "CUW",
-   "name": "Cura\u00c3\u00a7ao",
+   "name": "Cura\u00e7ao",
    "recursive_share": 1.4e-07,
    "one_hop_share": 1.3e-07
   },
@@ -1258,7 +1258,7 @@
   },
   {
    "iso3": "TUR",
-   "name": "T\u00c3\u00bcrkiye",
+   "name": "T\u00fcrkiye",
    "recursive_share": 0.00336149,
    "one_hop_share": 0.00291268
   },

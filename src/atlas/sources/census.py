@@ -22,6 +22,7 @@ what an absent measurement means.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import time
@@ -36,6 +37,30 @@ EXPORTS_API = "https://api.census.gov/data/timeseries/intltrade/exports/naics"
 CACHE_DIR = Path(__file__).resolve().parents[3] / "data" / "cache" / "census"
 
 
+def _atomic_write_text(path: Path, text: str) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def _parse_nonneg_float(raw: object) -> float | None:
+    """Parse a Census numeric field, ignoring disclosure/suppression flags.
+
+    Census AIES and trade endpoints emit tokens such as "D" (disclosure
+    withheld), "S" (does not meet publication standards), "X", "N", or "Z".
+    Returning None keeps suppressed industries unmeasured rather than crashing.
+    """
+    if raw in (None, ""):
+        return None
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(val) or val < 0.0:
+        return None
+    return val
+
+
 def _key_from_dotfiles() -> str | None:
     """Optional fallback to ~/dotfiles/config.sh when env var is unset."""
     rc = Path.home() / "dotfiles" / "config.sh"
@@ -43,7 +68,7 @@ def _key_from_dotfiles() -> str | None:
         return None
     m = re.search(
         r'^\s*(?:export\s+)?CENSUS_API_KEY=["\']?([^"\'\s]+)',
-        rc.read_text(),
+        rc.read_text(encoding="utf-8"),
         re.MULTILINE,
     )
     return m.group(1) if m else None
@@ -81,7 +106,7 @@ class CensusProvider:
         """GET with cache and rate limit; None when the API returns no data."""
         path = self._cache_path(name)
         if path.exists():
-            text = path.read_text()
+            text = path.read_text(encoding="utf-8")
             # A cached empty body means the API reported no data.
             return json.loads(text) if text else None
 
@@ -105,7 +130,7 @@ class CensusProvider:
         # Census signals "no data" with a 204 and an empty body. Cache the
         # empty body too, so absence is as reproducible as presence: a code
         # with no trade today must still have no trade tomorrow, offline.
-        path.write_text(r.text if r.content else "")
+        _atomic_write_text(path, r.text if r.content else "")
         return r.json() if r.content else None
 
     def shipments(self, year: int) -> dict[str, float]:
@@ -113,7 +138,7 @@ class CensusProvider:
 
         Every NAICS level the AIES reports, 2 through 6 digits, so callers
         can pair shipments and trade at the SAME level. Converts the AIES
-        thousands to dollars.
+        thousands to dollars. Suppressed cells (D/S/X/N) are omitted.
         """
         payload = self._fetch_json(
             f"aies_basic_{year}",
@@ -122,20 +147,25 @@ class CensusProvider:
         )
         out: dict[str, float] = {}
         for row in self._rows(payload or []):
-            naics, val = row[0], row[1]
-            if not naics or val in (None, ""):
+            if len(row) < 2:
+                continue
+            naics, raw_val = row[0], row[1]
+            if not naics:
                 continue
             naics = str(naics).strip()
             if len(naics) > 6 or not naics.isdigit():
                 # AIES also reports 7 digit "kind of business" codes; those
                 # are outside the NAICS hierarchy this project walks.
                 continue
+            parsed = _parse_nonneg_float(raw_val)
+            if parsed is None:
+                continue
             # UNIT TRAP: RCPT_TOT_VAL is THOUSANDS of dollars. The trade
             # endpoints below report plain DOLLARS. This x1000 is the only
             # place the conversion may happen; dropping it understates
             # domestic supply a thousandfold, and the resulting import
             # penetration would still read like a plausible percentage.
-            out[naics] = float(val) * 1000.0
+            out[naics] = parsed * 1000.0
         return out
 
     def trade(self, naics: str, year: int) -> tuple[float, float]:
@@ -166,11 +196,12 @@ class CensusProvider:
 
         def total(payload) -> float:
             rows = self._rows(payload or [])
-            vals = [
-                float(row[1])
-                for row in rows
-                if len(row) > 1 and row[1] not in (None, "")
-            ]
+            vals = []
+            for row in rows:
+                if len(row) > 1:
+                    parsed = _parse_nonneg_float(row[1])
+                    if parsed is not None:
+                        vals.append(parsed)
             # Multiple data rows would be multiple detail levels of the same
             # measure, not additive parts of it. The calendar-year total is
             # the largest; a single row returns itself.

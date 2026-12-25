@@ -1,8 +1,9 @@
 """Standalone HTML report for a household basket result.
 
 One public function, `render_html`. It is pure: no network, no file reads,
-and imports limited to the standard library plus `atlas.basket`. All styling
-and all charts are inline, so the document works offline from a single file.
+and imports limited to the standard library plus `atlas.basket` and
+`atlas.metrics`. All styling and all charts are inline, so the document works
+offline from a single file.
 
 The point of the report is the disagreement between the recursive trace
 (where value was created) and the one-hop view (country of shipment). Every
@@ -15,6 +16,7 @@ import html
 from collections.abc import Iterable
 
 from .basket import BasketResult
+from .metrics import concentration_metrics
 
 #: How many rows the per-category section shows before it is capped.
 MAX_CATEGORY_ROWS = 25
@@ -221,7 +223,8 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
     # Countries appearing only in the one-hop series stay visible if they
     # belong to a shown country row; they never add rows of their own here.
     scale = max(
-        [w for _, w in ranked] + [one_hop_shares.get(iso, 0.0) for iso, _ in ranked]
+        [w for _, w in ranked]
+        + [one_hop_shares.get(iso, 0.0) for iso, _ in ranked]
         + [1e-9]
     )
     rows = "".join(
@@ -257,15 +260,65 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
     return (
         f"{caveat}"
         "<h2>Where the value comes from, two ways</h2>"
-        "<p class=\"note\">Top 12 countries by recursive share of goods value. "
+        '<p class="note">Top 12 countries by recursive share of goods value. '
         "The two bars rarely agree: customs records the country of shipment, "
         "the recursive walk follows the inputs. The gap between them is the finding.</p>"
-        "<p class=\"note\">The domestic row has no one-hop bar, and that is not "
+        '<p class="note">The domestic row has no one-hop bar, and that is not '
         "missing data. One-hop reads the import record, and a country does not "
         "import from itself, so the shipment view is structurally blind to value "
         "added at home. Only the recursive walk can see it.</p>"
         f"{legend}"
         f'<div class="chart">{rows}</div>'
+    )
+
+
+def _concentration_section(result: BasketResult) -> str:
+    """Foreign supplier concentration bounds (HHI, N_eff, CR3) without dropping unresolved."""
+    prof = concentration_metrics(
+        result.origins, result.unresolved, exclude_iso3=result.market
+    )
+    if prof.tier == "no_exposure":
+        return ""
+    neff_hi = (
+        f"{prof.effective_suppliers_upper:.2f}"
+        if prof.effective_suppliers_upper < 1e6
+        else "unbounded"
+    )
+    tier_label = prof.tier.replace("_", " ")
+    return (
+        "<h2>Foreign supply concentration</h2>"
+        '<p class="note">Computed over the foreign-plus-unresolved import portfolio '
+        f"(excluding {_esc(result.market)}). Sharp bounds hold unresolved weight "
+        "explicitly rather than renormalising it away: lower HHI assumes unresolved "
+        "trade is dispersed across distinct partners, upper HHI loads it onto the "
+        "largest foreign origin.</p>"
+        "<table>"
+        "<thead><tr>"
+        "<th>metric</th>"
+        '<th class="num">lower bound</th>'
+        '<th class="num">conditional</th>'
+        '<th class="num">upper bound</th>'
+        "</tr></thead>"
+        "<tbody>"
+        "<tr><td>Foreign HHI (10,000-point scale)</td>"
+        f'<td class="num">{prof.hhi_lower_10k:.0f}</td>'
+        f'<td class="num">{prof.hhi_conditional_10k:.0f}</td>'
+        f'<td class="num">{prof.hhi_upper_10k:.0f}</td></tr>'
+        "<tr><td>Effective foreign suppliers (1 / HHI)</td>"
+        f'<td class="num">{prof.effective_suppliers_lower:.2f}</td>'
+        f'<td class="num">{prof.effective_suppliers_conditional:.2f}</td>'
+        f'<td class="num">{neff_hi}</td></tr>'
+        "<tr><td>Top-1 foreign share (CR1)</td>"
+        f'<td class="num">{_pct(prof.cr1_lower)}</td>'
+        '<td class="num">-</td>'
+        f'<td class="num">{_pct(prof.cr1_upper)}</td></tr>'
+        "<tr><td>Top-3 foreign share (CR3)</td>"
+        f'<td class="num">{_pct(prof.cr3_lower)}</td>'
+        '<td class="num">-</td>'
+        f'<td class="num">{_pct(prof.cr3_upper)}</td></tr>'
+        "</tbody></table>"
+        f'<p class="note">DOJ/FTC 2023 concentration tier: <strong>{_esc(tier_label)}</strong> '
+        "(thresholds: 1,000 moderate, 1,800 highly concentrated).</p>"
     )
 
 
@@ -275,7 +328,7 @@ def _ranking_chart(result: BasketResult) -> str:
     rows = "".join(_single_row(iso, w, scale) for iso, w in ranked)
     return (
         "<h2>Source country ranking</h2>"
-        "<p class=\"note\">Recursive shares of total goods value, top 15, "
+        '<p class="note">Recursive shares of total goods value, top 15, '
         "values direct-labelled at the end of each bar.</p>"
         f'<div class="chart">{rows}</div>'
     )
@@ -285,7 +338,7 @@ def _per_category(result: BasketResult, item_labels: dict[str, str] | None) -> s
     if not result.per_item:
         return (
             "<h2>Per category</h2>"
-            "<p class=\"note\">No per-item traces are present in this result, "
+            '<p class="note">No per-item traces are present in this result, '
             "so there is nothing to break down by category.</p>"
         )
     labels = item_labels or {}
@@ -329,7 +382,7 @@ def _per_category(result: BasketResult, item_labels: dict[str, str] | None) -> s
     ])
     return (
         "<h2>Per category</h2>"
-        "<p class=\"note\">Each traced household item, resolved against unresolved. "
+        '<p class="note">Each traced household item, resolved against unresolved. '
         "The least explained categories are at the top on purpose.</p>"
         f"{legend}"
         f'<div class="chart">{"".join(parts)}</div>'
@@ -352,6 +405,17 @@ def _tiles(result: BasketResult) -> str:
         if result.domestic_supply > 0.0
         else "domestic supply (penetration disabled)"
     )
+    rdv = result.returned_domestic_value_added
+    reconcile_note = ""
+    if rdv > 5e-4:
+        reconcile_note = (
+            '<p class="note">Exact goods-spending decomposition: '
+            f"{_pct(result.domestic_supply)} direct domestic production + "
+            f"{_pct(rdv)} returned domestic value added via imports "
+            f"(total {_esc(result.market)} {_pct(result.domestic_total)}) + "
+            f"{_pct(result.foreign_share_of_goods)} foreign value added + "
+            f"{_pct(result.unresolved)} unresolved = 100.0%.</p>"
+        )
     return (
         '<div class="tiles">'
         + tile(
@@ -367,6 +431,7 @@ def _tiles(result: BasketResult) -> str:
         + tile(result.domestic_supply, domestic_label, "derived")
         + tile(result.unresolved, "unresolved, not attributed to any country", "unknown")
         + "</div>"
+        + reconcile_note
     )
 
 
@@ -447,7 +512,7 @@ def _table_view(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
     )
     return (
         "<h2>Table view</h2>"
-        "<p class=\"note\">The lead chart as plain data. Identity never depends "
+        '<p class="note">The lead chart as plain data. Identity never depends '
         "on colour alone.</p>"
         "<table>"
         "<thead><tr>"
@@ -475,7 +540,7 @@ def render_html(
     head = (
         "<h1>Where the average American household's goods come from</h1>"
         f'<p class="meta">Market {_esc(result.market)}, '
-        f'Consumer Expenditure Survey year {result.year}</p>'
+        f"Consumer Expenditure Survey year {result.year}</p>"
         '<p class="standfirst">This report traces an average American household\'s '
         "goods spending back to where the value was created, weighted by the "
         "Consumer Expenditure Survey. Each good is followed recursively through "
@@ -488,6 +553,7 @@ def render_html(
         head,
         _tiles(result),
         _lead_chart(result, one_hop_shares),
+        _concentration_section(result),
         _ranking_chart(result),
         _per_category(result, item_labels),
         _evidence_legend(),
@@ -506,6 +572,6 @@ def render_html(
         "<title>Household goods: where the value comes from</title>\n"
         f"<style>{_CSS}</style>\n"
         "</head>\n<body>\n<main>\n"
-        + "\n".join(sections)
+        + "\n".join(s for s in sections if s)
         + "\n</main>\n</body>\n</html>\n"
     )

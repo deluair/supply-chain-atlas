@@ -12,6 +12,7 @@ from rich.table import Table
 from rich.tree import Tree
 
 from .evidence import MARK, Grade
+from .metrics import chokepoint_ranking, concentration_metrics, entrepot_comparison
 from .provenance import ProvenanceTracer, TraceNode, TraceResult
 from .recipe import index_by_hs6, load_all
 from .reference import bec_end_use, country_name
@@ -22,6 +23,13 @@ console = Console()
 
 REPO = Path(__file__).resolve().parents[2]
 RECIPE_DIR = REPO / "data" / "recipes"
+BASKET_DIR = REPO / "data" / "basket"
+
+#: Published BLS Consumer Expenditure Survey annual mean total expenditures
+#: per consumer unit (series CXUTOTALEXPLB1101M), keyed by survey year.
+TOTALEXP_BY_YEAR: dict[int, float] = {
+    2024: 78535.0,
+}
 
 
 def _render(node: TraceNode, tree: Tree, min_weight: float) -> None:
@@ -108,6 +116,8 @@ def trace(
     with console.status(f"tracing {slug} (Comtrade lookups are cached on disk)…"):
         res = tracer.trace(rs[slug], market=market.upper())
     res.check_conservation()
+    prof = concentration_metrics(res.origins, res.unresolved)
+    chokepoints = chokepoint_ranking(res, top=5)
 
     if show_tree:
         root = Tree(
@@ -118,6 +128,18 @@ def trace(
         console.print()
 
     console.print(_summary(res, top))
+    console.print(
+        f"[dim]HHI (10k): [{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] "
+        f"({prof.tier.replace('_', ' ')})  |  "
+        f"N_eff: [{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]  |  "
+        f"CR3: [{prof.cr3_lower:.1%}, {prof.cr3_upper:.1%}][/]"
+    )
+    if chokepoints:
+        top_cp = ", ".join(
+            f"{c.iso3} {c.chokepoint_share:.1%} ({c.transit_leverage:.2f}x VA)"
+            for c in chokepoints[:3]
+        )
+        console.print(f"[dim]Top transit chokepoints: {top_cp}[/]")
     console.print(
         f"[dim]{MARK[Grade.MEASURED]} measured  {MARK[Grade.DERIVED]} derived  "
         f"{MARK[Grade.ESTIMATED]} estimated  {MARK[Grade.UNKNOWN]} unknown   |   "
@@ -137,11 +159,24 @@ def trace(
                     "origins": res.origins,
                     "resolved": res.resolved,
                     "unresolved": res.unresolved,
+                    "concentration": {
+                        "hhi_lower_10k": round(prof.hhi_lower_10k, 2),
+                        "hhi_upper_10k": round(prof.hhi_upper_10k, 2),
+                        "hhi_conditional_10k": round(prof.hhi_conditional_10k, 2),
+                        "effective_suppliers_lower": round(prof.effective_suppliers_lower, 4),
+                        "effective_suppliers_upper": round(prof.effective_suppliers_upper, 4),
+                        "cr1_lower": round(prof.cr1_lower, 6),
+                        "cr1_upper": round(prof.cr1_upper, 6),
+                        "cr3_lower": round(prof.cr3_lower, 6),
+                        "cr3_upper": round(prof.cr3_upper, 6),
+                        "tier": prof.tier,
+                    },
                     "warnings": res.warnings,
                 },
                 indent=2,
                 sort_keys=True,
-            )
+            ),
+            encoding="utf-8",
         )
         console.print(f"[dim]wrote {json_out}[/]")
 
@@ -152,11 +187,13 @@ def validate() -> None:
 
     A component should classify as an intermediate good under the UN Broad
     Economic Categories. One that classifies as final consumption is not
-    necessarily wrong, but it is worth a human look.
+    necessarily wrong, but it is worth a human look. Exits non-zero when any
+    recipe fails share reconciliation or self-reference/duplicate checks.
     """
     rs = load_all(RECIPE_DIR)
     bec = bec_end_use()
-    problems = 0
+    hard_errors = 0
+    bec_flags = 0
 
     t = Table(title="Recipe validation")
     t.add_column("recipe")
@@ -168,7 +205,7 @@ def validate() -> None:
     for slug, r in sorted(rs.items()):
         for w in r.consistency_warnings():
             console.print(f"[red]{w}[/]")
-            problems += 1
+            hard_errors += 1
         for c in r.components:
             eu = bec.get(c.hs6)
             if eu is None:
@@ -177,14 +214,128 @@ def validate() -> None:
                 verdict, style = "plausible", "green"
             else:
                 verdict, style = f"check: classified {eu}", "yellow"
-                problems += 1
+                bec_flags += 1
             t.add_row(slug, c.name[:34], c.hs6, eu or "-", f"[{style}]{verdict}[/]")
 
     console.print(t)
-    if problems:
-        console.print(f"[yellow]{problems} item(s) need a human look[/]")
+    if hard_errors:
+        console.print(f"[red]{hard_errors} hard recipe consistency error(s)[/]")
+        raise typer.Exit(1)
+    if bec_flags:
+        console.print(f"[yellow]{bec_flags} BEC item(s) need a human look[/]")
     else:
         console.print("[green]all recipes reconcile and all components look intermediate[/]")
+
+
+@app.command()
+def risk(
+    path: Annotated[
+        Path,
+        typer.Argument(
+            help="Path to a trace JSON (docs/trace-*.json) or basket export JSON"
+        ),
+    ],
+    exclude_market: Annotated[
+        bool,
+        typer.Option(
+            "--exclude-market/--include-market",
+            help="For basket exports, compute concentration over foreign suppliers only.",
+        ),
+    ] = True,
+) -> None:
+    """Offline supply-chain concentration and entrepot diagnostics for saved JSON outputs."""
+    if not path.exists():
+        console.print(f"[red]file not found: {path}[/]")
+        raise typer.Exit(1)
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+
+    if "countries" in payload and "headline" in payload:
+        # TradeWeave household basket export format.
+        meta = payload.get("meta", {})
+        market = str(meta.get("market", "USA")).upper()
+        rec = {c["iso3"]: float(c["recursive_share"]) for c in payload["countries"]}
+        hop = {c["iso3"]: float(c["one_hop_share"]) for c in payload["countries"]}
+        h = payload["headline"]
+        u = float(h["unresolved"])
+        dom_total = rec.get(market, 0.0)
+        dom_supply = float(h["domestic_supply"])
+        rdv = max(0.0, dom_total - dom_supply)
+
+        prof = concentration_metrics(
+            rec, u, exclude_iso3=market if exclude_market else None
+        )
+        entrepot = entrepot_comparison(rec, hop, market=market)
+
+        t = Table(
+            title=(
+                f"Basket supply-chain risk ({market}, CE {meta.get('ce_year')}, "
+                f"Comtrade {meta.get('trade_year')})"
+            ),
+            show_header=False,
+        )
+        t.add_column("metric")
+        t.add_column("value", justify="right")
+        t.add_row("Direct domestic production", f"{dom_supply:.2%}")
+        t.add_row("Returned domestic value added (RDV)", f"{rdv:.2%}")
+        t.add_row("Foreign value added (goods)", f"{float(h['foreign_share_of_goods']):.2%}")
+        t.add_row("Unresolved", f"{u:.2%}")
+        t.add_section()
+        scope = "Foreign" if exclude_market else "Total"
+        t.add_row(
+            f"{scope} HHI (10,000 scale)",
+            f"[{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] "
+            f"(cond {prof.hhi_conditional_10k:.0f})",
+        )
+        t.add_row(
+            f"{scope} effective suppliers (1/HHI)",
+            f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+        )
+        t.add_row(f"{scope} CR1", f"[{prof.cr1_lower:.1%}, {prof.cr1_upper:.1%}]")
+        t.add_row(f"{scope} CR3", f"[{prof.cr3_lower:.1%}, {prof.cr3_upper:.1%}]")
+        t.add_row("DOJ/FTC 2023 tier", prof.tier.replace("_", " "))
+        t.add_section()
+        t.add_row(
+            "Entrepot L1 / TV reallocation",
+            f"{entrepot.l1_distance * 100:.2f} pp / {entrepot.total_variation * 100:.2f} pp",
+        )
+        console.print(t)
+        return
+
+    if "origins" in payload and "unresolved" in payload:
+        prof = concentration_metrics(payload["origins"], float(payload["unresolved"]))
+        t = Table(
+            title=(
+                f"Product supply-chain risk: {payload.get('product', path.name)} "
+                f"(HS {payload.get('hs6', '?')}, {payload.get('year', '?')})"
+            ),
+            show_header=False,
+        )
+        t.add_column("metric")
+        t.add_column("value", justify="right")
+        t.add_row(
+            "Resolved / Unresolved",
+            f"{prof.resolved_share:.2%} / {prof.unresolved_share:.2%}",
+        )
+        t.add_row(
+            "HHI (10,000 scale)",
+            f"[{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] "
+            f"(cond {prof.hhi_conditional_10k:.0f})",
+        )
+        t.add_row(
+            "Effective suppliers (1/HHI)",
+            f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+        )
+        t.add_row("Shannon effective suppliers", f"{prof.effective_suppliers_shannon:.2f}")
+        t.add_row("CR1", f"[{prof.cr1_lower:.1%}, {prof.cr1_upper:.1%}]")
+        t.add_row("CR3", f"[{prof.cr3_lower:.1%}, {prof.cr3_upper:.1%}]")
+        t.add_row("CR5", f"[{prof.cr5_lower:.1%}, {prof.cr5_upper:.1%}]")
+        t.add_row("DOJ/FTC 2023 tier", prof.tier.replace("_", " "))
+        console.print(t)
+        return
+
+    console.print(f"[red]unrecognized JSON schema in {path}[/]")
+    raise typer.Exit(1)
 
 
 @app.command()
@@ -267,9 +418,6 @@ def agent(
     console.print(f"[dim]{len(run.steps)} tool calls, {len(failed)} failed[/]")
 
 
-BASKET_DIR = REPO / "data" / "basket"
-
-
 @app.command()
 def basket(
     html: Annotated[Path | None, typer.Option(help="Write a standalone HTML report here")] = None,
@@ -282,7 +430,7 @@ def basket(
         typer.Option(
             "--penetration/--no-penetration",
             help="Split each good by measured import penetration. Without it every "
-                 "good is assumed entirely imported and the figures are upper bounds.",
+            "good is assumed entirely imported and the figures are upper bounds.",
         ),
     ] = True,
 ) -> None:
@@ -299,9 +447,17 @@ def basket(
         raise typer.Exit(1)
 
     bk = load_basket(basket_path)
-    means = {row["item_code"]: float(row["dollars"])
-             for row in json.loads(leaves_path.read_text())}
-    means["TOTALEXP"] = 78535.0
+    means = {
+        row["item_code"]: float(row["dollars"])
+        for row in json.loads(leaves_path.read_text(encoding="utf-8"))
+    }
+    if "TOTALEXP" not in means:
+        if year not in TOTALEXP_BY_YEAR:
+            console.print(
+                f"[red]no TOTALEXP baseline configured for CE year {year}[/]"
+            )
+            raise typer.Exit(1)
+        means["TOTALEXP"] = TOTALEXP_BY_YEAR[year]
 
     recipes = index_by_hs6(load_all(RECIPE_DIR))
     provider = ComtradeProvider()
@@ -336,28 +492,52 @@ def basket(
     for i, (iso, w) in enumerate(sorted(result.origins.items(), key=lambda kv: -kv[1])[:15], 1):
         hop = shipped_from.get(iso)
         hop_s = f"{hop:.2%}" if hop is not None else "-"
-        t.add_row(str(i), f"[bold]{iso}[/]", country_name_safe(iso),
-                  f"[bold]{w:.2%}[/]", hop_s)
+        t.add_row(
+            str(i),
+            f"[bold]{iso}[/]",
+            country_name_safe(iso),
+            f"[bold]{w:.2%}[/]",
+            hop_s,
+        )
     t.add_section()
-    t.add_row("", "[dim]unresolved[/]", "",
-              f"[yellow]{result.unresolved:.2%}[/]", "")
+    t.add_row("", "[dim]unresolved[/]", "", f"[yellow]{result.unresolved:.2%}[/]", "")
     console.print(t)
 
+    prof = concentration_metrics(result.origins, result.unresolved, exclude_iso3=result.market)
     head = Table(title="Headline figures", show_header=False)
     head.add_column("figure")
     head.add_column("value", justify="right")
     tag = "" if penetration else ", UPPER BOUND"
-    head.add_row(f"[dim]foreign share of goods spending{tag}[/]",
-                 f"[bold]{result.foreign_share_of_goods:.2%}[/]")
-    head.add_row(f"[dim]foreign share of total budget{tag}[/]",
-                 f"[bold]{result.foreign_share_of_budget:.2%}[/]")
+    head.add_row(
+        f"[dim]foreign share of goods spending{tag}[/]",
+        f"[bold]{result.foreign_share_of_goods:.2%}[/]",
+    )
+    head.add_row(
+        f"[dim]foreign share of total budget{tag}[/]",
+        f"[bold]{result.foreign_share_of_budget:.2%}[/]",
+    )
     if penetration:
-        head.add_row("[dim]domestic supply, measured by import penetration[/]",
-                     f"[bold]{result.domestic_supply:.2%}[/]")
-        head.add_row("[dim]weight with no penetration measure (agriculture)[/]",
-                     f"[yellow]{result.unmeasured_weight:.2%}[/]")
-    head.add_row("[dim]unresolved, not attributed to any country[/]",
-                 f"[yellow]{result.unresolved:.2%}[/]")
+        head.add_row(
+            "[dim]domestic supply, measured by import penetration[/]",
+            f"[bold]{result.domestic_supply:.2%}[/]",
+        )
+        head.add_row(
+            "[dim]returned domestic value added via imports (RDV)[/]",
+            f"[bold]{result.returned_domestic_value_added:.2%}[/]",
+        )
+        head.add_row(
+            "[dim]weight with no penetration measure (agriculture)[/]",
+            f"[yellow]{result.unmeasured_weight:.2%}[/]",
+        )
+    head.add_row(
+        "[dim]unresolved, not attributed to any country[/]",
+        f"[yellow]{result.unresolved:.2%}[/]",
+    )
+    head.add_row(
+        "[dim]foreign HHI (10k scale) / N_eff[/]",
+        f"[{prof.hhi_lower_10k:.0f}, {prof.hhi_upper_10k:.0f}] / "
+        f"[{prof.effective_suppliers_lower:.2f}, {prof.effective_suppliers_upper:.2f}]",
+    )
     console.print(head)
     console.print(
         f"[dim]{MARK[Grade.MEASURED]} measured  {MARK[Grade.DERIVED]} derived  "
@@ -380,8 +560,12 @@ def basket(
 
     if html:
         labels = {i.item_code: i.label for i in bk.items}
-        html.write_text(render_html(result, shipped_from, item_labels=labels))
+        html.write_text(
+            render_html(result, shipped_from, item_labels=labels),
+            encoding="utf-8",
+        )
         console.print(f"[dim]wrote {html}[/]")
+
 
 if __name__ == "__main__":
     app()
