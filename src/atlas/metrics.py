@@ -111,12 +111,16 @@ def concentration_metrics(
     concentration is computed over the foreign-plus-unresolved supply portfolio,
     rescaling each foreign share and `unresolved` by `(sum(foreign) + unresolved)`.
     """
-    if not (math.isfinite(unresolved) and unresolved >= -1e-9):
+    if isinstance(tol, bool) or not (math.isfinite(tol) and 0.0 <= tol < 1.0):
+        raise ValueError(f"tol must be finite and in [0, 1), got {tol!r}")
+    if isinstance(unresolved, bool) or not (math.isfinite(unresolved) and unresolved >= -1e-9):
         raise ValueError(f"unresolved must be finite and >= 0, got {unresolved!r}")
     u_raw = max(0.0, float(unresolved))
 
     cleaned: dict[str, float] = {}
     for iso, w in origins.items():
+        if isinstance(w, bool) or not isinstance(w, int | float):
+            raise ValueError(f"origin share for {iso!r} must be a real number, got {w!r}")
         wf = float(w)
         if not (math.isfinite(wf) and wf >= -1e-9):
             raise ValueError(f"origin share for {iso!r} must be finite and >= 0, got {w!r}")
@@ -174,8 +178,8 @@ def concentration_metrics(
     hhi_upper = min(1.0, (s_max + u) ** 2 + sum(v * v for v in vals[1:]))
     hhi_cond = min(1.0, sum((v / resolved) ** 2 for v in vals)) if resolved > 0.0 else 0.0
     if resolved > 0.0:
-        hhi_upper = max(hhi_upper, hhi_cond)
         hhi_cond = max(hhi_lower, hhi_cond)
+        hhi_upper = max(hhi_upper, hhi_cond)
 
     neff_lower = (1.0 / hhi_upper) if hhi_upper > 0.0 else 0.0
     neff_upper = (1.0 / hhi_lower) if hhi_lower > 0.0 else float("inf")
@@ -336,6 +340,8 @@ def entrepot_comparison(
     exclude = market.strip().upper() if market else None
     rec: dict[str, float] = {}
     for k, v in recursive.items():
+        if isinstance(v, bool) or not isinstance(v, int | float):
+            raise ValueError(f"invalid recursive share for {k!r}: {v!r}")
         wf = float(v)
         if not (math.isfinite(wf) and wf >= -1e-9):
             raise ValueError(f"invalid recursive share for {k!r}: {v!r}")
@@ -344,6 +350,8 @@ def entrepot_comparison(
 
     hop: dict[str, float] = {}
     for k, v in one_hop.items():
+        if isinstance(v, bool) or not isinstance(v, int | float):
+            raise ValueError(f"invalid one_hop share for {k!r}: {v!r}")
         wf = float(v)
         if not (math.isfinite(wf) and wf >= -1e-9):
             raise ValueError(f"invalid one_hop share for {k!r}: {v!r}")
@@ -383,6 +391,8 @@ class LeontiefResult:
         return sum(self.origins.values())
 
     def check_conservation(self, tol: float = 1e-9) -> None:
+        if isinstance(tol, bool) or not (math.isfinite(tol) and tol >= 0.0):
+            raise ValueError(f"tol must be finite and >= 0, got {tol!r}")
         if not math.isfinite(self.unresolved) or self.unresolved < -tol:
             raise AssertionError(f"invalid Leontief unresolved weight: {self.unresolved!r}")
         for iso, w in self.origins.items():
@@ -407,7 +417,7 @@ def _solve_linear_system(
     for col in range(n):
         pivot_row = max(range(col, n), key=lambda r: abs(aug[r][col]))
         pivot_val = aug[pivot_row][col]
-        if abs(pivot_val) < 1e-14:
+        if not math.isfinite(pivot_val) or abs(pivot_val) < 1e-14:
             raise ValueError(
                 "singular Leontief matrix (I - A): trade graph contains a closed "
                 "zero-value-added cycle"
@@ -494,17 +504,21 @@ def leontief_equilibrium(
 
         covered = 0.0
         for s in shares:
-            if not (math.isfinite(s.share) and s.share >= 0.0):
+            if isinstance(s.share, bool) or not (math.isfinite(s.share) and s.share >= 0.0):
                 raise ValueError(f"invalid share {s.share!r} for {buyer}/{g}")
             covered += s.share
         if covered > 1.0 + 1e-6:
             raise ValueError(f"import shares for {buyer}/{g} sum to {covered:.6f} > 1.0")
 
-        u_direct = max(0.0, 1.0 - covered)
+        # Normalize sub-1e-6 upward rounding drift so (I - A) X = B stays
+        # conserved to machine precision even on rounded trade tables.
+        scale = (1.0 / covered) if covered > 1.0 else 1.0
+        u_direct = max(0.0, 1.0 - covered * scale)
         recipe = recipes_by_hs6.get(g)
 
         for s in shares:
-            if s.share <= 0.0:
+            share_val = s.share * scale
+            if share_val <= 0.0:
                 continue
             supplier = (s.partner_iso3 or "").strip().upper()
             if not supplier:
@@ -525,20 +539,20 @@ def leontief_equilibrium(
 
             for_share = 1.0 - dom_share
             if dom_share > 0.0:
-                row_b[supplier] = row_b.get(supplier, 0.0) + s.share * dom_share
+                row_b[supplier] = row_b.get(supplier, 0.0) + share_val * dom_share
 
             if for_share > 0.0:
                 if recipe and recipe.components:
                     comp_total = recipe.component_share_total
                     if comp_total <= 0.0:
-                        u_direct += s.share * for_share
+                        u_direct += share_val * for_share
                         continue
                     next_items = [
-                        (c.hs6, s.share * for_share * (c.value_share / comp_total))
+                        (c.hs6, share_val * for_share * (c.value_share / comp_total))
                         for c in recipe.components
                     ]
                 else:
-                    next_items = [(g, s.share * for_share)]
+                    next_items = [(g, share_val * for_share)]
 
                 for next_hs6, coeff in next_items:
                     if coeff <= 0.0:

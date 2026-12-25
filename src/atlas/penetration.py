@@ -73,6 +73,17 @@ class PenetrationTable:
                 level -= 1
                 continue
             imports, exports = self._provider.trade(candidate, self._year)
+            if (
+                isinstance(imports, bool)
+                or isinstance(exports, bool)
+                or not (math.isfinite(imports) and math.isfinite(exports))
+                or imports < 0.0
+                or exports < 0.0
+            ):
+                raise ValueError(
+                    f"invalid trade inputs for NAICS {candidate}: "
+                    f"imports={imports!r}, exports={exports!r}"
+                )
             if imports > 0.0 or exports > 0.0:
                 return self._compute(candidate, shipments, imports, exports)
             level -= 1

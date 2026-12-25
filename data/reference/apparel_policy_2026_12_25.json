@@ -1,0 +1,453 @@
+{
+  "metadata": {
+    "checked_date": "2026-12-25",
+    "verified_series_count": 19,
+    "unconfirmed_series_count": 1,
+    "total_series_count": 20,
+    "trade_data_cutoffs": {
+      "eurostat_comext_hs61_62": "2026-01 to 2026-10 (Eurostat updated 2026-12-16)",
+      "us_census_comtrade_hs61_62": "2026-01 to 2026-10 (U.S. Census Oct 2026 release 2026-12-08)",
+      "federal_register_ustr_tariffs": "2026-12-25"
+    }
+  },
+  "ldc_graduation": {
+    "unga_resolution": "A/RES/81/8",
+    "unga_draft_symbol": "A/81/L.8",
+    "unga_adoption_date": "2026-10-29",
+    "ecosoc_decision_date": "2026-07-21",
+    "bgd_request_date": "2026-02-18",
+    "prior_resolution": "A/RES/76/8",
+    "active_un_ldc_count": 43,
+    "bangladesh": {
+      "status": "Active LDC (Graduation Deferred)",
+      "original_graduation_date": "2026-11-24",
+      "new_graduation_date": "2029-11-24",
+      "extension_years": 3,
+      "verification_status": "VERIFIED"
+    },
+    "nepal": {
+      "status": "Active LDC (Graduation Deferred)",
+      "original_graduation_date": "2026-11-24",
+      "new_graduation_date": "2029-11-24",
+      "request_date": "2026-05-15",
+      "resolution": "A/RES/81/8",
+      "verification_status": "VERIFIED"
+    },
+    "lao_pdr": {
+      "status": "Graduated",
+      "graduation_date": "2026-11-24",
+      "resolution": "A/RES/76/8",
+      "verification_status": "VERIFIED"
+    },
+    "cdp_2026_criteria": {
+      "report_symbol": "E/2026/33",
+      "gni_per_capita_usd": 2921,
+      "gni_threshold_usd": 1346,
+      "gni_margin_pct": 117.01,
+      "hai_score": 79.4,
+      "hai_threshold": 66.0,
+      "hai_margin_pts": 13.4,
+      "evi_score": 23.7,
+      "evi_threshold_max": 32.0,
+      "evi_buffer_below_max_pts": 8.3,
+      "triennial_review_2024_baseline": {
+        "gni_per_capita_usd": 2684,
+        "gni_threshold_usd": 1306,
+        "hai_score": 77.5,
+        "hai_threshold": 66.0,
+        "evi_score": 21.9,
+        "evi_threshold_max": 32.0
+      }
+    },
+    "primary_urls": {
+      "un_ldc_portal_bgd": "https://www.un.org/ldcportal/en/content/bangladesh-graduation-status",
+      "unga_res_81_8": "https://docs.un.org/en/A/RES/81/8",
+      "cdp_crisis_assessment_pdf": "https://policy.desa.un.org/sites/default/files/2026-06/bangladesh-cdp-crisis-assessment.pdf",
+      "un_ldc_portal_lao": "https://www.un.org/ldcportal/en/content/lao-pdr-graduation-status",
+      "un_ldc_portal_npl": "https://www.un.org/ldcportal/en/content/nepal-graduation-status"
+    }
+  },
+  "wto_trips": {
+    "mc14_dates": "2026-03-26 to 2026-03-30",
+    "mc14_location": "Yaounde, Cameroon",
+    "mc14_post_graduation_ldc_package_adopted": false,
+    "mc14_proposal_doc": "WT/MIN(26)/W/7",
+    "standing_mc13_extension_years": 3,
+    "standing_mc13_doc": "WT/MIN(24)/34 (WT/L/1189)",
+    "pharma_waiver_ldc_ceiling_date": "2033-01-01",
+    "pharma_waiver_decisions": "IP/C/73 & WT/L/971 (Nov 2015)",
+    "general_art66_1_ldc_ceiling_date": "2034-07-01",
+    "general_art66_1_decision": "IP/C/88 (2021-06-29)",
+    "bangladesh_prior_expiry_date": "2026-11-24",
+    "bangladesh_effective_expiry_date": "2029-11-24",
+    "extra_years_gained_via_unga_deferral": 3,
+    "verification_status": "VERIFIED",
+    "primary_urls": {
+      "wto_mc14": "https://www.wto.org/english/thewto_e/minist_e/mc14_e/mc14_e.htm",
+      "wto_trips_ldc": "https://www.wto.org/english/tratop_e/trips_e/ldc_e.htm"
+    }
+  },
+  "preferential_regimes": {
+    "EU": {
+      "scheme": "EU Generalised Scheme of Preferences / Everything But Arms (EBA)",
+      "regulation_id": "Regulation (EU) 2026/1395",
+      "adopted_date": "2026-06-17",
+      "oj_published_date": "2026-06-22",
+      "effective_date": "2027-01-01",
+      "end_date": "2036-12-31",
+      "eba_transition_article": "Article 17(2)",
+      "post_graduation_transition_years": 3,
+      "statutory_automatic": true,
+      "projected_expiry_date": "2032-11-24",
+      "prior_projected_expiry_date": "2029-11-24",
+      "eba_apparel_duty_pct": 0.0,
+      "eba_apparel_roo": "Single-stage transformation (30% domestic value-added)",
+      "import_share_7_4_pct_threshold_abolished": true,
+      "gsp_plus_diversification_threshold_pct": 75.0,
+      "safeguard_article": "Article 33 & Annex IV point 3",
+      "textile_apparel_safeguard_gsp_share_threshold_pct": 37.0,
+      "prior_reg_978_2012_textile_threshold_pct": 47.2,
+      "safeguard_total_eu_import_de_minimis_pct": 6.0,
+      "safeguard_applies_to_standard_gsp_and_gsp_plus": true,
+      "safeguard_exempts_eba": true,
+      "gsp_plus_apparel_roo": "Double-stage transformation (50% value-added / two-stage processing)",
+      "eu_mfn_avg_apparel_tariff_pct": 12.0,
+      "verification_status": "VERIFIED",
+      "primary_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601395"
+    },
+    "GBR": {
+      "scheme": "UK Developing Countries Trading Scheme (DCTS)",
+      "current_tier": "Comprehensive Preferences (LDC)",
+      "post_transition_tier": "Enhanced Preferences",
+      "post_graduation_transition_years": 3,
+      "statutory_automatic": true,
+      "projected_expiry_date": "2032-11-24",
+      "prior_projected_expiry_date": "2029-11-24",
+      "enhanced_apparel_hs61_62_duty_pct": 0.0,
+      "roo_reform_effective_date": "2026-01-01",
+      "double_stage_transformation_removed": true,
+      "enhanced_apparel_roo_parity_with_ldc": true,
+      "non_originating_inputs_allowed_min_pct": 47.5,
+      "non_originating_inputs_allowed_max_pct": 100.0,
+      "asia_regional_cumulation_group_size": 18,
+      "vietnam_one_way_cumulation_enabled": true,
+      "verification_status": "VERIFIED",
+      "primary_url": "https://www.gov.uk/guidance/preference-tiers-under-the-developing-countries-trading-scheme",
+      "roo_primary_url": "https://www.gov.uk/government/publications/rules-of-origin-under-the-developing-countries-trading-scheme-dcts-are-improving/rules-of-origin-under-the-developing-countries-trading-scheme-dcts-are-improving-july-2025"
+    },
+    "JPN": {
+      "scheme": "Japan LDC GSP & Japan-Bangladesh EPA",
+      "statutory_basis": "Article 8-2, Paragraph 3 of Japan Temporary Tariff Measures Law",
+      "wto_notification_symbol": "WT/COMTD/N/2/Add.20",
+      "post_graduation_transition_years": 3,
+      "prior_gsp_grace_period_years": 1,
+      "statutory_automatic": true,
+      "gsp_dfqf_tariff_line_coverage_pct": 97.9,
+      "projected_expiry_date": "2032-11-24",
+      "epa_signed_date": "2026-02-06",
+      "epa_duty_free_tariff_lines": 7379,
+      "epa_bgd_export_basket_duty_free_share_pct": 97.0,
+      "verification_status": "VERIFIED",
+      "primary_url": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1503_e.htm"
+    },
+    "CAN": {
+      "scheme": "Canada Least Developed Country Tariff (LDCT)",
+      "regulation_id": "SOR/2023-207",
+      "ldct_gpt_renewal_expiry": "2034-12-31",
+      "single_stage_roo_effective_date": "2025-01-01",
+      "dfqf_tariff_line_coverage_pct": 98.5,
+      "post_graduation_transition_years": 3,
+      "statutory_automatic": false,
+      "legal_mechanism": "Governor-in-Council Order (stated standard 3-year transition policy intent)",
+      "projected_expiry_date": "2032-11-24",
+      "verification_status": "VERIFIED",
+      "primary_url": "https://gazette.gc.ca/rp-pr/p2/2023/2023-10-25/html/sor-dors207-eng.html"
+    },
+    "AUS": {
+      "scheme": "Australia DFQF LDC Preferences (Customs Tariff Act 1995 Schedule 1 Part 2 Div. 1)",
+      "active_ldc_dfqf_coverage_pct": 100.0,
+      "active_ldc_through_date": "2029-11-24",
+      "post_graduation_transition_years": null,
+      "statutory_automatic": null,
+      "projected_expiry_date": null,
+      "verification_status": "COULD_NOT_CONFIRM",
+      "primary_url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-1",
+      "note": "Active 100% DFQF LDC listing for Bangladesh is verified on ABF Schedule 1 through at least 2029-11-24, but no codified statutory post-graduation transition duration was verifiable in primary Australian notices on 2026-12-25."
+    }
+  },
+  "us_tariff_stack": {
+    "section_122": {
+      "surcharge_ad_valorem_pct": 10.0,
+      "statutory_duration_days": 150,
+      "effective_date": "2026-02-24",
+      "expiration_date": "2026-07-24",
+      "active_on_2026_12_25": false,
+      "federal_register_doc": "2026-03824",
+      "verification_status": "VERIFIED",
+      "primary_url": "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
+    },
+    "active_section_301_forced_labor": {
+      "effective_date": "2026-07-24",
+      "federal_register_doc": "2026-15181",
+      "active_on_2026_12_25": true,
+      "additional_rates_pct": {
+        "BGD": 10.0,
+        "IND": 10.0,
+        "KHM": 10.0,
+        "IDN": 10.0,
+        "VNM": 12.5,
+        "CHN": 12.5
+      },
+      "bangladesh_pre_2025_mfn_trade_weighted_pct": 15.0,
+      "bangladesh_est_effective_stack_pct": 25.0,
+      "bangladesh_vs_vietnam_advantage_pp": -2.5,
+      "bangladesh_vs_india_spread_pp": 0.0,
+      "bangladesh_us_cotton_trq_directed": true,
+      "bangladesh_us_cotton_trq_initial_duration_years": 3,
+      "china_stacks_atop_list_4a": true,
+      "verification_status": "VERIFIED",
+      "primary_url": "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies"
+    },
+    "proposed_section_301_excess_capacity": {
+      "notice_date": "2026-12-03",
+      "public_comments_due_date": "2027-01-05",
+      "in_force_on_2026_12_25": false,
+      "net_of_existing_sec301": true,
+      "bangladesh_feb2026_art_reciprocal_cap_pct": 19.0,
+      "proposed_caps_pct": {
+        "BGD": {
+          "max_pct": 18.0,
+          "alt_max_pct": 20.0,
+          "fr_doc": "2026-24548"
+        },
+        "IND": {
+          "max_pct": 25.0,
+          "art_target_pct": 17.0,
+          "fr_doc": "2026-24550"
+        },
+        "VNM": {
+          "max_pct": 35.0,
+          "art_target_pct": 20.0,
+          "fr_doc": "2026-24545"
+        }
+      },
+      "verification_status": "VERIFIED",
+      "primary_urls": {
+        "BGD": "https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+        "VNM": "https://www.federalregister.gov/documents/2026/12/03/2026-24545/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+        "IND": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+        "BGD_ART_FACT_SHEET": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/february/fact-sheet-united-states-and-bangladesh-reach-agreement-reciprocal-trade"
+      }
+    }
+  },
+  "rmg_demand_2026_ytd": {
+    "period": "2026-01 to 2026-10",
+    "usa_hs61_62_fob": {
+      "release_date": "2026-12-08",
+      "valuation_basis": "Customs/FOB value (USD)",
+      "primary_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=842&period=202610&partnerCode=0,50,704,156,699,360,116&cmdCode=61,62&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "otexa_mfa_cross_check": {
+        "world_ytd_2026_usd_bn": 63.61,
+        "world_yoy_pct": -4.59,
+        "bgd_ytd_2026_usd_bn": 6.92,
+        "bgd_yoy_pct": -2.29,
+        "bgd_market_share_2026_pct": 10.88
+      },
+      "suppliers": {
+        "WORLD": {
+          "ytd_2026_fob_usd": 64356789584.0,
+          "ytd_2025_fob_usd": 67251315333.0,
+          "hs61_2026_fob_usd": 36301101916.0,
+          "hs62_2026_fob_usd": 28055687668.0,
+          "ytd_2026_fob_usd_bn": 64.3568,
+          "yoy_pct": -4.3,
+          "market_share_2026_pct": 100.0,
+          "market_share_2025_pct": 100.0,
+          "oct_2026_fob_usd_mn": 7031.54,
+          "oct_2026_yoy_pct": 10.53
+        },
+        "VNM": {
+          "rank": 1,
+          "ytd_2026_fob_usd": 14056749476.0,
+          "ytd_2025_fob_usd": 13949804928.0,
+          "hs61_2026_fob_usd": 7976358616.0,
+          "hs62_2026_fob_usd": 6080390860.0,
+          "ytd_2026_fob_usd_bn": 14.0567,
+          "yoy_pct": 0.77,
+          "market_share_2026_pct": 21.84,
+          "market_share_2025_pct": 20.74,
+          "oct_2026_fob_usd_mn": 1463.68,
+          "oct_2026_yoy_pct": 3.8
+        },
+        "CHN": {
+          "rank": 2,
+          "ytd_2026_fob_usd": 8268494122.0,
+          "ytd_2025_fob_usd": 9909445515.0,
+          "hs61_2026_fob_usd": 4817997756.0,
+          "hs62_2026_fob_usd": 3450496366.0,
+          "ytd_2026_fob_usd_bn": 8.2685,
+          "yoy_pct": -16.56,
+          "market_share_2026_pct": 12.85,
+          "market_share_2025_pct": 14.73,
+          "oct_2026_fob_usd_mn": 1074.32,
+          "oct_2026_yoy_pct": 42.44
+        },
+        "BGD": {
+          "rank": 3,
+          "ytd_2026_fob_usd": 6670893879.0,
+          "ytd_2025_fob_usd": 6794605774.0,
+          "hs61_2026_fob_usd": 2399357292.0,
+          "hs62_2026_fob_usd": 4271536587.0,
+          "ytd_2026_fob_usd_bn": 6.6709,
+          "yoy_pct": -1.82,
+          "market_share_2026_pct": 10.37,
+          "market_share_2025_pct": 10.1,
+          "oct_2026_fob_usd_mn": 768.41,
+          "oct_2026_yoy_pct": 21.45
+        },
+        "KHM": {
+          "rank": 4,
+          "ytd_2026_fob_usd": 4336899716.0,
+          "ytd_2025_fob_usd": 4096179639.0,
+          "hs61_2026_fob_usd": 3127055967.0,
+          "hs62_2026_fob_usd": 1209843749.0,
+          "ytd_2026_fob_usd_bn": 4.3369,
+          "yoy_pct": 5.88,
+          "market_share_2026_pct": 6.74,
+          "market_share_2025_pct": 6.09,
+          "oct_2026_fob_usd_mn": 475.28,
+          "oct_2026_yoy_pct": 0.18
+        },
+        "IDN": {
+          "rank": 5,
+          "ytd_2026_fob_usd": 4167448101.0,
+          "ytd_2025_fob_usd": 3996552743.0,
+          "hs61_2026_fob_usd": 2271455309.0,
+          "hs62_2026_fob_usd": 1895992792.0,
+          "ytd_2026_fob_usd_bn": 4.1674,
+          "yoy_pct": 4.28,
+          "market_share_2026_pct": 6.48,
+          "market_share_2025_pct": 5.94,
+          "oct_2026_fob_usd_mn": 484.01,
+          "oct_2026_yoy_pct": 22.96
+        },
+        "IND": {
+          "rank": 6,
+          "ytd_2026_fob_usd": 3409914718.0,
+          "ytd_2025_fob_usd": 4426924812.0,
+          "hs61_2026_fob_usd": 1520788637.0,
+          "hs62_2026_fob_usd": 1889126081.0,
+          "ytd_2026_fob_usd_bn": 3.4099,
+          "yoy_pct": -22.97,
+          "market_share_2026_pct": 5.3,
+          "market_share_2025_pct": 6.58,
+          "oct_2026_fob_usd_mn": 315.07,
+          "oct_2026_yoy_pct": 5.89
+        }
+      }
+    },
+    "eu27_hs61_62_comext": {
+      "dataset": "DS-045409",
+      "eurostat_updated": "2026-12-16T11:00:00+0100",
+      "currency": "EUR",
+      "primary_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=M&reporter=EU27_2020&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62&partner=EXT_EU27_2020&partner=BD&partner=CN&partner=TR&partner=IN&partner=VN&partner=KH&sinceTimePeriod=2025-01",
+      "suppliers": {
+        "EXT_EU27": {
+          "ytd_2026_eur": 79540847209.0,
+          "ytd_2025_eur": 82319171393.0,
+          "hs61_2026_eur": 41079448876.0,
+          "hs62_2026_eur": 38461398333.0,
+          "ytd_2026_eur_bn": 79.5408,
+          "yoy_pct": -3.38,
+          "market_share_2026_pct": 100.0,
+          "market_share_2025_pct": 100.0
+        },
+        "CHN": {
+          "rank": 1,
+          "ytd_2026_eur": 27420480329.0,
+          "ytd_2025_eur": 27728438065.0,
+          "hs61_2026_eur": 14491936631.0,
+          "hs62_2026_eur": 12928543698.0,
+          "ytd_2026_eur_bn": 27.4205,
+          "yoy_pct": -1.11,
+          "market_share_2026_pct": 34.47,
+          "market_share_2025_pct": 33.68
+        },
+        "BGD": {
+          "rank": 2,
+          "ytd_2026_eur": 15130989572.0,
+          "ytd_2025_eur": 16674139943.0,
+          "hs61_2026_eur": 9079478510.0,
+          "hs62_2026_eur": 6051511062.0,
+          "ytd_2026_eur_bn": 15.131,
+          "yoy_pct": -9.25,
+          "market_share_2026_pct": 19.02,
+          "market_share_2025_pct": 20.26,
+          "share_change_bps": -124
+        },
+        "TUR": {
+          "rank": 3,
+          "ytd_2026_eur": 6554706726.0,
+          "ytd_2025_eur": 7083415860.0,
+          "hs61_2026_eur": 3785605831.0,
+          "hs62_2026_eur": 2769100895.0,
+          "ytd_2026_eur_bn": 6.5547,
+          "yoy_pct": -7.46,
+          "market_share_2026_pct": 8.24,
+          "market_share_2025_pct": 8.6
+        },
+        "VNM": {
+          "rank": 4,
+          "ytd_2026_eur": 3919142775.0,
+          "ytd_2025_eur": 3734722861.0,
+          "hs61_2026_eur": 1740942656.0,
+          "hs62_2026_eur": 2178200119.0,
+          "ytd_2026_eur_bn": 3.9191,
+          "yoy_pct": 4.94,
+          "market_share_2026_pct": 4.93,
+          "market_share_2025_pct": 4.54
+        },
+        "KHM": {
+          "rank": 5,
+          "ytd_2026_eur": 3843657795.0,
+          "ytd_2025_eur": 3814018035.0,
+          "hs61_2026_eur": 2111491374.0,
+          "hs62_2026_eur": 1732166421.0,
+          "ytd_2026_eur_bn": 3.8437,
+          "yoy_pct": 0.78,
+          "market_share_2026_pct": 4.83,
+          "market_share_2025_pct": 4.63
+        },
+        "IND": {
+          "rank": 6,
+          "ytd_2026_eur": 3627938668.0,
+          "ytd_2025_eur": 4013720243.0,
+          "hs61_2026_eur": 1791067483.0,
+          "hs62_2026_eur": 1836871185.0,
+          "ytd_2026_eur_bn": 3.6279,
+          "yoy_pct": -9.61,
+          "market_share_2026_pct": 4.56,
+          "market_share_2025_pct": 4.88
+        }
+      }
+    }
+  },
+  "maritime_and_input_benchmarks": {
+    "imf_portwatch_hormuz_dec_2026_vs_2025_pct": -96.26,
+    "imf_portwatch_hormuz_ytd_2026_vs_2025_pct": -81.29,
+    "imf_portwatch_bab_el_mandeb_containers_vs_2023_pct": -70.27,
+    "drewry_wci_composite_40ft_usd": 4609,
+    "drewry_wci_date": "2026-12-17",
+    "wb_cotton_cotlook_a_usd_kg": 1.99,
+    "wb_cotton_yoy_pct": 19.88,
+    "eia_brent_2026_forecast_usd_bbl": 96.44,
+    "eia_brent_dec22_spot_usd_bbl": 93.05,
+    "wb_pink_sheet_brent_nov2026_usd_bbl": 95.3,
+    "primary_urls": {
+      "imf_portwatch": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0",
+      "drewry_wci": "https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry",
+      "eia_steo_table2": "https://www.eia.gov/outlooks/steo/tables/pdf/2tab.pdf",
+      "wb_pink_sheet": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+    }
+  }
+}

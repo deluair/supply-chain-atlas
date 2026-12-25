@@ -83,6 +83,8 @@ class TraceResult:
         return sorted(self.origins.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
 
     def check_conservation(self, tol: float = 1e-6) -> None:
+        if isinstance(tol, bool) or not (math.isfinite(tol) and tol >= 0.0):
+            raise ValueError(f"tol must be finite and >= 0, got {tol!r}")
         if not math.isfinite(self.unresolved):
             raise AssertionError(f"non-finite unresolved weight: {self.unresolved!r}")
         if self.unresolved < -tol:
@@ -107,6 +109,8 @@ class TraceResult:
         And globally across the tree, domestic_weight totals must equal
         `self.resolved` while unresolved-node weights must equal `self.unresolved`.
         """
+        if isinstance(tol, bool) or not (math.isfinite(tol) and tol >= 0.0):
+            raise ValueError(f"tol must be finite and >= 0, got {tol!r}")
         tree_resolved = 0.0
         tree_unresolved = 0.0
 
@@ -282,7 +286,7 @@ class ProvenanceTracer:
         covered = 0.0
         merged_shares: dict[str, float] = {}
         for s in shares:
-            if not (math.isfinite(s.share) and s.share >= 0.0):
+            if isinstance(s.share, bool) or not (math.isfinite(s.share) and s.share >= 0.0):
                 raise ValueError(
                     f"invalid import share {s.share!r} for {buyer}/{hs6} "
                     f"partner {s.partner_iso3}"
@@ -297,6 +301,10 @@ class ProvenanceTracer:
             raise ValueError(
                 f"import shares for {buyer}/{hs6} sum to {covered:.6f} > 1.0"
             )
+        if covered > 1.0:
+            inv_cov = 1.0 / covered
+            merged_shares = {p: sh * inv_cov for p, sh in merged_shares.items()}
+            covered = 1.0
 
         # Sort descending by share so max_partners always expands the largest
         # suppliers even if a custom TradeSharesProvider returns unsorted rows.

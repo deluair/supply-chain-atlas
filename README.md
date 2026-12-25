@@ -275,15 +275,21 @@ current trade conditions, the primary-source benchmarks below were verified on
 | Chittagong Port Authority (CPA) container & cargo throughput | **3,531,118 TEUs** (`+7.13%` YoY); **138.07M MT** cargo; **4,336** vessels | FY 2025-26 final (`2026-07-13`) / `2026-12-25` | [CPA Annual Statistics](https://cpa.gov.bd/pages/static-pages/6922dc23933eb65569e0e979) |
 | BEPZA export processing zones (9 zones) | **$8,405.91M** exports (`+2.22%` YoY, `17.51%` of national exports, `49%` non-RMG); **558,691** workers | FY 2025-26 AR (`2026-11-26`) / `2026-12-25` | [BEPZA Annual Report 2025-26](https://bepza.gov.bd/public/storage/upload/annual_report/261126035421-5331Annual%20Report%202025-26.pdf) |
 | Bangladesh RMG exports & upstream cotton/yarn linkages | FY26 exports **$48,001.91M** (RMG `HS 61-62` **$38,701.15M**, `80.62%`; US `$9,048.05M`); Jul-Nov FY27 **$21,092.14M** (`+5.31%`); FY26 raw cotton imports **$3,062.3M**, yarn **$3,310.1M** | FY26 / Nov 2026 (`2026-12-23`) / `2026-12-25` | [Bangladesh Bank MEI Dec 2026](https://www.bb.org.bd/pub/monthly/selectedecooind/mon_selectedecooind_dec2026_tqhesu.pdf) |
-| Upstream input commodity prices (World Bank Pink Sheet) | Cotton (Cotlook A) **$1.99/kg** (`+19.88%` YoY); Brent **$95.30/bbl** (`+49.84%`); Copper **$13,109/mt** (`+21.24%`) | Nov 2026 (`2026-12-02`) / `2026-12-25` | [World Bank Commodity Markets](https://www.worldbank.org/en/research/commodity-markets) |
-| US Section 301 apparel tariffs & US-cotton TRQ linkage | `10%` Section 301 duty (`HTS 9903.05.26`, eff. `2026-07-24`) with 3-year US-cotton TRQ mechanism; Dec 3 proposal up to `18%-20%` net | Jul & Dec 2026 / `2026-12-25` | [91 FR 47318](https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies) / [91 FR 78704](https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301) |
+| Upstream input & maritime freight benchmarks (World Bank / EIA / IMF PortWatch / Drewry) | Cotton (Cotlook A) **$1.99/kg** (`+19.88%` YoY); Brent EIA 2026f **$96.44/bbl** (Dec 22 spot `$93.05`, WB Nov `$95.30` `+49.84%`); Copper **$13,109/mt** (`+21.24%`); Hormuz transits **-96.26%** Dec (`3.2/day`, `-81.29%` YTD); Drewry WCI **$4,609/FEU** | Nov-Dec 2026 / `2026-12-25` | [World Bank Pink Sheet](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx) / [EIA STEO](https://www.eia.gov/outlooks/steo/tables/pdf/2tab.pdf) / [IMF PortWatch](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0) / [Drewry WCI](https://www.drewry.co.uk/supply-chain-advisors/world-container-index-assessed-by-drewry) |
+| UN LDC graduation deferral (`A/RES/81/8`) & WTO TRIPS waiver | **Bangladesh & Nepal deferred 3 years to `2029-11-24`** (only Lao PDR graduated `2026-11-24`; **43 LDCs** remain; 2026 CDP `E/2026/33`: GNI `$2,921` vs `$1,346`, HAI `79.4` vs `66.0`, EVI `23.7` vs `<=32.0`). WTO MC14 (Mar 2026) adopted no post-grad extension, but `A/RES/81/8` extends BGD TRIPS pharma (`2033` ceiling) & Art. 66.1 (`2034` ceiling) waivers to **`2029-11-24`** | Oct-Dec 2026 / `2026-12-25` | [UN LDC Portal](https://www.un.org/ldcportal/en/content/bangladesh-graduation-status) / [UNGA A/RES/81/8](https://docs.un.org/en/A/RES/81/8) / [CDP Assessment PDF](https://policy.desa.un.org/sites/default/files/2026-06/bangladesh-cdp-crisis-assessment.pdf) / [WTO TRIPS LDC](https://www.wto.org/english/tratop_e/trips_e/ldc_e.htm) |
+| Post-graduation apparel preferences: EU, UK, Japan, Canada & Australia | **EU Reg. `(EU) 2026/1395`** (eff. `2027-01-01`): Art. 17(2) extends 0% single-stage EBA to **`~2032-11-24`**; Annex V abolished the `7.4%` GSP+ cap, but **Art. 33 + Annex IV pt. 3 strips BOTH Standard GSP & GSP+ above `37%` GSP-share & `6%` extra-EU share** (`~12%` MFN risk absent an FTA). **UK DCTS**: 3-yr transition (`~2032-11-24`) into 0% Enhanced Preferences + **double-stage RoO abolished `2026-01-01`** (18-country Asia cumulation). **Japan**: 3-yr statutory GSP (`WT/COMTD/N/2/Add.20`) + **Feb 6, 2026 EPA** (`7,379` lines / `~97%` duty-free). **Canada**: `SOR/2023-207` (to `2034`, single-stage RoO eff. `2025-01-01`, discretionary 3-yr intent). **Australia**: active 100% DFQF LDC verified; codified post-grad duration `COULD_NOT_CONFIRM` (`null`) | Jan-Dec 2026 / `2026-12-25` | [EUR-Lex 2026/1395](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601395) / [GOV.UK DCTS RoO](https://www.gov.uk/government/publications/rules-of-origin-under-the-developing-countries-trading-scheme-dcts-are-improving/rules-of-origin-under-the-developing-countries-trading-scheme-dcts-are-improving-july-2025) / [Japan Customs 1503](https://www.customs.go.jp/english/c-answer_e/imtsukan/1503_e.htm) / [Canada Gazette SOR/2023-207](https://gazette.gc.ca/rp-pr/p2/2023/2023-10-25/html/sor-dors207-eng.html) / [ABF Schedule 1](https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-1) |
+| Active US Section 301 apparel tariff stack & TRQ linkage | **Sec. 122 10% expired `2026-07-24`** (`FR 2026-03824`), replaced immediately by active **Sec. 301 Forced Labor** (`FR 2026-15181`): **Bangladesh `+10.0%`** (`~25%` effective stack + 3-yr US-cotton TRQ directive) & **India `+10.0%`** vs. **Vietnam `+12.5%`** & China `+12.5%` (atop List 4A). Dec 3 *proposed* excess-capacity caps (comments due `2027-01-05`, **not yet in force**): BD up to `18%/20%` (Feb 9 ART `19%` cap), India `25%/17%`, Vietnam `35%/20%` | Jul & Dec 2026 / `2026-12-25` | [FR 2026-03824](https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems) / [FR 2026-15181](https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies) / [FR 2026-24548](https://www.federalregister.gov/documents/2026/12/03/2026-24548/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301) |
+| US & EU-27 apparel import demand (`HS 61-62`, Jan-Oct 2026 YTD) | **US (Census/Comtrade FOB):** Total `-4.30%` YoY to **`$64.36B`**; **Bangladesh (#3) `$6.67B` (`-1.82%`, Oct `+21.45%`, `10.37%` share)** (OTEXA MFA `$6.92B`, `-2.29%`, `10.88%` of `$63.61B`), vs. Vietnam `$14.06B` (`+0.77%`), China `$8.27B` (`-16.56%`), Cambodia `$4.34B` (`+5.88%`), Indonesia `$4.17B` (`+4.28%`), India `$3.41B` (`-22.97%`). **EU-27 (Eurostat Comext `DS-045409`):** Extra-EU `-3.38%` to **`EUR 79.54B`**; **Bangladesh (#2) `EUR 15.13B` (`-9.25%`, `19.02%` share, `-124 bps`)** vs. China `#1` `EUR 27.42B` (`-1.11%`, `34.47%`), Türkiye `#3` `EUR 6.55B` (`-7.46%`), Vietnam `#4` `EUR 3.92B` (`+4.94%`), Cambodia `EUR 3.84B` (`+0.78%`), India `EUR 3.63B` (`-9.61%`) | Jan-Oct 2026 (Dec 8 & Dec 16 releases) / `2026-12-25` | [UN Comtrade US HS 61-62](https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=842&period=202610&partnerCode=0,50,704,156,699,360,116&cmdCode=61,62&flowCode=M&partner2Code=0&customsCode=C00&motCode=0) / [Eurostat Comext DS-045409](https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&freq=M&reporter=EU27_2020&flow=1&indicators=VALUE_IN_EUROS&product=61&product=62&partner=EXT_EU27_2020&partner=BD&partner=CN&partner=TR&partner=IN&partner=VN&partner=KH&sinceTimePeriod=2025-01) |
 
 The cotton-apparel policy linkage underscores why recursive value-added
 accounting matters in practice: Bangladesh's FY 2025-26 apparel exports
 (`$38.70B`, routed primarily through Chittagong Port's `3.531M TEU` chokepoint
 and BEPZA's `$8.41B` industrial zones) rely on multi-billion-dollar imports of
 raw cotton (`$3.06B`) and yarn (`$3.31B`), making returned US domestic value
-added (`10.7%` in `cotton-tshirt`) central to rules-of-origin and TRQ design.
+added (`10.7%` in `cotton-tshirt`) central to US-cotton TRQ exemptions,
+single-stage vs. double-stage rules of origin (UK DCTS vs. post-2032 EU GSP+),
+and tariff-incidence bounds (`src/atlas/policy.py`,
+`data/reference/apparel_policy_2026_12_25.json`).
 
 ## Model risk governance (Federal Reserve SR 26-2 alignment)
 
@@ -361,6 +367,7 @@ src/atlas/
   provenance.py    recursive walk, cycle/depth/epsilon guards, tree conservation
   absorption.py    OECD TiVA 2018 (76 economies), HS4/HS6 ISIC Rev. 4 overrides, industry medians
   metrics.py       sharp HHI bounds, chokepoint exposure, entrepot L1/TV, Leontief solver
+  policy.py        Dec 25, 2026 LDC graduation, EU 37%/6% safeguard, Sec. 301 stack & tariff bounds
   reference.py     M49/ISO3 (UTF-8 normalized, aggregates excluded), HS6 labels, BEC
   naics.py         longest-prefix HS2/HS4 to US NAICS concordance
   penetration.py   Census import penetration with 6->3 digit hierarchy fallback
@@ -394,10 +401,11 @@ check, and zero-hosted-CI check):
 bash scripts/verify.sh
 ```
 
-The test suite contains **136 tests**:
+The test suite contains **141 tests**:
 
-- **121 offline tests** (`uv run pytest -m "not network" -q`): double-entry
-  value and tree conservation (including IEEE-754 `NaN`/`Inf` rejection),
+- **126 offline tests** (`uv run pytest -m "not network" -q`): double-entry
+  value and tree conservation (including IEEE-754 `NaN`/`Inf` rejection and
+  tolerance/rounding-drift guards),
   cycle-guard unresolved accounting, exact sharp HHI bounds verified over
   randomized simplex completions and rounded JSON exports, Hill-number
   monotonicity, chokepoint vs. value-added invariants, exact Gaussian-elimination
@@ -407,8 +415,12 @@ The test suite contains **136 tests**:
   Census/BLS suppression resilience, NAICS/penetration hierarchy and zero-waste
   lookup tests, Koopman-Wang-Wei four-way basket accounting, standalone HTML
   report checks, LLM normalization, `.env` UTF-8 BOM handling, and agent
-  guardrails, CLI commands (`list`, `validate`, `risk`, `trace`) including
-  malformed-input error handling, and committed export/trace consistency.
+  guardrails, Dec 25, 2026 LDC graduation (`A/RES/81/8`), EU Reg. `2026/1395`
+  `37%/6%` textile safeguard, UK DCTS / Japan-BD EPA / Australia
+  `COULD_NOT_CONFIRM` nullability, active U.S. Sec. 301 tariff-stack bounds,
+  and US/EU-27 RMG demand math invariants, CLI commands (`list`, `validate`,
+  `risk`, `trace`) including malformed-input error handling, and committed
+  export/trace consistency.
 - **15 network/cache tests** (`uv run pytest -m network -q`): live probes
   against BLS CE 2024, Census AIES/trade 2023 (`CENSUS_API_KEY` when cold), and
   UN Comtrade 2023 across all 211 goods codes.

@@ -175,6 +175,8 @@ class BasketResult:
         return max(0.0, self.domestic_total - self.domestic_supply)
 
     def check_conservation(self, tol: float = 1e-6) -> None:
+        if isinstance(tol, bool) or not (math.isfinite(tol) and tol >= 0.0):
+            raise ValueError(f"tol must be finite and >= 0, got {tol!r}")
         if not math.isfinite(self.unresolved) or self.unresolved < -tol:
             raise AssertionError(f"invalid unresolved weight: {self.unresolved!r}")
         if not math.isfinite(self.domestic_supply) or self.domestic_supply < -tol:
@@ -186,6 +188,20 @@ class BasketResult:
         for iso, w in self.origins.items():
             if not math.isfinite(w) or w < -tol:
                 raise AssertionError(f"invalid origin weight for {iso}: {w!r}")
+        if self.domestic_supply > self.domestic_total + tol:
+            raise AssertionError(
+                f"domestic_supply ({self.domestic_supply:.9f}) exceeds "
+                f"origins[{self.market!r}] ({self.domestic_total:.9f})"
+            )
+        market_norm = self.market.strip().upper()
+        expected_foreign = sum(
+            v for k, v in self.origins.items() if k.strip().upper() != market_norm
+        )
+        if abs(self.foreign_share_of_goods - expected_foreign) > tol:
+            raise AssertionError(
+                f"foreign_share_of_goods ({self.foreign_share_of_goods:.9f}) != "
+                f"non-market origin sum ({expected_foreign:.9f})"
+            )
         total = self.resolved + self.unresolved
         if not math.isfinite(total) or abs(total - 1.0) > tol:
             raise AssertionError(
@@ -262,6 +278,13 @@ def aggregate(
                 # weight on the traced path and report it as unmeasured.
                 unmeasured_weight += weight
             else:
+                if (
+                    isinstance(measure.value, bool)
+                    or not (math.isfinite(measure.value) and 0.0 <= measure.value <= 1.0)
+                ):
+                    raise ValueError(
+                        f"invalid penetration value {measure.value!r} for {item.item_code}"
+                    )
                 traced_weight = weight * measure.value
                 home = weight - traced_weight
                 if home > 0.0:
@@ -348,6 +371,13 @@ def one_hop(
             # An industry with no measure keeps its full weight here, exactly
             # as aggregate does, so the two series stay on the same footing.
             if measure is not None:
+                if (
+                    isinstance(measure.value, bool)
+                    or not (math.isfinite(measure.value) and 0.0 <= measure.value <= 1.0)
+                ):
+                    raise ValueError(
+                        f"invalid penetration value {measure.value!r} for {code}"
+                    )
                 weight = weight * measure.value
                 if weight <= 0.0:
                     continue

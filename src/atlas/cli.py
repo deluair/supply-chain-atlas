@@ -289,19 +289,36 @@ def risk(
         try:
             meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
             market = str(meta.get("market", "USA")).strip().upper()
-            rec = {c["iso3"]: float(c["recursive_share"]) for c in payload["countries"]}
-            hop = {c["iso3"]: float(c["one_hop_share"]) for c in payload["countries"]}
+            countries = payload["countries"]
             h = payload["headline"]
+            if not isinstance(countries, list) or not isinstance(h, dict):
+                raise TypeError("countries must be a list and headline must be an object")
+            rec: dict[str, float] = {}
+            hop: dict[str, float] = {}
+            for c in countries:
+                if not isinstance(c, dict):
+                    raise TypeError("each country entry must be an object")
+                iso = str(c["iso3"]).strip().upper()
+                rec[iso] = rec.get(iso, 0.0) + float(c["recursive_share"])
+                hop[iso] = hop.get(iso, 0.0) + float(c["one_hop_share"])
             u = float(h["unresolved"])
             dom_total = rec.get(market, 0.0)
             dom_supply = float(h["domestic_supply"])
+            foreign_goods = float(h["foreign_share_of_goods"])
+            if not (
+                math.isfinite(dom_supply)
+                and math.isfinite(foreign_goods)
+                and dom_supply >= 0.0
+                and foreign_goods >= 0.0
+            ):
+                raise ValueError("headline shares must be finite and non-negative")
             rdv = max(0.0, dom_total - dom_supply)
 
             prof = concentration_metrics(
                 rec, u, exclude_iso3=market if exclude_market else None
             )
             entrepot = entrepot_comparison(rec, hop, market=market)
-        except (KeyError, TypeError, ValueError) as exc:
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             console.print(f"[red]invalid basket JSON in {path}: {exc}[/]")
             raise typer.Exit(1) from exc
 
@@ -316,7 +333,7 @@ def risk(
         t.add_column("value", justify="right")
         t.add_row("Direct domestic production", f"{dom_supply:.2%}")
         t.add_row("Returned domestic value added (RDV)", f"{rdv:.2%}")
-        t.add_row("Foreign value added (goods)", f"{float(h['foreign_share_of_goods']):.2%}")
+        t.add_row("Foreign value added (goods)", f"{foreign_goods:.2%}")
         t.add_row("Unresolved", f"{u:.2%}")
         t.add_section()
         scope = "Foreign" if exclude_market else "Total"
