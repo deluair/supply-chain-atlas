@@ -11,6 +11,7 @@ standalone. None of them are estimates.
 | `hs_bec.csv` | 5,018 | UN Broad Economic Categories end-use classification (intermediate / consumption / capital / mixed), same BACI build (`hs_bec.parquet`) | 2026-08-21 |
 | `hs2_tiva_activity.csv` | 96 | HS chapter to ISIC to OECD TiVA activity concordance. Built from `hs2_isic2_bridge.parquet` plus an explicit ISIC-to-TiVA map recorded in the build script. HS chapter 97 (works of art) is deliberately unmapped. | 2026-08-21 |
 | `tiva_exgr_fva_2018.csv` | 6,486 | OECD TiVA indicator `EXGR_FVA`: foreign value added as a percentage of gross exports, by economy and activity, partner World, reference year 2018. 94 economies. | 2026-08-21 |
+| `hs_naics.csv` | 155 | Hand-curated HS2/HS4 prefix to US NAICS industry concordance used by `src/atlas/naics.py` to join traded consumer goods to Census AIES shipments and trade. Agriculture headings map honestly to NAICS 111/112 so the penetration layer reports them as unmeasured rather than fabricating a manufacturing match. | 2026-08-21 |
 
 ## Why TiVA 2018 and not 2020
 

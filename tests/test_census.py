@@ -2,6 +2,8 @@ import pytest
 
 from atlas.sources.census import CensusProvider
 
+pytestmark = pytest.mark.network
+
 
 def test_shipments_are_converted_from_thousands_to_dollars():
     """AIES reports thousands. Trade reports dollars. Mixing them is a 1000x bug."""

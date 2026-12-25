@@ -77,8 +77,13 @@ def main() -> None:
             "unresolved": None if trace is None else round(trace.unresolved, 6),
         })
 
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                            capture_output=True, text=True, cwd=REPO).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+    ).stdout.strip()
 
     out = {
         "meta": {

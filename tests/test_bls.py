@@ -1,5 +1,8 @@
 import pytest
+
 from atlas.sources.bls import BlsCeProvider
+
+pytestmark = pytest.mark.network
 
 
 def test_total_expenditures_2024_matches_published_figure():

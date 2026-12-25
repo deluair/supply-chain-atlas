@@ -67,7 +67,7 @@ class PenetrationTable:
             candidate = code[:level]
             shipments = self._shipments.get(candidate)
             imports, exports = self._provider.trade(candidate, self._year)
-            if shipments and (imports > 0.0 or exports > 0.0):
+            if shipments and shipments > 0.0 and (imports > 0.0 or exports > 0.0):
                 return self._compute(candidate, shipments, imports, exports)
             level -= 1
         return None
@@ -76,7 +76,12 @@ class PenetrationTable:
         self, naics: str, shipments: float, imports: float, exports: float
     ) -> Penetration:
         apparent = shipments + imports - exports
-        raw = imports / apparent if apparent > 0.0 else float("inf")
+        if imports <= 0.0:
+            raw = 0.0
+        elif apparent > 0.0:
+            raw = imports / apparent
+        else:
+            raw = float("inf")
         # A penetration ratio can exceed 1.0. It happens when domestic
         # shipments are small next to re-exports, which shrinks apparent
         # domestic consumption below imports: NAICS 339930 (dolls, toys and

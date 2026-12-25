@@ -39,7 +39,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from atlas.llm.ox import API, DEFAULT_MODEL, OxClient, _extract_json  # noqa: E402
+from atlas.llm.ox import API, OxClient, _extract_json  # noqa: E402
 from atlas.reference import hs6_labels  # noqa: E402
 
 LEAVES_PATH = REPO / "data" / "basket" / "leaves_2024.json"
@@ -169,7 +169,8 @@ def classify_batch(client: OxClient, batch: list[dict],
     a list of real codes from our reference table to choose from instead.
     """
     listing = "\n".join(
-        f'- item_code: {l["item_code"]} | label: {l["label"]}' for l in batch
+        f'- item_code: {leaf["item_code"]} | label: {leaf["label"]}'
+        for leaf in batch
     )
     body = {
         "model": client.model,
@@ -252,13 +253,14 @@ def classify_all(client: OxClient, leaves: list[dict],
     batches = [leaves[i : i + BATCH_SIZE] for i in range(0, len(leaves), BATCH_SIZE)]
     for n, batch in enumerate(batches, 1):
         pending = [
-            l for l in batch
-            if l["item_code"] not in cache or l["item_code"] in skip
+            leaf
+            for leaf in batch
+            if leaf["item_code"] not in cache or leaf["item_code"] in skip
         ]
         if not pending:
             print(f"batch {n}/{len(batches)} cached ({len(batch)} leaves)")
         else:
-            hint = "".join(_RETRY_HINTS.get(l["item_code"], "") for l in pending)
+            hint = "".join(_RETRY_HINTS.get(leaf["item_code"], "") for leaf in pending)
             try:
                 rows = classify_batch(client, pending, hint=hint)
             except Exception as exc:
@@ -268,12 +270,12 @@ def classify_all(client: OxClient, leaves: list[dict],
                 except Exception as exc2:
                     print(
                         f"batch {n}/{len(batches)} failed again ({exc2}); "
-                        f"marking UNKNOWN"
+                        "marking UNKNOWN"
                     )
                     rows = {}
-                    for l in pending:
-                        cache[l["item_code"]] = unknown_item(
-                            l,
+                    for leaf in pending:
+                        cache[leaf["item_code"]] = unknown_item(
+                            leaf,
                             "Classification failed twice for this leaf; the "
                             "model could not be asked whether it is a good or "
                             "a service, so it is carried as UNKNOWN rather "
@@ -281,17 +283,17 @@ def classify_all(client: OxClient, leaves: list[dict],
                         )
                     _save_cache(cache)
             else:
-                for l in pending:
-                    row = rows.get(l["item_code"])
+                for leaf in pending:
+                    row = rows.get(leaf["item_code"])
                     if row is None:
-                        cache[l["item_code"]] = unknown_item(
-                            l,
+                        cache[leaf["item_code"]] = unknown_item(
+                            leaf,
                             "The model omitted this leaf from its reply, so it "
                             "is carried as UNKNOWN rather than guessed.",
                         )
                     else:
-                        cache[l["item_code"]] = {
-                            "leaf": l,
+                        cache[leaf["item_code"]] = {
+                            "leaf": leaf,
                             "is_goods": bool(row.get("is_goods")),
                             "hs6": row.get("hs6") or None,
                             "grade": "ESTIMATED",
@@ -301,8 +303,8 @@ def classify_all(client: OxClient, leaves: list[dict],
                         }
                 _save_cache(cache)
                 print(f"batch {n}/{len(batches)} ok ({len(pending)} leaves)")
-        for l in batch:
-            results[l["item_code"]] = cache[l["item_code"]]
+        for leaf in batch:
+            results[leaf["item_code"]] = cache[leaf["item_code"]]
     return results
 
 
@@ -390,10 +392,10 @@ def audit_and_repair(client: OxClient, results: dict[str, dict],
                     "hs6": None,
                     "grade": "UNKNOWN",
                     "mapping_note": _clean(
-                        f"No valid HS6 could be resolved for this leaf: the "
-                        f"proposed code was rejected by the reference table "
-                        f"audit, so it is carried as UNKNOWN rather than "
-                        f"mapped to an invented code."
+                        "No valid HS6 could be resolved for this leaf: the "
+                        "proposed code was rejected by the reference table "
+                        "audit, so it is carried as UNKNOWN rather than "
+                        "mapped to an invented code."
                     ),
                 }
                 continue
@@ -442,7 +444,7 @@ def _fix_note(client: OxClient, code: str, res: dict, labels: dict,
 def append_residuals(leaves: list[dict]) -> list[dict]:
     """Add the three residual items to the leaves file so the weighting layer
     sees their dollars, unless they are already there."""
-    existing = {l["item_code"] for l in leaves}
+    existing = {leaf["item_code"] for leaf in leaves}
     added = [r for r in RESIDUALS if r["item_code"] not in existing]
     if added:
         leaves.extend(
@@ -461,7 +463,7 @@ def append_residuals(leaves: list[dict]) -> list[dict]:
 
 def residual_results(leaves: list[dict]) -> dict[str, dict]:
     """Fixed classifications for the residual items. Not asked of the model."""
-    leaf_of = {l["item_code"]: l for l in leaves}
+    leaf_of = {leaf["item_code"]: leaf for leaf in leaves}
     return {
         r["item_code"]: {
             "leaf": leaf_of[r["item_code"]],
@@ -553,7 +555,7 @@ def main() -> None:
     leaves = json.loads(LEAVES_PATH.read_text())
     leaves = append_residuals(leaves)
 
-    model_leaves = [l for l in leaves if l["item_code"] not in RESIDUAL_CODES]
+    model_leaves = [leaf for leaf in leaves if leaf["item_code"] not in RESIDUAL_CODES]
 
     client = OxClient()
     print(f"classifying {len(model_leaves)} leaves with {client.model}")
@@ -565,17 +567,17 @@ def main() -> None:
     )
 
     # Coverage check: every input leaf appears exactly once.
-    assert set(results) == {l["item_code"] for l in leaves}, "coverage mismatch"
+    assert set(results) == {leaf["item_code"] for leaf in leaves}, "coverage mismatch"
     assert len(results) == len(leaves), "duplicate item codes in output"
 
     items = []
-    for l in leaves:
-        r = results[l["item_code"]]
+    for leaf in leaves:
+        r = results[leaf["item_code"]]
         items.append(
             {
-                "item_code": l["item_code"],
-                "label": l["label"],
-                "branch": l["branch"],
+                "item_code": leaf["item_code"],
+                "label": leaf["label"],
+                "branch": leaf["branch"],
                 "is_goods": r["is_goods"],
                 "hs6": r["hs6"],
                 "mapping_note": r["mapping_note"],
@@ -587,12 +589,16 @@ def main() -> None:
         "year": YEAR,
         "market": MARKET,
         "sources": [
-            "CE vintage 2024, CXU<item>LB1101M annual means, from the "
-            "cx.data.1.AllData bulk file retrieved 2026-08-21. See "
-            "data/basket/SOURCES.md.",
-            "Good/service split and HS6 mappings are ESTIMATED, drafted by "
-            "stealth/ox-alpha and audited in code against the vendored HS6 "
-            "reference tables. They are not measured.",
+            (
+                "CE vintage 2024, CXU<item>LB1101M annual means, from the "
+                "cx.data.1.AllData bulk file retrieved 2026-08-21. See "
+                "data/basket/SOURCES.md."
+            ),
+            (
+                "Good/service split and HS6 mappings are ESTIMATED, drafted by "
+                "stealth/ox-alpha and audited in code against the vendored HS6 "
+                "reference tables. They are not measured."
+            ),
         ],
         "items": items,
     }
@@ -605,7 +611,7 @@ def main() -> None:
     goods = [i for i in items if i["is_goods"]]
     services = [i for i in items if not i["is_goods"] and i["grade"] == "ESTIMATED"]
     unknown = [i for i in items if i["grade"] == "UNKNOWN"]
-    dollars_of = {l["item_code"]: l["dollars"] for l in leaves}
+    dollars_of = {leaf["item_code"]: leaf["dollars"] for leaf in leaves}
     goods_dollars = sum(
         dollars_of[i["item_code"]] for i in items if i["is_goods"]
     )

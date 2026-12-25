@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -29,7 +30,11 @@ DATA_PATH = REPO / "data" / "cache" / "bls" / "cx.data.1.AllData"
 OUT_PATH = REPO / "data" / "basket" / "leaves_2024.json"
 
 BULK_BASE = "https://download.bls.gov/pub/time.series/cx"
-USER_AGENT = "supply-chain-atlas/0.1 (dulal1986@gmail.com)"
+USER_AGENT = os.environ.get(
+    "ATLAS_USER_AGENT",
+    "supply-chain-atlas/0.1 "
+    "(https://github.com/deluair/supply-chain-atlas; deluair@users.noreply.github.com)",
+)
 
 YEAR = "2024"
 PERIOD = "A01"
@@ -71,8 +76,7 @@ def _ensure_file(path: Path, name: str) -> None:
     ) as r:
         r.raise_for_status()
         with open(path, "wb") as f:
-            for chunk in r.iter_bytes():
-                f.write(chunk)
+            f.writelines(r.iter_bytes())
 
 
 def load_item_rows(path: Path = ITEM_PATH) -> list[dict]:
@@ -137,7 +141,8 @@ def load_annual_means(
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="\t")
         # The header names in cx.data carry trailing spaces.
-        reader.fieldnames = [fn.strip() for fn in reader.fieldnames]
+        if reader.fieldnames:
+            reader.fieldnames = [fn.strip() for fn in reader.fieldnames]
         for raw in reader:
             sid = raw["series_id"].strip()
             if not (sid.startswith(prefix) and sid.endswith(suffix)):

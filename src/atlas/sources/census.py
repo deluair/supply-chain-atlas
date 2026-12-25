@@ -37,11 +37,15 @@ CACHE_DIR = Path(__file__).resolve().parents[3] / "data" / "cache" / "census"
 
 
 def _key_from_dotfiles() -> str | None:
-    """Fall back to ~/dotfiles/config.sh, where this machine keeps keys."""
+    """Optional fallback to ~/dotfiles/config.sh when env var is unset."""
     rc = Path.home() / "dotfiles" / "config.sh"
     if not rc.exists():
         return None
-    m = re.search(r'^\s*(?:export\s+)?CENSUS_API_KEY=["\']?([^"\'\s]+)', rc.read_text(), re.M)
+    m = re.search(
+        r'^\s*(?:export\s+)?CENSUS_API_KEY=["\']?([^"\'\s]+)',
+        rc.read_text(),
+        re.MULTILINE,
+    )
     return m.group(1) if m else None
 
 
@@ -76,17 +80,17 @@ class CensusProvider:
     def _fetch_json(self, name: str, url: str, params: dict[str, str]) -> list | None:
         """GET with cache and rate limit; None when the API returns no data."""
         path = self._cache_path(name)
-
-        key = census_api_key()
-        if not (path.exists() or key):
-            raise RuntimeError(
-                "No CENSUS_API_KEY. Set it in the environment or in "
-                "~/dotfiles/config.sh."
-            )
         if path.exists():
             text = path.read_text()
             # A cached empty body means the API reported no data.
             return json.loads(text) if text else None
+
+        key = census_api_key()
+        if not key:
+            raise RuntimeError(
+                "No CENSUS_API_KEY. Set it in the environment or copy "
+                ".env.example to .env."
+            )
 
         params = dict(params, key=key)
 

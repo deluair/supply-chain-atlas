@@ -93,6 +93,31 @@ countries it did know. That is fixed and there is a regression test for it
 
 The walk alternates between the two layers:
 
+```mermaid
+flowchart TD
+    BLS["BLS Consumer Expenditure 2024: 235 leaves (211 goods, 24 services)"]
+    BASKET["Household Basket Layer (basket.py, ESTIMATED HS6 mappings)"]
+    PEN["Import Penetration Split (Census AIES shipments + trade via hs_naics.csv)"]
+    DOM["Domestic Supply Credit (57.61% of goods weight)"]
+    WALK["Recursive Provenance Walk (provenance.py: cycle, depth, epsilon guards)"]
+    BOM["Recipe / BOM Layer (recipe.py, ESTIMATED)"]
+    TRADE["Bilateral Trade Layer (UN Comtrade HS6, MEASURED)"]
+    TIVA["Value-Split Layer (OECD TiVA EXGR_FVA 2018, DERIVED)"]
+    CONSERVE["Conservation Gate (resolved + unresolved == 1.0)"]
+    OUT["Outputs (CLI tables, offline HTML report, TradeWeave JSON)"]
+
+    BLS --> BASKET
+    BASKET --> PEN
+    PEN -->|"1 - penetration"| DOM
+    PEN -->|"penetration (or 1.0 if agriculture)"| WALK
+    WALK <--> BOM
+    WALK <--> TRADE
+    WALK <--> TIVA
+    DOM --> CONSERVE
+    WALK --> CONSERVE
+    CONSERVE --> OUT
+```
+
 ```
 recipe layer   what a good is made of            ESTIMATED
 trade layer    where a country buys that input   MEASURED
@@ -211,7 +236,8 @@ Without this split the same basket returns 93.4% foreign, which is not a
 dependency measure at all. It is very nearly one minus the small share that
 recursion happens to route back to the United States.
 
-The measured weighted mean penetration across the basket is 36.6%.
+The measured weighted mean penetration is 36.6% across measured goods (90.9%
+of goods weight; 33.3% across all goods including unmeasured agriculture).
 
 **External check.** The San Francisco Fed puts about 11% of US personal
 consumption expenditures on imported goods and services for 2017
@@ -234,11 +260,14 @@ what customs records, the country each good shipped from.
 |---|---|---|---|
 | China | 7.47% | 6.83% | +0.64 pp |
 | Mexico | 5.68% | 7.20% | -1.52 pp |
-| Canada | 2.64% | 4.04% | -1.40 pp |
+| Canada | 2.64% | 4.04% | -1.41 pp |
 | Japan | 2.34% | 2.43% | -0.09 pp |
-| Vietnam | 1.29% | 2.43% | -1.14 pp |
-| Germany | 1.81% | 1.58% | +0.23 pp |
 | Italy | 1.81% | 1.45% | +0.36 pp |
+| Germany | 1.81% | 1.58% | +0.23 pp |
+| Vietnam | 1.29% | 2.43% | -1.13 pp |
+
+Gap values are computed from unrounded shares in `data/basket/tradeweave_export.json`
+before rounding to two decimal places.
 
 China is the one large source that customs UNDERSTATES: Chinese value reaches
 American households embodied in goods shipped from somewhere else. Mexico,
@@ -270,18 +299,22 @@ atlas basket --no-penetration    # the old upper bound, for comparison
 ## Usage
 
 ```bash
-uv venv && uv pip install -e .
+uv sync                             # installs runtime + dev tools (pytest, ruff)
+cp .env.example .env                # optional: CENSUS_API_KEY / OPENROUTER_API_KEY
 
-atlas list                          # available recipes
-atlas trace roasted-coffee          # trace, with an evidence-graded tree
-atlas trace smartphone --depth 3 --json out.json
-atlas validate                      # check every recipe
-atlas propose "a stainless steel kitchen knife"
+uv run atlas list                   # available recipes
+uv run atlas trace roasted-coffee   # trace, with an evidence-graded tree
+uv run atlas trace smartphone --depth 3 --json out.json
+uv run atlas validate               # check every recipe
+uv run atlas propose "a stainless steel kitchen knife"
 ```
 
-Comtrade responses are cached under `data/cache/`, so a repeated trace is
-offline and reproducible. A cold smartphone trace makes about 250 lookups
-against a rate-limited public endpoint and takes a few minutes.
+Comtrade, BLS, and Census responses are cached under `data/cache/`, so a
+repeated trace or basket run is offline and reproducible. A cold smartphone
+trace makes about 250 lookups against a rate-limited public Comtrade endpoint
+and takes a few minutes. Cold `atlas basket` runs require a free
+`CENSUS_API_KEY` (see `.env.example`) for Census AIES and trade lookups unless
+`--no-penetration` is passed.
 
 ### The language model
 
@@ -333,36 +366,62 @@ Honest limits, in rough order of severity.
    each good into an imported and a domestic part, but the Census survey frame
    excludes agriculture, so 9.1% of goods weight still carries the old
    assumption of being entirely imported. See "The average American household"
-   below.
+   above.
 
 ## Layout
 
 ```
 src/atlas/
   evidence.py      the grading scheme every fact carries
-  recipe.py        bill-of-materials model, with share reconciliation
+  recipe.py        bill-of-materials model, with share reconciliation (skips _draft.yaml)
   provenance.py    the recursive walk, cycle guards, value conservation
   absorption.py    domestic/foreign split, from OECD TiVA
   reference.py     HS labels, country codes, BEC end use
-  sources/         the measured trade layer (Comtrade; BACI-shaped interface)
-  llm/             ox-alpha bill-of-materials proposer and its audit
+  naics.py         longest-prefix HS2/HS4 to US NAICS concordance
+  penetration.py   Census import penetration with 6->3 digit hierarchy fallback
+  basket.py        CE household basket weights, penetration split, and one-hop contrast
+  report.py        pure offline standalone HTML report generator
+  cli.py           Typer CLI (`atlas list|trace|validate|propose|agent|basket`)
+  sources/         measured data providers (Comtrade, BLS CE, US Census; BACI protocol)
+  llm/             ox-alpha bill-of-materials proposer, audit, and scoped agent loop
 data/
-  recipes/         one YAML per product
+  recipes/         one YAML per curated product (five recipes across three chains)
+  basket/          BLS CE 2024 leaves, HS6-mapped basket YAML, TradeWeave JSON export
   reference/       vendored lookup tables, provenance in SOURCES.md
-  cache/           Comtrade responses (gitignored)
+  cache/           Comtrade, BLS, and Census API responses (gitignored)
+scripts/
+  build_leaves.py          extracts CE 2024 leaf expenditures from BLS bulk flat files
+  build_basket.py          classifies leaves and audits HS6 mappings into basket YAML
+  fix_vintage.py           probes HS96->HS2022 dead codes against live Comtrade
+  export_for_tradeweave.py writes dated JSON artifact for TradeWeave consumption
+  verify.sh                local CI gate: lint, recipe check, offline tests, leak scan
+docs/
+  CODEBASE_LEDGER.md       verified truths, external API quirks, open/resolved issues
+  trace-*.json             saved 2023 trace snapshots for the three reference products
 ```
 
 `sources/base.py` defines a `TradeSharesProvider` protocol. A BACI-parquet
 backend implementing it would drop in without the walk changing, which is the
 intended path once a full exporter x importer x HS6 matrix is available.
 
-## Tests
+## Verification and tests
+
+Run the full local verification suite (lint, recipe validation, offline tests,
+privacy/path-leak scan, relative-link check, and zero-hosted-CI check):
 
 ```bash
-pytest -q     # 22 tests
+bash scripts/verify.sh
 ```
 
-They cover value conservation, cycle termination, missing data surfacing as
-`unresolved` rather than zero, the Taiwan and canonical-country-code
-regressions, and that the TiVA fallback constant equals the table median
-rather than a number someone typed.
+The test suite contains **102 tests**:
+
+- **87 offline tests** (`uv run pytest -m "not network" -q`): value
+  conservation, cycle termination, missing data surfacing as `unresolved`,
+  Taiwan (490) and canonical Germany (276) country-code regressions, TiVA
+  median fallback check, offline provider/cache/unit-conversion tests
+  (Comtrade, BLS, Census), NAICS concordance and penetration hierarchy tests,
+  HTML report consistency and escaping, LLM JSON extraction/audit and agent
+  guardrails, CLI commands, and committed export/trace snapshot integrity.
+- **15 network/cache tests** (`uv run pytest -m network -q`): live probes
+  against BLS CE 2024, Census AIES/trade 2023 (requires `CENSUS_API_KEY` when
+  cold), and UN Comtrade 2023 across all 211 goods codes.

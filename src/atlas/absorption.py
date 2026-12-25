@@ -25,7 +25,6 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 from functools import cache
-from pathlib import Path
 
 from .evidence import Grade
 from .reference import REF_DIR

@@ -4,6 +4,8 @@ from atlas.evidence import Grade
 from atlas.penetration import PenetrationTable
 from atlas.sources.census import CensusProvider
 
+pytestmark = pytest.mark.network
+
 
 @pytest.fixture(scope="module")
 def table():

@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .evidence import Grade
 from .naics import naics_for_hs6
+from .provenance import TraceResult
 from .recipe import Recipe
 
 
@@ -52,7 +53,7 @@ class BasketItem(BaseModel):
         return v
 
     @model_validator(mode="after")
-    def _goods_need_hs6(self) -> "BasketItem":
+    def _goods_need_hs6(self) -> BasketItem:
         if self.is_goods and self.hs6 is None:
             raise ValueError(
                 f"goods item {self.item_code!r} requires an hs6 code"

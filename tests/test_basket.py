@@ -1,6 +1,11 @@
 import pytest
-from atlas.basket import Basket, BasketItem, weights
+import yaml
+
+from atlas.basket import Basket, BasketItem, aggregate, load_basket, one_hop, weights
 from atlas.evidence import Grade
+from atlas.provenance import TraceNode, TraceResult
+from atlas.recipe import Recipe
+from atlas.sources.base import ImportShare
 
 
 def _basket():
@@ -49,8 +54,6 @@ def test_zero_goods_total_raises():
 
 
 def test_round_trip_yaml(tmp_path):
-    from atlas.basket import load_basket
-    import yaml
     b = _basket()
     p = tmp_path / "b.yaml"
     p.write_text(yaml.safe_dump(b.model_dump(mode="json")))
@@ -58,11 +61,6 @@ def test_round_trip_yaml(tmp_path):
     assert got.year == 2024
     assert len(got.items) == 3
     assert got.items[0].hs6 == "090121"
-
-
-from atlas.basket import aggregate, BasketResult
-from atlas.provenance import TraceResult, TraceNode
-from atlas.recipe import Recipe
 
 
 class _StubTracer:
@@ -135,10 +133,6 @@ def test_curated_recipe_is_preferred_over_a_bare_one():
     aggregate(_basket(), _MEANS, tracer, {"090121": curated})
     assert seen["090121"] == "Roasted coffee"
     assert seen["610910"] == "b"
-
-
-from atlas.basket import one_hop
-from atlas.sources.base import ImportShare
 
 
 class _StubProvider:

@@ -70,7 +70,11 @@ class BlsCeProvider:
         self._last_call = time.monotonic()
         r.raise_for_status()
         payload = r.json()
-        path.write_text(json.dumps(payload))
+        # Only cache succeeded responses. BLS returns HTTP 200 even on
+        # REQUEST_NOT_PROCESSED (daily rate limit); caching that would poison
+        # future offline runs.
+        if payload.get("status") == "REQUEST_SUCCEEDED":
+            path.write_text(json.dumps(payload))
         return payload
 
     def annual_means(self, item_codes: list[str], year: int) -> dict[str, float]:

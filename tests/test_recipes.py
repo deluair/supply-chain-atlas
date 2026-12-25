@@ -36,3 +36,17 @@ def test_component_chain_is_connected():
     assert "520512" in by_hs6, "yarn stage missing"
     tshirt = by_hs6["610910"]
     assert tshirt.components[0].hs6 in by_hs6, "t-shirt does not chain into fabric"
+
+
+def test_load_all_skips_underscore_draft_files(tmp_path):
+    """Unreviewed drafts like _draft.yaml must never enter traces automatically."""
+    (tmp_path / "good.yaml").write_text(
+        "slug: good\nname: Good\nhs6: '090121'\nassembly_value_share: 0.4\n"
+        "components:\n  - hs6: '090111'\n    name: Beans\n    value_share: 0.6\n"
+    )
+    (tmp_path / "_draft.yaml").write_text(
+        "slug: draft\nname: Draft\nhs6: '821192'\nassembly_value_share: 0.5\n"
+        "components: []\n"
+    )
+    loaded = load_all(tmp_path)
+    assert list(loaded) == ["good"]

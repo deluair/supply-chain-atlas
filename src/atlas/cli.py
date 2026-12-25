@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Annotated
 
 import typer
 from rich.console import Console
@@ -13,7 +14,7 @@ from rich.tree import Tree
 from .evidence import MARK, Grade
 from .provenance import ProvenanceTracer, TraceNode, TraceResult
 from .recipe import index_by_hs6, load_all
-from .reference import bec_end_use, country_name, label
+from .reference import bec_end_use, country_name
 from .sources import ComtradeProvider
 
 app = typer.Typer(add_completion=False, help=__doc__)
@@ -82,14 +83,18 @@ def list_recipes() -> None:
 
 @app.command()
 def trace(
-    slug: str = typer.Argument(..., help="Recipe slug, see `atlas list`"),
-    market: str = typer.Option("USA", help="ISO3 of the consuming market"),
-    year: int = typer.Option(2023, help="Trade reference year"),
-    depth: int = typer.Option(3, help="Maximum recursion depth"),
-    top: int = typer.Option(15, help="Rows in the origin table"),
-    show_tree: bool = typer.Option(True, "--tree/--no-tree"),
-    min_display: float = typer.Option(0.005, help="Hide tree branches below this weight"),
-    json_out: Path | None = typer.Option(None, "--json", help="Write the full result to JSON"),
+    slug: Annotated[str, typer.Argument(help="Recipe slug, see `atlas list`")],
+    market: Annotated[str, typer.Option(help="ISO3 of the consuming market")] = "USA",
+    year: Annotated[int, typer.Option(help="Trade reference year")] = 2023,
+    depth: Annotated[int, typer.Option(help="Maximum recursion depth")] = 3,
+    top: Annotated[int, typer.Option(help="Rows in the origin table")] = 15,
+    show_tree: Annotated[bool, typer.Option("--tree/--no-tree")] = True,
+    min_display: Annotated[
+        float, typer.Option(help="Hide tree branches below this weight")
+    ] = 0.005,
+    json_out: Annotated[
+        Path | None, typer.Option("--json", help="Write the full result to JSON")
+    ] = None,
 ) -> None:
     """Trace a product's value back to origin countries."""
     rs = load_all(RECIPE_DIR)
@@ -184,9 +189,11 @@ def validate() -> None:
 
 @app.command()
 def propose(
-    product: str = typer.Argument(..., help='Product to draft, e.g. "a stainless steel kitchen knife"'),
-    out: Path = typer.Option(None, help="Where to write the draft YAML"),
-    model: str = typer.Option(None, help="OpenRouter model slug"),
+    product: Annotated[
+        str, typer.Argument(help='Product to draft, e.g. "a stainless steel kitchen knife"')
+    ],
+    out: Annotated[Path | None, typer.Option(help="Where to write the draft YAML")] = None,
+    model: Annotated[str | None, typer.Option(help="OpenRouter model slug")] = None,
 ) -> None:
     """Draft a bill of materials with the language model, then audit it.
 
@@ -224,9 +231,9 @@ def propose(
 
 @app.command()
 def agent(
-    task: str = typer.Argument(..., help="What ox-alpha should do in this repo"),
-    steps: int = typer.Option(40, help="Step budget"),
-    model: str = typer.Option(None, help="OpenRouter model slug"),
+    task: Annotated[str, typer.Argument(help="What ox-alpha should do in this repo")],
+    steps: Annotated[int, typer.Option(help="Step budget")] = 40,
+    model: Annotated[str | None, typer.Option(help="OpenRouter model slug")] = None,
 ) -> None:
     """Hand the repository to the model and let it work.
 
@@ -265,17 +272,19 @@ BASKET_DIR = REPO / "data" / "basket"
 
 @app.command()
 def basket(
-    html: Path = typer.Option(None, help="Write a standalone HTML report here"),
-    year: int = typer.Option(2024, help="Consumer Expenditure Survey year"),
-    depth: int = typer.Option(2, help="Maximum recursion depth"),
-    partners: int = typer.Option(5, help="Maximum partners expanded per hop"),
-    trade_year: int = typer.Option(2023, help="Comtrade trade year"),
-    penetration: bool = typer.Option(
-        True,
-        "--penetration/--no-penetration",
-        help="Split each good by measured import penetration. Without it every "
-             "good is assumed entirely imported and the figures are upper bounds.",
-    ),
+    html: Annotated[Path | None, typer.Option(help="Write a standalone HTML report here")] = None,
+    year: Annotated[int, typer.Option(help="Consumer Expenditure Survey year")] = 2024,
+    depth: Annotated[int, typer.Option(help="Maximum recursion depth")] = 2,
+    partners: Annotated[int, typer.Option(help="Maximum partners expanded per hop")] = 5,
+    trade_year: Annotated[int, typer.Option(help="Comtrade trade year")] = 2023,
+    penetration: Annotated[
+        bool,
+        typer.Option(
+            "--penetration/--no-penetration",
+            help="Split each good by measured import penetration. Without it every "
+                 "good is assumed entirely imported and the figures are upper bounds.",
+        ),
+    ] = True,
 ) -> None:
     """Average American household dependency on foreign value added."""
     from .basket import aggregate, load_basket, one_hop
@@ -283,8 +292,11 @@ def basket(
     from .report import render_html
     from .sources.census import CensusProvider
 
-    basket_path = BASKET_DIR / "us_household_2024.yaml"
-    leaves_path = BASKET_DIR / "leaves_2024.json"
+    basket_path = BASKET_DIR / f"us_household_{year}.yaml"
+    leaves_path = BASKET_DIR / f"leaves_{year}.json"
+    if not basket_path.exists() or not leaves_path.exists():
+        console.print(f"[red]no basket data for CE year {year}[/] in {BASKET_DIR}")
+        raise typer.Exit(1)
 
     bk = load_basket(basket_path)
     means = {row["item_code"]: float(row["dollars"])
@@ -310,7 +322,12 @@ def basket(
         result.check_conservation()
         shipped_from = one_hop(bk, means, provider, trade_year, penetration=table)
 
-    t = Table(title=f"US household goods basket, CE {year} weights, Comtrade {trade_year} | share of goods value")
+    t = Table(
+        title=(
+            f"US household goods basket, CE {year} weights, "
+            f"Comtrade {trade_year} | share of goods value"
+        )
+    )
     t.add_column("rank", justify="right", style="dim")
     t.add_column("country")
     t.add_column("name", style="dim")

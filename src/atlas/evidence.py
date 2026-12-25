@@ -7,10 +7,10 @@ hypothesis. See README "What is measured and what is not".
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 
-class Grade(str, Enum):
+class Grade(StrEnum):
     """How much weight a value can bear."""
 
     MEASURED = "MEASURED"

@@ -15,7 +15,7 @@ dependencies = [
 atlas = "atlas.cli:app"
 
 [dependency-groups]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [build-system]
 requires = ["hatchling"]
@@ -26,3 +26,11 @@ packages = ["src/atlas"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.pytest.ini_options]
+markers = [
+    "network: tests that hit live BLS, Census, or UN Comtrade APIs when data/cache is cold",
+]

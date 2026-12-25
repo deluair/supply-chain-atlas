@@ -50,7 +50,7 @@ class TraceNode:
     grade: Grade
     basis: str = ""
     domestic_weight: float = 0.0
-    children: list["TraceNode"] = field(default_factory=list)
+    children: list[TraceNode] = field(default_factory=list)
 
     @property
     def name(self) -> str:

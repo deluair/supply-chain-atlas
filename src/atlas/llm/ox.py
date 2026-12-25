@@ -148,7 +148,7 @@ def _extract_json(text: str) -> dict:
     rather than trusting the contract.
     """
     text = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
+    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.DOTALL)
     if fence:
         text = fence.group(1).strip()
     try:
@@ -158,12 +158,13 @@ def _extract_json(text: str) -> dict:
     start = text.find("{")
     if start == -1:
         raise ValueError(f"no JSON object in reply: {text[:200]!r}")
-    depth = 0
-    for i, ch in enumerate(text[start:], start):
-        depth += (ch == "{") - (ch == "}")
-        if depth == 0:
-            return json.loads(text[start : i + 1])
-    raise ValueError("unterminated JSON object in reply")
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text, start)
+    except json.JSONDecodeError as exc:
+        raise ValueError("unterminated or malformed JSON object in reply") from exc
+    if not isinstance(obj, dict):
+        raise ValueError(f"expected JSON object, got {type(obj).__name__}")
+    return obj
 
 
 #: The model does not reliably use our field names, so accept its synonyms.
@@ -190,9 +191,14 @@ def _normalise(obj: dict) -> dict:
     for c in obj["components"]:
         c.setdefault("reasoning", "no rationale given by the model")
         c.setdefault("terminal", False)
-        if isinstance(c.get("value_share"), str):
-            c["value_share"] = float(c["value_share"].rstrip("%")) / 100
-        # A model asked for shares sometimes answers in percent.
+        raw_share = c.get("value_share")
+        if isinstance(raw_share, str):
+            s = raw_share.strip()
+            if s.endswith("%"):
+                c["value_share"] = float(s.rstrip("%").strip()) / 100.0
+            else:
+                c["value_share"] = float(s)
+        # A model asked for shares sometimes answers in percent (e.g. 30 or "30").
         if c.get("value_share", 0) > 1.0:
             c["value_share"] = c["value_share"] / 100.0
 
@@ -209,11 +215,15 @@ def _normalise(obj: dict) -> dict:
 
 
 def _key_from_zshrc() -> str | None:
-    """Fall back to ~/.zshrc, where this machine keeps the key."""
+    """Optional fallback to ~/.zshrc when OPENROUTER_API_KEY is unset."""
     rc = Path.home() / ".zshrc"
     if not rc.exists():
         return None
-    m = re.search(r'^\s*export\s+OPENROUTER_API_KEY=["\']?([^"\'\s]+)', rc.read_text(), re.M)
+    m = re.search(
+        r'^\s*export\s+OPENROUTER_API_KEY=["\']?([^"\'\s]+)',
+        rc.read_text(),
+        re.MULTILINE,
+    )
     return m.group(1) if m else None
 
 
@@ -227,18 +237,20 @@ def audit(proposal: dict) -> list[str]:
     """
     notes: list[str] = []
     labels, bec = hs6_labels(), bec_end_use()
+    components = proposal.get("components") or []
 
-    total = sum(c["value_share"] for c in proposal["components"])
-    total += proposal["assembly_value_share"]
+    total = sum(c["value_share"] for c in components)
+    total += proposal.get("assembly_value_share", 0.0)
     if abs(total - 1.0) > 0.02:
         notes.append(f"shares sum to {total:.3f}, not 1.000")
 
-    for c in proposal["components"]:
-        code = c["hs6"]
+    product_hs6 = str(proposal.get("hs6") or "").strip()
+    for c in components:
+        code = str(c.get("hs6") or "").strip()
         if not (code.isdigit() and len(code) == 6):
             notes.append(f"{code}: not a 6-digit code")
             continue
-        if code == proposal.get("hs6"):
+        if code == product_hs6:
             notes.append(
                 f"{code} ({c['name']}): same HS6 as the finished product, "
                 "a component cannot be the product itself"
@@ -251,9 +263,12 @@ def audit(proposal: dict) -> list[str]:
     return notes
 
 
-def propose_recipe(product: str, out_path: Path, model: str | None = None) -> tuple[dict, list[str]]:
+def propose_recipe(
+    product: str, out_path: Path, model: str | None = None
+) -> tuple[dict, list[str]]:
     """Propose a recipe, audit it, and write it for human review."""
-    proposal = OxClient(model=model).propose(product)
+    client = OxClient(model=model)
+    proposal = client.propose(product)
     notes = audit(proposal)
 
     recipe = {
@@ -275,9 +290,11 @@ def propose_recipe(product: str, out_path: Path, model: str | None = None) -> tu
             for c in proposal["components"]
         ],
         "sources": [
-            f"Proposed by {model or DEFAULT_MODEL} via OpenRouter. NOT REVIEWED.",
-            "Every value_share here is ESTIMATED. Country attribution is not "
-            "affected: that comes from UN Comtrade.",
+            f"Proposed by {client.model} via OpenRouter. NOT REVIEWED.",
+            (
+                "Every value_share here is ESTIMATED. Country attribution is not "
+                "affected: that comes from UN Comtrade."
+            ),
         ],
     }
     out_path.write_text(yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True))

@@ -110,8 +110,8 @@ TOOLS = [
     },
 ]
 
-SYSTEM = """You are operating inside the `supply-chain-atlas` Python repository \
-on a macOS machine. You have real tools and your changes persist on disk.
+SYSTEM = """You are operating inside the `supply-chain-atlas` Python repository. \
+You have real tools and your changes persist on disk.
 
 The project traces consumer products back through their bills of materials to \
 the countries where value was created. Read README.md first. It states which \
@@ -148,7 +148,7 @@ class AgentRun:
 
 def _safe_path(rel: str) -> Path:
     p = (REPO / rel).resolve()
-    if not str(p).startswith(str(REPO) + "/") and p != REPO:
+    if not p.is_relative_to(REPO):
         raise ValueError(f"path escapes the repository: {rel}")
     return p
 
@@ -174,6 +174,7 @@ def _run_cmd(cmd: str, timeout: int = 180) -> tuple[str, bool]:
         r = subprocess.run(
             cmd,
             shell=True,
+            check=False,
             cwd=REPO,
             capture_output=True,
             text=True,

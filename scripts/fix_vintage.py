@@ -39,7 +39,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from atlas.basket import load_basket  # noqa: E402
-from atlas.llm.ox import API, DEFAULT_MODEL, OxClient  # noqa: E402
+from atlas.llm.ox import API, OxClient  # noqa: E402
 from atlas.sources.comtrade import ComtradeProvider  # noqa: E402
 
 BASKET_PATH = REPO / "data" / "basket" / "us_household_2024.yaml"
@@ -100,7 +100,7 @@ def ask_candidates(client: OxClient, item_code: str, label: str, hs6: str) -> li
         raise RuntimeError(payload["error"])
     content = payload["choices"][0]["message"].get("content") or ""
     text = content.strip()
-    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.S)
+    fence = re.search(r"```(?:json)?\s*(.+?)```", text, re.DOTALL)
     if fence:
         text = fence.group(1).strip()
     start = text.find("[")

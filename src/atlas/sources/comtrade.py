@@ -84,17 +84,22 @@ class ComtradeProvider:
             return []
 
         iso = m49_to_iso3()
-        rows: list[tuple[int, float]] = []
+        by_partner: dict[int, float] = {}
         denominator = 0.0
 
         for r in payload.get("data") or []:
-            pc = r.get("partnerCode")
-            val = r.get("primaryValue")
-            if not pc or not val or pc == WORLD_M49:
+            raw_pc = r.get("partnerCode")
+            raw_val = r.get("primaryValue")
+            if raw_pc is None or raw_val is None:
                 continue
-            if r.get("cmdCode") != hs6:
+            if str(r.get("cmdCode", "")) != hs6:
                 continue
-            pc, val = int(pc), float(val)
+            try:
+                pc, val = int(raw_pc), float(raw_val)
+            except (TypeError, ValueError):
+                continue
+            if pc == WORLD_M49 or val <= 0:
+                continue
             # The denominator counts every genuine partner row, including ones
             # we cannot resolve to a country. Normalising over resolved rows
             # only would silently redistribute an aggregate's value across the
@@ -103,12 +108,12 @@ class ComtradeProvider:
             # books the gap as unresolved.
             denominator += val
             if pc in iso:
-                rows.append((pc, val))
+                by_partner[pc] = by_partner.get(pc, 0.0) + val
 
         if denominator <= 0:
             return []
 
-        rows.sort(key=lambda t: -t[1])
+        rows = sorted(by_partner.items(), key=lambda t: -t[1])
         return [
             ImportShare(
                 partner_m49=pc,

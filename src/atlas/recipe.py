@@ -89,9 +89,15 @@ def load_recipe(path: Path) -> Recipe:
 
 
 def load_all(directory: Path) -> dict[str, Recipe]:
-    """Load every recipe in a directory, keyed by slug."""
+    """Load every recipe in a directory, keyed by slug.
+
+    Underscore-prefixed files (such as `_draft.yaml` from `atlas propose`) are
+    skipped so unreviewed drafts are never fed straight into a trace.
+    """
     out: dict[str, Recipe] = {}
     for p in sorted(directory.glob("*.yaml")):
+        if p.name.startswith("_"):
+            continue
         r = load_recipe(p)
         out[r.slug] = r
     return out

@@ -12,7 +12,7 @@ design choice serves that comparison.
 from __future__ import annotations
 
 import html
-from typing import Iterable
+from collections.abc import Iterable
 
 from .basket import BasketResult
 
@@ -127,7 +127,15 @@ h2 { font-size:19px; margin:56px 0 6px; }
 .fill.nt { background:var(--neutral); }
 .val { font-size:11px; color:var(--text-secondary); white-space:nowrap; }
 .note { color:var(--text-secondary); font-size:13px; margin-top:10px; }
-.caveat { border:1px solid var(--series-2); border-left-width:4px; border-radius:6px; padding:14px 16px; margin:28px 0 0; font-size:14px; color:var(--text-secondary); }
+.caveat {
+  border:1px solid var(--series-2);
+  border-left-width:4px;
+  border-radius:6px;
+  padding:14px 16px;
+  margin:28px 0 0;
+  font-size:14px;
+  color:var(--text-secondary);
+}
 .caveat strong { color:var(--text-primary); }
 .catrow { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
 .compbar {
@@ -138,8 +146,18 @@ h2 { font-size:19px; margin:56px 0 6px; }
 .part.res { background:var(--series-1); border-radius:0 4px 4px 0; }
 .part.unres { background:var(--neutral); border-radius:4px 0 0 4px; }
 table { border-collapse:collapse; width:100%; font-size:13px; margin-top:12px; }
-th, td { text-align:left; padding:6px 10px; border-bottom:1px solid color-mix(in srgb, var(--neutral) 55%, transparent); }
-th { color:var(--text-secondary); font-weight:600; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; }
+th, td {
+  text-align:left;
+  padding:6px 10px;
+  border-bottom:1px solid color-mix(in srgb, var(--neutral) 55%, transparent);
+}
+th {
+  color:var(--text-secondary);
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+}
 td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 ul.limits { color:var(--text-secondary); font-size:14px; padding-left:20px; }
 ul.limits li { margin-bottom:6px; }
@@ -149,7 +167,7 @@ footer { margin-top:64px; color:var(--text-secondary); font-size:12px; }
 """
 
 
-def _legend(keys: Iterable[tuple[str, str, str]]) -> str:
+def _legend(keys: Iterable[tuple[str, str]]) -> str:
     """keys: (css class, label) pairs rendered as swatches."""
     items = "".join(
         f'<span class="key"><span class="swatch {cls}"></span>{_esc(lab)}</span>'
@@ -214,8 +232,31 @@ def _lead_chart(result: BasketResult, one_hop_shares: dict[str, float]) -> str:
         ("s1", "Recursive, where value was created"),
         ("s2", "One-hop, country of shipment"),
     ])
+    if result.domestic_supply > 0.0:
+        caveat = (
+            '<div class="caveat"><strong>How the domestic share is measured.</strong> '
+            "The trade record only shows imports, so a walk that starts there credits "
+            "every dollar of a good to foreign suppliers. Each good is therefore split "
+            "before tracing, by the import penetration of the industry that makes it: "
+            "imports over apparent domestic consumption, which is shipments plus imports "
+            "minus exports, from the Census Annual Integrated Economic Survey and Census "
+            "trade for 2023. Only the imported part goes through the walk. One gap "
+            "remains: the Census survey frame does not cover agriculture, so "
+            f"{_pct(result.unmeasured_weight)} of goods weight (fresh produce, nuts and "
+            "eggs) has no penetration measure and keeps the old treatment of being "
+            "counted as entirely imported. That weight is stated on this page rather "
+            "than hidden, and it makes the foreign share slightly too high.</div>"
+        )
+    else:
+        caveat = (
+            '<div class="caveat"><strong>Upper bound (penetration disabled).</strong> '
+            "No import penetration split was applied to this run. Because the trade "
+            "record only shows imports, every good is treated as entirely imported and "
+            "the foreign shares below are ceilings rather than consumption shares.</div>"
+        )
     return (
-        '<div class="caveat"><strong>How the domestic share is measured.</strong> The trade record only shows imports, so a walk that starts there credits every dollar of a good to foreign suppliers. Each good is therefore split before tracing, by the import penetration of the industry that makes it: imports over apparent domestic consumption, which is shipments plus imports minus exports, from the Census Annual Integrated Economic Survey and Census trade for 2023. Only the imported part goes through the walk. One gap remains: the Census survey frame does not cover agriculture, so fresh produce and eggs have no penetration measure and keep the old treatment of being counted as entirely imported. That weight is stated on this page rather than hidden, and it makes the foreign share slightly too high.</div><h2>Where the value comes from, two ways</h2>'
+        f"{caveat}"
+        "<h2>Where the value comes from, two ways</h2>"
         "<p class=\"note\">Top 12 countries by recursive share of goods value. "
         "The two bars rarely agree: customs records the country of shipment, "
         "the recursive walk follows the inputs. The gap between them is the finding.</p>"
@@ -306,6 +347,11 @@ def _tiles(result: BasketResult) -> str:
             "</div>"
         )
 
+    domestic_label = (
+        "made at home, measured by import penetration"
+        if result.domestic_supply > 0.0
+        else "domestic supply (penetration disabled)"
+    )
     return (
         '<div class="tiles">'
         + tile(
@@ -318,7 +364,7 @@ def _tiles(result: BasketResult) -> str:
             "of the total household budget",
             "derived",
         )
-        + tile(result.domestic_supply, "made at home, measured by import penetration", "derived")
+        + tile(result.domestic_supply, domestic_label, "derived")
         + tile(result.unresolved, "unresolved, not attributed to any country", "unknown")
         + "</div>"
     )
@@ -331,7 +377,8 @@ def _evidence_legend() -> str:
         "<dt>Measured</dt><dd>The Comtrade partner shares behind every country bar. "
         "Read from official statistics, cached and dated.</dd>"
         "<dt>Derived</dt><dd>The basket weights from Consumer Expenditure Survey "
-        "means, and the three headline figures computed from them by stated arithmetic.</dd>"
+        "means, import penetration ratios from Census shipments and trade, and "
+        "the derived headline figures computed from them by stated arithmetic.</dd>"
         "<dt>Estimated</dt><dd>The mapping from each survey item to an HS6 code. "
         "A judgement call, recorded per item with its reasoning, never a measurement.</dd>"
         "<dt>Unknown</dt><dd>The unresolved share, and the unresolved slice of every "
@@ -340,15 +387,28 @@ def _evidence_legend() -> str:
     )
 
 
-def _limitations() -> str:
+def _limitations(result: BasketResult) -> str:
+    if result.domestic_supply > 0.0:
+        penetration_note = (
+            "<li><strong>Agriculture and mining lack an import penetration measure.</strong> "
+            "The Census Annual Integrated Economic Survey frame excludes agriculture "
+            "(NAICS 11) and mining (NAICS 21), so "
+            f"{_pct(result.unmeasured_weight)} of goods weight (fresh produce, nuts "
+            "and eggs) keeps the upper-bound assumption of being entirely imported, "
+            "nudging the foreign share slightly high.</li>"
+        )
+    else:
+        penetration_note = (
+            "<li><strong>No import penetration layer applied in this run.</strong> "
+            "The first hop distributes each good entirely across the countries the "
+            "United States imports it from, with no share left for domestic "
+            "production, so the foreign shares are upper bounds and the domestic "
+            "share is far too low.</li>"
+        )
     return (
         "<h2>Limitations</h2>"
         '<ul class="limits">'
-        "<li><strong>No import penetration layer. This is the binding limitation.</strong> "
-        "The first hop distributes each good entirely across the countries the "
-        "United States imports it from, with no share left for domestic "
-        "production, so the foreign shares are upper bounds and the domestic "
-        "share is far too low.</li>"
+        f"{penetration_note}"
         "<li>Services are excluded. Only goods are traced; rent, health care, "
         "education and other services have no bill of materials.</li>"
         "<li>The HS6 mapping is estimated. Which trade code represents a survey "
@@ -431,11 +491,13 @@ def render_html(
         _ranking_chart(result),
         _per_category(result, item_labels),
         _evidence_legend(),
-        _limitations(),
+        _limitations(result),
         _table_view(result, one_hop_shares),
-        '<footer>Built offline in one file. Country attribution from UN Comtrade; '
-        "weights from the BLS Consumer Expenditure Survey. See the evidence grades "
-        "above before quoting any figure.</footer>",
+        (
+            "<footer>Built offline in one file. Country attribution from UN Comtrade; "
+            "weights from the BLS Consumer Expenditure Survey. See the evidence grades "
+            "above before quoting any figure.</footer>"
+        ),
     ]
     return (
         "<!doctype html>\n"
