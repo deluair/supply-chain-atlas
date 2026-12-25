@@ -76,3 +76,10 @@ def test_normalise_handles_decimal_and_percent_string_shares():
     shares = [c["value_share"] for c in norm["components"]]
     assert shares == pytest.approx([0.35, 0.25, 0.10])
     assert norm["assembly_value_share"] == pytest.approx(0.30)
+
+
+def test_audit_flags_malformed_product_hs6():
+    bad = _proposal("850650")
+    bad["hs6"] = "8507"
+    notes = audit(bad)
+    assert any("product hs6" in n and "not a 6-digit code" in n for n in notes)

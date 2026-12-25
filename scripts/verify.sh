@@ -29,7 +29,7 @@ echo "==> 3/6 Offline test suite (pytest -m 'not network')"
 run_tool pytest -m "not network" -q
 
 echo "==> 4/6 Privacy, hardcoded-path, and secret leak scan"
-LEAK_PATTERN='([/]Users[/]|[/]home[/]|[@]gmail[.]com|sk-or-v1-[A-Za-z0-9]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})'
+LEAK_PATTERN='([/]Users[/]|[/]home[/]|[@]gmail[.]com|[t]ailscale|[o]vh[.]us|40[.]160[.]|[a]gentbox|[d]ulalm5|[m]acmini|[d]otfiles[/]config[.]sh|sk-or-v1-[A-Za-z0-9]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})'
 if git ls-files --cached --others --exclude-standard -z | xargs -0 grep -nE "$LEAK_PATTERN" 2>/dev/null; then
     echo "FAIL: privacy/path/secret leak detected in repository files above." >&2
     exit 1
@@ -44,7 +44,7 @@ from pathlib import Path
 
 root = Path(".")
 broken = []
-for md in sorted(list(root.glob("*.md")) + list((root / "data").rglob("*.md")) + list((root / "docs").glob("*.md"))):
+for md in sorted(list(root.glob("*.md")) + list((root / "data").rglob("*.md")) + list((root / "docs").rglob("*.md"))):
     text = md.read_text(encoding="utf-8")
     for target in re.findall(r"\]\(([^)]+)\)", text):
         if target.startswith(("http://", "https://", "mailto:", "#")):

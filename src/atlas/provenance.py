@@ -177,6 +177,17 @@ class ProvenanceTracer:
         self._warnings: list[str] = list(recipe.consistency_warnings())
         self._calls = 0
 
+        # Ensure a standalone curated recipe passed directly to trace() is
+        # honored even if the caller did not also register it in recipes_by_hs6.
+        if recipe.components and recipe.hs6 not in self.recipes:
+            self._active_recipes = {**self.recipes, recipe.hs6: recipe}
+            self._active_terminal_goods = self.terminal_goods | {
+                c.hs6 for c in recipe.components if c.terminal
+            }
+        else:
+            self._active_recipes = self.recipes
+            self._active_terminal_goods = self.terminal_goods
+
         root = TraceNode(
             hs6=recipe.hs6,
             iso3=market_iso,
@@ -357,7 +368,7 @@ class ProvenanceTracer:
             node.basis += " | cycle guard: booked as unresolved"
             return
 
-        if hs6 in self.terminal_goods:
+        if hs6 in self._active_terminal_goods:
             # Raw material at its producing country. Attribution stops here by
             # construction, not by running out of data.
             self._credit(supplier, weight)
@@ -372,7 +383,7 @@ class ProvenanceTracer:
         # mostly bean cost, whether or not Swiss "food products" as an
         # industry averages 23.5% foreign content. Where no recipe exists we
         # fall back to TiVA, which is measured but industry-wide.
-        recipe = self.recipes.get(hs6)
+        recipe = self._active_recipes.get(hs6)
         if recipe and recipe.components:
             domestic_share = recipe.assembly_value_share
             basis = f"recipe {recipe.slug}: {domestic_share:.0%} assembly/non-material"

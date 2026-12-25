@@ -263,15 +263,15 @@ are overstated because final assembly shipped from them embodies foreign value.
 ## Model risk governance (Federal Reserve SR 26-2 alignment)
 
 Following the interagency principles in Federal Reserve **SR 26-2** (*Revised
-Guidance on Model Risk Management*, April 17, 2026, superseding SR 11-7), the
-codebase enforces three operational controls:
+Guidance on Model Risk Management*, April 17, 2026, superseding SR 11-7 and
+SR 21-8), the codebase enforces three operational controls:
 
 1. **Segregation of generative AI from statistical estimation.** Consistent
-   with SR 26-2's separation of generative/agentic AI tools from quantitative
-   models, `stealth/ox-alpha` (`atlas propose` and `scripts/build_basket.py`)
-   is strictly confined to drafting reviewable BOM and HS6 proposals (`_draft.yaml`,
-   excluded by `recipe.load_all`). It never alters country attribution, trade
-   shares, or penetration calculations.
+   with SR 26-2 explicitly scoping generative and agentic AI tools outside its
+   quantitative model guidance, `stealth/ox-alpha` (`atlas propose` and
+   `scripts/build_basket.py`) is strictly confined to drafting reviewable BOM
+   and HS6 proposals (`_draft.yaml`, excluded by `recipe.load_all`). It never
+   alters country attribution, trade shares, or penetration calculations.
 2. **Independent effective challenge.** Every LLM proposal is challenged
    deterministically against data the model does not control: WCO HS6 existence,
    UN BEC intermediate end-use, self-reference/duplicate checks, and live
@@ -330,6 +330,7 @@ a free `CENSUS_API_KEY` unless `--no-penetration` is passed.
 
 ```
 src/atlas/
+  env.py           zero-dependency .env loader for optional API credentials
   evidence.py      epistemic grading ([M], [D], [E], [?])
   recipe.py        bill-of-materials schema, HS6 & self-reference validation
   provenance.py    recursive walk, cycle/depth/epsilon guards, tree conservation
@@ -368,9 +369,9 @@ check, and zero-hosted-CI check):
 bash scripts/verify.sh
 ```
 
-The test suite contains **123 tests**:
+The test suite contains **128 tests**:
 
-- **108 offline tests** (`uv run pytest -m "not network" -q`): double-entry
+- **113 offline tests** (`uv run pytest -m "not network" -q`): double-entry
   value and tree conservation, cycle-guard unresolved accounting, exact sharp
   HHI bounds verified over randomized simplex completions, Hill-number
   monotonicity, chokepoint vs. value-added invariants, exact Gaussian-elimination

@@ -22,13 +22,13 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import re
 from pathlib import Path
 
 import httpx
 import yaml
 
+from ..env import get_env
 from ..reference import bec_end_use, hs6_labels
 
 API = "https://openrouter.ai/api/v1/chat/completions"
@@ -109,13 +109,13 @@ Output the JSON object and nothing else."""
 
 class OxClient:
     def __init__(self, api_key: str | None = None, model: str | None = None) -> None:
-        self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY") or _key_from_zshrc()
+        self.api_key = api_key or get_env("OPENROUTER_API_KEY")
         if not self.api_key:
             raise RuntimeError(
                 "No OPENROUTER_API_KEY. Set it in the environment or copy "
                 ".env.example to .env."
             )
-        self.model = model or os.environ.get("ATLAS_MODEL") or DEFAULT_MODEL
+        self.model = model or get_env("ATLAS_MODEL") or DEFAULT_MODEL
 
     def propose(self, product: str, timeout: float = 300.0) -> dict:
         body = {
@@ -252,19 +252,6 @@ def _normalise(obj: dict) -> dict:
     return obj
 
 
-def _key_from_zshrc() -> str | None:
-    """Optional fallback to ~/.zshrc when OPENROUTER_API_KEY is unset."""
-    rc = Path.home() / ".zshrc"
-    if not rc.exists():
-        return None
-    m = re.search(
-        r'^\s*export\s+OPENROUTER_API_KEY=["\']?([^"\'\s]+)',
-        rc.read_text(encoding="utf-8"),
-        re.MULTILINE,
-    )
-    return m.group(1) if m else None
-
-
 def audit(proposal: dict) -> list[str]:
     """Check a proposal against data the model does not control.
 
@@ -308,6 +295,8 @@ def audit(proposal: dict) -> list[str]:
         notes.append(f"shares sum to {total:.3f}, not 1.000")
 
     product_hs6 = str(proposal.get("hs6") or "").strip()
+    if not (product_hs6.isdigit() and len(product_hs6) == 6):
+        notes.append(f"product hs6 {product_hs6!r}: not a 6-digit code")
     seen: set[str] = set()
     for c in components:
         code = str(c.get("hs6") or "").strip()

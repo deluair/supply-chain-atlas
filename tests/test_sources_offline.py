@@ -11,8 +11,10 @@ import json
 import httpx
 import pytest
 
+from atlas.env import get_env
+from atlas.llm.ox import OxClient
 from atlas.sources.bls import BlsCeProvider
-from atlas.sources.census import CensusProvider
+from atlas.sources.census import CensusProvider, census_api_key
 from atlas.sources.comtrade import ComtradeProvider
 
 
@@ -137,7 +139,7 @@ def test_census_shipments_converts_thousands_and_filters_seven_digit_codes(
 ):
     # Pre-populated cache must work even when CENSUS_API_KEY is unset.
     monkeypatch.delenv("CENSUS_API_KEY", raising=False)
-    monkeypatch.setattr("atlas.sources.census._key_from_dotfiles", lambda: None)
+    monkeypatch.setattr("atlas.env._default_env_paths", lambda: ())
     (tmp_path / "aies_basic_2023.json").write_text(
         json.dumps(
             [
@@ -158,7 +160,7 @@ def test_census_trade_caches_empty_204_body_and_requires_key_on_cache_miss(
     tmp_path, monkeypatch
 ):
     monkeypatch.delenv("CENSUS_API_KEY", raising=False)
-    monkeypatch.setattr("atlas.sources.census._key_from_dotfiles", lambda: None)
+    monkeypatch.setattr("atlas.env._default_env_paths", lambda: ())
 
     provider = CensusProvider(cache_dir=tmp_path)
     with pytest.raises(RuntimeError, match="No CENSUS_API_KEY"):
@@ -180,3 +182,47 @@ def test_census_trade_caches_empty_204_body_and_requires_key_on_cache_miss(
     # Second call uses cached empty files with no HTTP requests.
     assert provider.trade("336112", 2023) == (0.0, 0.0)
     assert http_calls == 2
+
+
+def test_dotenv_loader_supports_quotes_exports_comments_precedence_and_placeholders(
+    tmp_path, monkeypatch
+):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "# comment line\n"
+        "CENSUS_API_KEY=your-census-api-key-here\n"
+        "OPENROUTER_API_KEY=sk-or-v1-...\n"
+        'export CUSTOM_QUOTED="abc # not comment" # trailing comment\n'
+        "CUSTOM_UNQUOTED=plain-token # trailing comment\n",
+        encoding="utf-8",
+    )
+    for var in ("CENSUS_API_KEY", "OPENROUTER_API_KEY", "CUSTOM_QUOTED", "CUSTOM_UNQUOTED"):
+        monkeypatch.delenv(var, raising=False)
+
+    # .env.example placeholders are ignored rather than treated as live credentials.
+    assert get_env("CENSUS_API_KEY", env_paths=[env_file]) is None
+    assert get_env("OPENROUTER_API_KEY", env_paths=[env_file]) is None
+    assert get_env("CUSTOM_QUOTED", env_paths=[env_file]) == "abc # not comment"
+    assert get_env("CUSTOM_UNQUOTED", env_paths=[env_file]) == "plain-token"
+
+    # Explicit environment variable overrides .env.
+    monkeypatch.setenv("CUSTOM_UNQUOTED", "from-env")
+    assert get_env("CUSTOM_UNQUOTED", env_paths=[env_file]) == "from-env"
+
+
+def test_census_and_ox_clients_read_credentials_from_dotenv(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "CENSUS_API_KEY=census-demo-key\n"
+        "OPENROUTER_API_KEY=openrouter-demo-key\n"
+        "ATLAS_MODEL=custom/test-model\n",
+        encoding="utf-8",
+    )
+    for var in ("CENSUS_API_KEY", "OPENROUTER_API_KEY", "ATLAS_MODEL"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setattr("atlas.env._default_env_paths", lambda: (env_file,))
+
+    assert census_api_key() == "census-demo-key"
+    client = OxClient()
+    assert client.api_key == "openrouter-demo-key"
+    assert client.model == "custom/test-model"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Annotated
 
@@ -164,7 +165,11 @@ def trace(
                         "hhi_upper_10k": round(prof.hhi_upper_10k, 2),
                         "hhi_conditional_10k": round(prof.hhi_conditional_10k, 2),
                         "effective_suppliers_lower": round(prof.effective_suppliers_lower, 4),
-                        "effective_suppliers_upper": round(prof.effective_suppliers_upper, 4),
+                        "effective_suppliers_upper": (
+                            round(prof.effective_suppliers_upper, 4)
+                            if math.isfinite(prof.effective_suppliers_upper)
+                            else None
+                        ),
                         "cr1_lower": round(prof.cr1_lower, 6),
                         "cr1_upper": round(prof.cr1_upper, 6),
                         "cr3_lower": round(prof.cr3_lower, 6),
@@ -175,6 +180,7 @@ def trace(
                 },
                 indent=2,
                 sort_keys=True,
+                allow_nan=False,
             ),
             encoding="utf-8",
         )

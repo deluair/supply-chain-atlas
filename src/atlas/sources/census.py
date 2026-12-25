@@ -23,12 +23,12 @@ from __future__ import annotations
 
 import json
 import math
-import os
-import re
 import time
 from pathlib import Path
 
 import httpx
+
+from ..env import get_env
 
 AIES_API = "https://api.census.gov/data/timeseries/aies/basic"
 IMPORTS_API = "https://api.census.gov/data/timeseries/intltrade/imports/naics"
@@ -61,22 +61,9 @@ def _parse_nonneg_float(raw: object) -> float | None:
     return val
 
 
-def _key_from_dotfiles() -> str | None:
-    """Optional fallback to ~/dotfiles/config.sh when env var is unset."""
-    rc = Path.home() / "dotfiles" / "config.sh"
-    if not rc.exists():
-        return None
-    m = re.search(
-        r'^\s*(?:export\s+)?CENSUS_API_KEY=["\']?([^"\'\s]+)',
-        rc.read_text(encoding="utf-8"),
-        re.MULTILINE,
-    )
-    return m.group(1) if m else None
-
-
 def census_api_key() -> str | None:
-    """The key from the environment, else from the dotfiles fallback."""
-    return os.environ.get("CENSUS_API_KEY") or _key_from_dotfiles()
+    """The key from `CENSUS_API_KEY` in the environment or local `.env`."""
+    return get_env("CENSUS_API_KEY")
 
 
 class CensusProvider:

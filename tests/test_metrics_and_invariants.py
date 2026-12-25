@@ -482,7 +482,7 @@ def test_recipe_validation_and_bare_recipe_has_no_spurious_warnings():
 def test_providers_handle_suppression_flags_and_non_finite_values(tmp_path, monkeypatch):
     # CensusProvider skips disclosure/suppression flags D, S, X, N.
     monkeypatch.delenv("CENSUS_API_KEY", raising=False)
-    monkeypatch.setattr("atlas.sources.census._key_from_dotfiles", lambda: None)
+    monkeypatch.setattr("atlas.env._default_env_paths", lambda: ())
     (tmp_path / "aies_basic_2023.json").write_text(
         json.dumps(
             [
@@ -591,3 +591,37 @@ def test_cli_risk_command_runs_offline_on_committed_artifacts():
 
     missing = runner.invoke(app, ["risk", str(REPO / "does-not-exist.json")])
     assert missing.exit_code == 1
+
+
+def test_standalone_curated_recipe_is_honored_without_preregistration():
+    """Passing a curated Recipe directly to trace() must use its BOM even if recipes_by_hs6={}."""
+    prov = _FakeProvider(
+        {
+            ("USA", "090121"): [("CHE", 1.0)],
+            ("CHE", "090111"): [("BRA", 1.0)],
+        }
+    )
+    res = ProvenanceTracer(prov, {}, absorption=ConstantAbsorption(0.3)).trace(
+        RECIPES["roasted-coffee"], market="USA"
+    )
+    res.check_conservation()
+    res.check_tree_conservation()
+    assert res.origins["CHE"] == pytest.approx(0.40)
+    assert res.origins["BRA"] == pytest.approx(0.60)
+
+
+def test_cli_trace_json_emits_strict_json_when_fully_unresolved(tmp_path, monkeypatch):
+    """Unresolved=1.0 produces infinite N_eff upper bound, which must serialize as null."""
+    class _EmptyProvider:
+        def import_shares(self, reporter_iso3: str, hs6: str, year: int):
+            return []
+
+    monkeypatch.setattr("atlas.cli.ComtradeProvider", _EmptyProvider)
+    out = tmp_path / "empty_trace.json"
+    res = runner.invoke(app, ["trace", "roasted-coffee", "--no-tree", "--json", str(out)])
+    assert res.exit_code == 0, res.stdout
+    raw = out.read_text(encoding="utf-8")
+    assert "Infinity" not in raw
+    parsed = json.loads(raw)
+    assert parsed["unresolved"] == pytest.approx(1.0)
+    assert parsed["concentration"]["effective_suppliers_upper"] is None
